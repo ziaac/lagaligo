@@ -23,6 +23,8 @@ powershell -File scripts/test.ps1
 
 Single services: `docker compose --profile tools run --rm --build engine-test` (also `backend-test`, `frontend-test`).
 
+Longer property-based search: `docker compose --profile tools run --rm -e LAGALIGO_PBT_CASES=5000 engine-test cargo test --locked -p lagaligo-engine --test properties`.
+
 ## Layout
 
 `codes/engine` pure Rust library. `codes/backend` Rust service. `codes/frontend` React Router app. `resources/` prepared materials. `docs/` documents. `.kiro/` steering and specs.
