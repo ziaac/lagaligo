@@ -55,7 +55,7 @@ services:
       context: .
       dockerfile: codes/backend/Dockerfile
       target: test
-    command: ["cargo", "test", "-p", "lagaligo-engine"]
+    command: ["cargo", "test", "--locked", "-p", "lagaligo-engine", "--", "--nocapture"]
 
   backend-test:
     profiles: ["tools"]

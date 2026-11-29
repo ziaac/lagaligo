@@ -70,8 +70,8 @@ Lontara is an abugida. A letter (23 consonants including prenasalized MPA, NGKA,
 Forward encode (Latin to Lontara):
 
 1. NFC normalize and fold case.
-2. Tokenize using the Mapping table by longest match.
-3. Parse into units: onset (consonant or prenasalized cluster), vowel, optional coda.
+2. Split the word at its vowel nuclei (the pair o + e is one nucleus, the sign u). The unit is the whole consonant run between two nuclei, looked up in the Mapping table with its position (initial or medial). The data shows that the run, not the single letter, carries the rule (for example `ngg` is a dropped `ng` plus `g`), so a longest-match scan over single letters is not used.
+3. Each run rule gives a dropped coda, an onset and a Lontara letter. Each nucleus rule gives a vowel sign. A mark on a consonant must be in the fold rules. A run, a nucleus or a final run without a rule makes the word out of scope, with the piece named.
 4. Emit letter plus vowel sign per syllable. Drop codas. For a geminate (coda equals next onset) write the onset once.
 5. Record dropped codas and geminations in `omitted`.
 6. Result tier from the rows used.

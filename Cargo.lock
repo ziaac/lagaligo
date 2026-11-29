@@ -696,6 +696,10 @@ dependencies = [
 [[package]]
 name = "lagaligo-engine"
 version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "unicode-normalization",
+]
 
 [[package]]
 name = "lazy_static"

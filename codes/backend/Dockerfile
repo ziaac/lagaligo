@@ -16,20 +16,23 @@ RUN cargo chef prepare --recipe-path recipe.json
 # Tests. Used by docker compose (profile "tools"). Dependencies are cached in their own layer.
 FROM chef AS test
 COPY --from=planner /app/recipe.json recipe.json
-RUN cargo chef cook --tests --recipe-path recipe.json
+RUN cargo chef cook --locked --tests --recipe-path recipe.json
 COPY Cargo.toml Cargo.lock ./
 COPY codes/engine codes/engine
 COPY codes/backend codes/backend
-CMD ["cargo", "test", "-p", "lagaligo-backend"]
+# Data files that the engine tests read (letters.csv equality test, lexicon measurement).
+COPY resources/lontara-letters/letters.csv resources/lontara-letters/letters.csv
+COPY resources/lexicon/lexicon.jsonl resources/lexicon/lexicon.jsonl
+CMD ["cargo", "test", "--locked", "-p", "lagaligo-backend"]
 
 FROM chef AS builder
 COPY --from=planner /app/recipe.json recipe.json
 # Dependency layer: cached until Cargo.toml or Cargo.lock change.
-RUN cargo chef cook --release --recipe-path recipe.json
+RUN cargo chef cook --locked --release --recipe-path recipe.json
 COPY Cargo.toml Cargo.lock ./
 COPY codes/engine codes/engine
 COPY codes/backend codes/backend
-RUN cargo build --release -p lagaligo-backend
+RUN cargo build --locked --release -p lagaligo-backend
 
 # Reads the deployed commit from the repository data in the build context. Small stage, so the
 # heavy Rust layers above stay cached. .dockerignore lets only .git/HEAD, .git/refs and

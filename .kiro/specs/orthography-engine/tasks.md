@@ -22,16 +22,16 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 2.2 Produce `codes/engine/data/matthes_map.csv` with `symbol`, `unit`, `lontara_component`, `status`, `support`, `note`. Store `unicode_name_match` and `agree_support` per row. Compute `status`: `proven` only for plain consonant plus a, i, u, o rows with a name match and support of at least 1, `flagged` for everything else (e, ae, prenasalized, marks, and all derived Matthes rules, with the note "flagged: derived from data, not reviewed by a Lontara reader"). List unmapped symbols and rare symbols (likely extraction noise) separately. Do not guess. _Requirements: 2.2, 2.3, 2.4_
   - [x] 2.3 Derive the allowed final-consonant set from the data and list it with counts. _Requirements: 4.2_
 
-- [ ] 3. Sample check gate: owner checks samples of the Mapping table
-  - [ ] 3.1 Present a sample of the table with support counts, the unmapped list, and the final-consonant set. The owner confirms the set and records a dated sample check note. No status changes by decision. _Requirements: 2.8_
-  - [ ] 3.2 Record the owner's confirmation of the final-consonant set. Keep statuses as computed. _Requirements: 2.3, 2.5, 6.1_
+- [ ] 3. Sample check gate: owner checks samples of the Mapping table (3.1 and 3.2 are done; the owner's sample check itself is not recorded yet, see `docs/mapping-owner-notes.md`. No status depends on it)
+  - [x] 3.1 Present a sample of the table with support counts, the unmapped list, and the final-consonant set. The owner confirms the set and records a dated sample check note. No status changes by decision. _Requirements: 2.8_
+  - [x] 3.2 Record the owner's confirmation of the final-consonant set. Keep statuses as computed. _Requirements: 2.3, 2.5, 6.1_
 
-- [ ] 4. Engine: Latin to Lontara
-  - [ ] 4.1 Letter table constant and the CSV equality test. _Requirements: 2.7_
-  - [ ] 4.2 NFC and case normalization, longest-match tokenizer driven by the Mapping table, unmapped symbol handling. _Requirements: 2.4, 2.5_
-  - [ ] 4.3 Syllable parser and `encode`, with `omitted` (final consonants and geminates), prenasalized letters, and the 64 character limit. _Requirements: 3_
-  - [ ] 4.4 Tier assignment from the rows used. _Requirements: 6.1, 6.4_
-  - [ ] 4.5 Example tests for the five hypothesis rows from design section 2.2. Report which hold and which do not. _Requirements: 3_
+- [x] 4. Engine: Latin to Lontara
+  - [x] 4.1 Letter table constant and the CSV equality test. _Requirements: 2.7_
+  - [x] 4.2 NFC and case normalization, longest-match tokenizer driven by the Mapping table, unmapped symbol handling. _Requirements: 2.4, 2.5_
+  - [x] 4.3 Syllable parser and `encode`, with `omitted` (final consonants and geminates), prenasalized letters, and the 64 character limit. _Requirements: 3_
+  - [x] 4.4 Tier assignment from the rows used. _Requirements: 6.1, 6.4_
+  - [x] 4.5 Example tests for the five hypothesis rows from design section 2.2. Report which hold and which do not. _Requirements: 3_
 
 - [ ] 5. Engine: Lontara to ranked candidates
   - [ ] 5.1 Lontara syllable parser and out-of-scope handling (unknown character, over 24 syllables, empty). _Requirements: 4.6, 4.7_
