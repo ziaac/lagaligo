@@ -32,7 +32,7 @@ resources/manuscript/
 
 `resources/` is read only for agents. The owner's files are used as they are. The agent adds only fixtures with invented data under `codes/backend/tests/fixtures/manuscript/` (a v1 file and a v2 file, clearly marked as fake).
 
-### 2.2 What the real file holds (read on 2026-12-01)
+### 2.2 What the real file holds (read on 2026-11-30)
 
 22 lines (line 1 is the title, lines 2 to 22 are text), 218 words, all `legibility` `clear` or `uncertain` (194 and 24), all boxes `box_approximate: true`, 12 `split: start` and 12 `split: end` (the 24 uncertain words, each with the note "word split across lines; boundary estimated"), no marks, longest word 10 characters. The pairs of split words match by position and by `edition_latin`. The status is `edition_aligned`.
 
@@ -378,10 +378,10 @@ Decisions taken in this design:
 2. **No model Latin in the file, no automatic comparison.** `edition_latin` is shown, never compared.
 3. **Boxes are rectangles.** The real file uses rectangles only.
 4. **Marks** are Words of `kind: mark`, shown as text, with no marker and no candidates. The real page has none.
-5. **Split fragments** are decoded as the joined word (owner decision, 2026-12-01). Both fragments show the candidates of the whole word, with a note. Each fragment keeps its own box and its own Marker, at most `flagged`.
+5. **Split fragments** are decoded as the joined word (owner decision, 2026-11-30). Both fragments show the candidates of the whole word, with a note. Each fragment keeps its own box and its own Marker, at most `flagged`.
 6. **Image served by the Backend** with a hash in the URL, so the validated image is the one shown.
 7. **Feedback is read in the database** by the owner. No admin page.
 8. **Answers kept from the owner:** separate Privacy page, translator limits panel moved to the Disclaimer page, retention (feedback kept until deleted, attempts for 24 hours), image limit 8 MB, marks as a kind.
 
-9. **Licence (owner decision, 2026-12-01).** The use is as the owner decided, with attribution and the licence as the Page file states it, without further claims. The README section "License" says that the MIT licence covers the code only, that the text of the demo page (esources/manuscript/page-001.json, fields dition_latin and the Lontara derived from it) follows CC BY-NC 4.0 as stated by oxis.org, with the citation of the edition, and that the manuscript image is public domain as stated by the holder.
+9. **Licence (owner decision, 2026-11-30).** The use is as the owner decided, with attribution and the licence as the Page file states it, without further claims. The README section "License" says that the MIT licence covers the code only, that the text of the demo page (esources/manuscript/page-001.json, fields dition_latin and the Lontara derived from it) follows CC BY-NC 4.0 as stated by oxis.org, with the citation of the edition, and that the manuscript image is public domain as stated by the holder.
 10. **"Translation correction"** is a correction of a gloss. The Page file has no translation. (Approved with the spec.)

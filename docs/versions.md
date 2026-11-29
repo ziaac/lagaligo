@@ -12,7 +12,7 @@ Checked on 2026-11-29 from official sources. Exact pins are in `Cargo.toml`, `Ca
 | sqlx | 0.9.1 | crates.io | Runtime queries only. |
 | serde / serde_json | 1.0.229 / 1.0.154 | crates.io | |
 | unicode-normalization | 0.1.26 | crates.io, 2026-11-30 | NFC and NFD in the engine. |
-| imagesize | 0.15.0 | crates.io, 2026-12-01 | Reads the pixel size from the header of the Page image (manuscript viewer). Newest stable, published 2026-07-09. |
+| imagesize | 0.15.0 | crates.io, 2026-11-30 | Reads the pixel size from the header of the Page image (manuscript viewer). Newest stable, published 2026-07-09. |
 | proptest | 1.12.0 | crates.io, 2026-11-30 | Property-based tests (dev only). Needs Rust 1.88. Used without the default features fork and timeout. |
 | tracing / tracing-subscriber | 0.1.44 / 0.3.23 | crates.io | |
 | Node image | `node:26.13.1-slim` | nodejs.org/dist/index.json (26.13.1, LTS "Lithium", 2026-11-10) | |
