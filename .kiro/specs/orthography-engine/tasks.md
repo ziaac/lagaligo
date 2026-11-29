@@ -44,16 +44,16 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 6.2 Implement P1 to P12 from design section 3. Save failing seeds as regression cases. _Requirements: 11.1_
   - [x] 6.3 If a property fails, show the output and fix the code or the stated property, and say which. _Requirements: 11.1_
 
-- [ ] 7. Lexicon schema and import
-  - [ ] 7.1 Migration `0002_lexicon.sql` (design section 4). _Requirements: 7.1_
-  - [ ] 7.2 `import_lexicon` binary: lock, hash check, strict parse with named invalid lines, one transaction, upserts with bound parameters, delete of absent entries, Engine-computed columns, read-back count check, run record. _Requirements: 7.2 to 7.9_
-  - [ ] 7.3 Tests against the local PostgreSQL: first import, second import is "unchanged", a changed copy of the file updates and removes rows, an invalid line aborts with no change, entries without readings and without gloss are kept. Delete test data afterwards. _Requirements: 7.3 to 7.7_
-  - [ ] 7.4 Real run on the local database. Print counts and compare with `resources/lexicon/summary.json` (8,598 entries, 18,760 readings). _Requirements: 7.6_
+- [x] 7. Lexicon schema and import
+  - [x] 7.1 Migration `0002_lexicon.sql` (design section 4). _Requirements: 7.1_
+  - [x] 7.2 `import_lexicon` binary: lock, hash check, strict parse with named invalid lines, one transaction, upserts with bound parameters, delete of absent entries, Engine-computed columns, read-back count check, run record. _Requirements: 7.2 to 7.9_
+  - [x] 7.3 Tests against the local PostgreSQL: first import, second import is "unchanged", a changed copy of the file updates and removes rows, an invalid line aborts with no change, entries without readings and without gloss are kept. Delete test data afterwards. _Requirements: 7.3 to 7.7_
+  - [x] 7.4 Real run on the local database. Print counts and compare with `resources/lexicon/summary.json` (8,598 entries, 18,760 readings). _Requirements: 7.6_
 
-- [ ] 8. Backend API
-  - [ ] 8.1 `POST /api/encode` and `POST /api/decode` with input limits and error codes. _Requirements: 8.1 to 8.3_
-  - [ ] 8.2 Evidence lookup by `lontara_engine`, passing plain data to the Engine, returning glosses in both languages and the readings' statuses. _Requirements: 5.1, 5.5, 8.4_
-  - [ ] 8.3 Backend tests including a full path through HTTP with the local database. _Requirements: 8_
+- [x] 8. Backend API
+  - [x] 8.1 `POST /api/encode` and `POST /api/decode` with input limits and error codes. _Requirements: 8.1 to 8.3_
+  - [x] 8.2 Evidence lookup by `lontara_engine`, passing plain data to the Engine, returning glosses in both languages and the readings' statuses. _Requirements: 5.1, 5.5, 8.4_
+  - [x] 8.3 Backend tests including a full path through HTTP with the local database. _Requirements: 8_
 
 - [ ] 9. Frontend: language switching and translator
   - [ ] 9.1 Complete i18n: `/:lang` routes, redirect from `/`, cookie memory, switch that keeps the page and the query. _Requirements: 9.1 to 9.6_

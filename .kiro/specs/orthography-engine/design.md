@@ -203,6 +203,15 @@ Notes:
 - `lontara_engine` is a column so that the Backend can find evidence by `WHERE lontara_engine = $1` with an index. `engine_matches_stored` makes disagreement visible (Requirement 6.7).
 - Re-run safety (migrations): each migration uses `IF NOT EXISTS` where possible and sqlx tracks applied versions. A migration is never edited after release. A new file is added instead.
 
+**Schema as built (differences from the sketch above).** The migrations are `0001_app_meta.sql` and `0002_lexicon.sql`.
+
+- `lexicon_readings` also has `lontara_outcomes text[]` (every Lontara that the table gives for the normalized spelling, from `encode_all`, at most 256), `engine_note` (`ok`, `out_of_scope:<code>` or `too_many_outcomes`, so an empty column always has a reason) and `stored_among_outcomes`. A GIN index on `lontara_outcomes` finds evidence.
+- Evidence is looked up with `lontara_outcomes @> ARRAY[word]`, not by `lontara_engine` alone. A reading whose Latin gives the input only through an alternative outcome (for example PA read as `mp`) is therefore found, and a reading whose Lontara was not read (status `missing`) is found through its Latin. The engine then checks every reading in the forward direction, so the lookup only has to return a superset.
+- `lexicon_import_runs` has `engine_fingerprint` (a hash of the engine version and the embedded mapping data) instead of `engine_version`, and the columns `hard_mismatches` (stored Lontara is not an outcome), `top_differs` (stored Lontara is not the best outcome) and `unmapped_readings`.
+- The engine function `derive_reading` computes all derived columns. Import, runtime and measurements call it, so there is one implementation.
+- The import binary is `import_lexicon`. The backend runs the same code at start when `LEXICON_AUTO_IMPORT=true` (the default in the image). A failed import is logged and the service still starts, without a fresh lexicon. `GET /api/health` shows the lexicon counts, so a missing lexicon is visible.
+- Evidence per word is limited to 200 readings. The response says when more existed.
+- sqlx 0.9 refuses dynamic SQL strings unless they are marked as audited. The application code has none. Only the test helpers build `CREATE DATABASE` and `DROP DATABASE` statements, from names that they generate themselves.
 ## 5. Lexicon import (safe to re-run)
 
 A Rust binary `codes/backend/src/bin/import_lexicon.rs`, using the Engine (so no second implementation of normalization exists).

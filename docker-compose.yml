@@ -30,6 +30,7 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       PORT: "8080"
       RUST_LOG: info
+      LEXICON_AUTO_IMPORT: ${LEXICON_AUTO_IMPORT:-true}
     depends_on:
       db:
         condition: service_healthy
@@ -66,6 +67,20 @@ services:
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
     command: ["cargo", "test", "-p", "lagaligo-backend"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Imports the lexicon into the LOCAL database. Safe to run again. Add --force to rewrite every row.
+  import:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: codes/backend/Dockerfile
+      target: runtime
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    command: ["/app/import_lexicon"]
     depends_on:
       db:
         condition: service_healthy

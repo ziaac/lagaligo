@@ -73,7 +73,7 @@ Spec 1 of 2 (the second is the manuscript viewer). The engine converts between L
 
 **User story:** As a learner, I want candidates that appear in a real 19th-century dictionary to rise to the top, with the proof shown.
 
-1. THE Backend SHALL look up Lexicon readings whose engine-encoded Lontara equals the input word, and SHALL pass them to the Engine as plain data.
+1. THE Backend SHALL look up Lexicon readings whose normalized Latin gives the input word as one of its Lontara outcomes (not only the best outcome), at most 200 readings per word, and SHALL pass them to the Engine as plain data. WHEN more readings exist, THE response SHALL say so. WHEN the Lexicon cannot be read, THE response SHALL say that evidence was unavailable and the Engine SHALL still answer without it.
 2. THE Engine SHALL rank candidates by this order: (a) has Lexicon evidence, (b) strength of the evidence, (c) fewer inserted final consonants, (d) lexicographic order of the Latin string as the last tie-break.
 3. THE strength of evidence SHALL be derived only from stored fields (for example `latin_confidence`, `lontara_status`) by a documented fixed rule.
 4. THE system SHALL NOT present the ranking as a probability or percentage.

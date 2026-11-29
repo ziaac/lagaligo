@@ -47,10 +47,13 @@ FROM debian:trixie-slim AS runtime
 RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin app
 WORKDIR /app
 COPY --from=builder /app/target/release/lagaligo-backend /app/lagaligo-backend
+COPY --from=builder /app/target/release/import_lexicon /app/import_lexicon
 COPY --from=buildid /build_id_out /app/build_id
+# The lexicon (prepared material, read only). The import is safe to run again, so it runs at every start.
+COPY resources/lexicon/lexicon.jsonl /app/data/lexicon.jsonl
 # Optional override. Normally empty: the backend then reads /app/build_id (written above).
 ARG BUILD_ID=
-ENV BUILD_ID=${BUILD_ID} PORT=8080
+ENV BUILD_ID=${BUILD_ID} PORT=8080 LEXICON_AUTO_IMPORT=true
 USER app
 EXPOSE 8080
 HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=3 \

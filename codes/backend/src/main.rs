@@ -1,5 +1,6 @@
 use std::{env, process::ExitCode, time::Duration};
 
+use lagaligo_backend::import::{ImportError, run_import_file};
 use lagaligo_backend::{AppState, BUILD_ID_FILE, migrate, pick_build_id, router};
 use sqlx::postgres::PgPoolOptions;
 use tokio::{
@@ -47,6 +48,20 @@ async fn main() -> ExitCode {
     if let Err(err) = migrate(&pool).await {
         tracing::error!(error = %err, "migrations failed");
         return ExitCode::FAILURE;
+    }
+
+    // The import is safe to run again: with the same file and the same engine data it writes nothing.
+    // A failed import is logged and the service still starts, without evidence. GET /api/health shows the counts.
+    if env::var("LEXICON_AUTO_IMPORT").map(|v| v == "true").unwrap_or(false) {
+        let file = env::var("LEXICON_FILE").unwrap_or_else(|_| "/app/data/lexicon.jsonl".to_string());
+        match run_import_file(&pool, std::path::Path::new(&file), false).await {
+            Ok(report) => tracing::info!(
+                status = ?report.status, entries = report.entries, readings = report.readings,
+                hard_mismatches = report.hard_mismatches, "lexicon import finished"
+            ),
+            Err(ImportError::LockHeld) => tracing::info!("another instance is importing the lexicon, skipped"),
+            Err(error) => tracing::error!(error = %error, "lexicon import failed, starting without a fresh lexicon"),
+        }
     }
 
     let listener = match TcpListener::bind(("0.0.0.0", port)).await {
