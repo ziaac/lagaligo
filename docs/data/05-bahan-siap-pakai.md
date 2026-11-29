@@ -38,6 +38,14 @@ Catatan untuk write-up lomba: semua bahan di bawah disiapkan di luar Kiro dengan
 | Indeks vektor untuk pencarian arti | Butuh entri kamus terstruktur | Menunggu ekstraksi |
 | Konfirmasi "e", "é", dan nama "Tappu" | Butuh pembaca atau penutur | Menunggu |
 
+## Temuan 2026-11-30 (halaman demo dan pembacaan naskah)
+
+- Halaman demo pilihan pemilik: Part 1, halaman PDF 10, nama berkas `lg01_0009` (lingkaran "1" di pojok, baris judul bergaris merah). `segment_lines.py --parts 1 --pages 9 --overlay` menemukan 22 kotak (judul + baris isi). Overlay: `lagaligo-processed\overlay\lg01_0009.jpg`. Jumlah baris belum dihitung manual.
+- Garis dasar pilihan D (`01-strategi-model-dan-rag.md`) sudah dijalankan pada 22 baris halaman itu dengan `scripts/manuscript/transcribe_lines.py`. Gemini 4 Hydrogen, Opus 5.5, dan GPT-6.2 Sol tidak sepakat (kesamaan rata-rata antarmodel 0,09 sampai 0,25). Opus mengembalikan 11 balasan kosong, Hydrogen mengulang pola (mengarang), GPT banyak `?`. Biaya total sekitar $1,6. Kesimpulan: bacaan model tidak dipakai di aplikasi. Hasil mentah di `lagaligo-processed\manuscript-draft\lg01_0009\`.
+- Sumber luar yang diperiksa dan tidak dipakai: artikel YOLOv8 JUMPTECH 2025 (23 huruf dasar, angka tidak konsisten, data tidak dibagikan), dataset Kaggle "Aksara Lontara" (3.078 huruf asli tulisan spidol modern x 6 augmentasi, 23 kelas, tanpa tanda vokal, lisensi Unknown, disimpan di `E:\pre-project\kaggle-aksara-lontara`), model HuggingFace `minggo-commits/aksara-lontara-classifier` (berkas ditandai Suspicious oleh HuggingFace, tidak diunduh).
+- **Edisi 2017 jilid 1 dan 2 memuat transkripsi Latin Bugis per halaman naskah**, dengan penanda `[n]` (368 penanda di jilid 1, 386 di jilid 2, muncul di teks Bugis dan terjemahan), jadi mencakup kira-kira Part 1 dan Part 2 naskah. Halaman naskah 1 dimulai di halaman buku 62 dengan judul "IA NAÉ PAMMULANNA SUREQ GALIGOÉ". Jilid 4 (OCR kita) dan 5 sampai 12 hanya terjemahan Indonesia, tanpa teks Bugis.
+- Hak edisi itu: halaman hak cipta menyatakan "© KITLV-Jakarta, Hak cipta dilindungi" (Obor 2017; draf transkripsi Muhammad Salim, editor Fachruddin Ambo Enre). Ini lebih ketat dari pernyataan CC BY-NC tingkat situs di oxis.org. Pemakaian pribadi untuk uji dan rujukan; memuat teksnya di repo, aplikasi, atau video butuh izin tertulis.
+
 ## Saran urutan
 
 1. Putuskan cara ekstraksi kamus (tiga pilihan di atas). Pilihan realistis untuk sisa waktu: ekstraksi terbatas atau model terbuka di Brev yang diuji dulu pada kolom pilot.

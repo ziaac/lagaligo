@@ -13,6 +13,8 @@ These materials were prepared before the app was built, outside the app tooling.
 | `lontara-letters/audio/` | 138 syllable clips (23 consonants x 6 vowels) | Recorded by the project author and split by script; every clip was reviewed by ear. 114 are flagged as clipped (loud peaks), which is audible but not a defect in content. |
 | `lontara-letters/audio_manifest.csv` | One row per clip with timing and review fields | Generated. |
 | `fonts/noto-sans-buginese/` | Font and licence (SIL OFL 1.1) | Google Noto project. |
+| `manuscript/page-001.jpg` | Scan of the first page of NBG-Boeg 188, volume 1 (scan 10, pencil page number 1), 2717 x 4441 px | Leiden University Libraries, unchanged master JPEG. |
+| `manuscript/page-001.json` | 22 lines (title and 21 text lines), 218 words, format version 2 | Text: the published Latin edition of manuscript page [1] (see below), cut into lines in proportion to the ink width of each line. Lontara is derived from that Latin by rule (one letter per syllable, final consonants and gemination not written, é = sign E, e = sign AE). Word boxes are shares of the line, not measured. Line boundaries can be off by a few syllables. Not checked by a reader of Lontara. Made by `scripts/manuscript/edition_page.py` and `build_page_json.py`. |
 
 ## Lexicon status (read this before using it)
 
@@ -27,12 +29,14 @@ Each reading carries statuses copied from the extraction pipeline. They describe
 
 ## Not included on purpose
 
-- Manuscript page images and transcriptions: no transcription of any manuscript page exists yet. A demo page needs a reader of Lontara to validate it.
-- Books and dictionaries by other authors (the Indonesian translation of NBG 188, the Said 1977 dictionary): third-party material, not part of the app data. If used for private evaluation, they are cited in the README of the repo with their licences.
+- Other manuscript pages: only the demo page is included.
+- Reading the handwriting with vision models: tested on the demo page with three models (Gemini 4 Hydrogen, Opus 5.5, GPT-6.2 Sol). They did not agree with each other (mean similarity 0.09 to 0.25), so no model reading is used. Details in `docs/data/05-bahan-siap-pakai.md`.
+- The rest of the edition text, its Indonesian translation, and the Said 1977 dictionary are not part of the app data.
 
 ## Provenance and licences
 
 - Leiden University Libraries, NBG-Boeg 188 and the 1874 dictionary by B. F. Matthes: public domain as stated by the holder at the time of download.
+- Text of the demo page: *La Galigo menurut naskah NBG 188*, jilid 1, edisi kedua. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre, co-editor Nurhayati Rahman. Jakarta: Yayasan Pustaka Obor Indonesia and KITLV-Jakarta, 2017, pp. 62 to 64. Obtained from oxis.org, which states CC BY-NC 4.0 for its collection.
 - Noto Sans Buginese: SIL Open Font License 1.1 (`fonts/noto-sans-buginese/OFL.txt`).
 - Syllable audio: recorded by the project author.
 - Everything derived (lexicon readings, glosses, glyph renders): produced for this project with the models and scripts documented in `docs/data/06-ekstraksi-kamus.md`.
