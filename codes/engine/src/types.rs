@@ -57,6 +57,17 @@ pub enum OutOfScopeReason {
     NoVowel,
     /// A letter and vowel pair that letters.csv has no row for. This is a data defect and is reported, not hidden.
     MissingLetterData { key: String },
+    /// A character that is not a Lontara letter or a vowel sign (a Latin letter, a mark, a space).
+    NonLontara(char),
+    /// A vowel sign without a letter before it, or a second sign after a letter.
+    MalformedSyllable { text: String },
+    /// More syllables than the engine reads in one word. Word segmentation is not attempted.
+    NoSegmentation { syllables: usize, max: usize },
+    /// More possible readings than the engine will rank. It does not sample.
+    TooManyReadings { count: u64, max: u64 },
+    /// The Mapping table has no rule for this Lontara letter at this position (for example a word-initial
+    /// prenasalized letter, which the data never shows).
+    NoReadingForLetter { letter: String, position: &'static str },
 }
 
 impl OutOfScopeReason {
@@ -69,6 +80,11 @@ impl OutOfScopeReason {
             OutOfScopeReason::UnmappedSymbol { .. } => "unmapped_symbol",
             OutOfScopeReason::NoVowel => "no_vowel",
             OutOfScopeReason::MissingLetterData { .. } => "missing_letter_data",
+            OutOfScopeReason::NonLontara(_) => "non_lontara",
+            OutOfScopeReason::MalformedSyllable { .. } => "malformed_syllable",
+            OutOfScopeReason::NoSegmentation { .. } => "no_segmentation",
+            OutOfScopeReason::TooManyReadings { .. } => "too_many_readings",
+            OutOfScopeReason::NoReadingForLetter { .. } => "no_reading_for_letter",
         }
     }
 }

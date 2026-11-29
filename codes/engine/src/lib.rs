@@ -1,16 +1,30 @@
 //! Pure orthography engine. No I/O, no network, no database, no clock, no randomness.
 //! The same input gives the same output. Readings are decided by this code and its tests, never by a model.
 //!
-//! Done so far (orthography-engine spec): the letter table, the embedded Matthes mapping table, and
-//! Latin to Lontara. Lontara to ranked candidates comes in a later task.
+//! Latin to Lontara (`encode`), Lontara to ranked Latin candidates (`decode`), the normalized spelling of a
+//! reading (`canonical_latin`), and the honesty tier of every result.
 
+pub mod canonical;
 pub mod csvparse;
+pub mod decode;
 pub mod encode;
+pub mod evidence;
 pub mod letters;
+pub mod lontara;
 pub mod mapping;
+mod segment;
 pub mod types;
 
-pub use encode::{MAX_WORD_CHARS, encode, encode_with};
+pub use canonical::{canonical_latin, canonical_latin_with};
+pub use decode::{
+    Candidate, DEFAULT_MAX_CANDIDATES, DecodeOptions, DecodeResult, MAX_READINGS, Reencode, decode, decode_text,
+    decode_with, decode_word, reproduces,
+};
+pub use encode::{MAX_WORD_CHARS, encode, encode_all, encode_with};
+pub use evidence::{
+    EvidenceReading, EvidenceRef, LatinConfidence, LontaraStatus, SkipReason, SkippedEvidence, evidence_weight,
+};
+pub use lontara::{LontaraSyllable, MAX_SYLLABLES, parse_word, split_words};
 pub use mapping::{MappingTable, Position, RuleStatus};
 pub use types::{
     Alternative, AlternativeSource, EncodeResult, Omitted, OmittedKind, OutOfScopeReason, SymbolKind, SyllableOut, Tier,

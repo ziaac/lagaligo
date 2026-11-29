@@ -4,6 +4,8 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
 
+use unicode_normalization::UnicodeNormalization;
+
 use crate::csvparse::{self, CsvError};
 
 const EMBEDDED: &str = include_str!("../data/matthes_map.csv");
@@ -110,6 +112,14 @@ pub struct MappingTable {
     fold_marks: HashSet<char>,
     syllables: HashMap<String, SyllableRule>,
     rule_count: usize,
+    /// Run rules by Lontara letter and position, best first. Used to read Lontara.
+    by_letter: HashMap<(Position, String), Vec<ClusterRule>>,
+    /// For each vowel sign, the most frequent Matthes spelling of it (the normalized spelling of candidates).
+    canonical_nuclei: HashMap<String, String>,
+    /// For each vowel sign, the most frequent spelling with a diaeresis. It keeps an `o` and a following `e` apart.
+    hiatus_nuclei: HashMap<String, String>,
+    /// Final consonant rules, best first.
+    final_list: Vec<FinalRule>,
 }
 
 static EMBEDDED_TABLE: OnceLock<MappingTable> = OnceLock::new();
@@ -141,6 +151,10 @@ impl MappingTable {
             fold_marks: HashSet::new(),
             syllables: HashMap::new(),
             rule_count: 0,
+            by_letter: HashMap::new(),
+            canonical_nuclei: HashMap::new(),
+            hiatus_nuclei: HashMap::new(),
+            final_list: Vec::new(),
         };
 
         for (index, row) in rows.iter().enumerate().skip(1) {
@@ -238,7 +252,49 @@ impl MappingTable {
         for list in table.vowels.values_mut() {
             list.sort_by(|a, b| b.support.cmp(&a.support).then_with(|| a.rule_id.cmp(&b.rule_id)));
         }
+
+        // Derived lookups. HashMap iteration order is never used for output: every list is sorted by a fixed key.
+        for rule in table.clusters.values().flatten() {
+            table.by_letter.entry((rule.position, rule.letter.clone())).or_default().push(rule.clone());
+        }
+        for list in table.by_letter.values_mut() {
+            list.sort_by(|a, b| b.support.cmp(&a.support).then_with(|| a.rule_id.cmp(&b.rule_id)));
+        }
+        let mut all_vowels: Vec<&VowelRule> = table.vowels.values().flatten().collect();
+        all_vowels.sort_by(|a, b| b.support.cmp(&a.support).then_with(|| a.rule_id.cmp(&b.rule_id)));
+        let mut canonical = HashMap::new();
+        let mut hiatus = HashMap::new();
+        for rule in all_vowels {
+            canonical.entry(rule.sign.clone()).or_insert_with(|| rule.nucleus.clone());
+            if rule.nucleus.nfd().any(|c| c == '\u{0308}') {
+                hiatus.entry(rule.sign.clone()).or_insert_with(|| rule.nucleus.clone());
+            }
+        }
+        table.canonical_nuclei = canonical;
+        table.hiatus_nuclei = hiatus;
+        let mut finals: Vec<FinalRule> = table.finals.values().cloned().collect();
+        finals.sort_by(|a, b| b.support.cmp(&a.support).then_with(|| a.rule_id.cmp(&b.rule_id)));
+        table.final_list = finals;
         Ok(table)
+    }
+
+    /// Run rules for a Lontara letter (for example `KA`) at a position, best first. Empty when there is none.
+    pub fn cluster_rules_for_letter(&self, position: Position, letter: &str) -> &[ClusterRule] {
+        self.by_letter.get(&(position, letter.to_string())).map(Vec::as_slice).unwrap_or(&[])
+    }
+
+    /// The normalized spelling of a vowel sign: its most frequent Matthes spelling in the data.
+    pub fn canonical_nucleus(&self, sign: &str) -> Option<&str> {
+        self.canonical_nuclei.get(sign).map(String::as_str)
+    }
+
+    /// The most frequent spelling of a vowel sign that carries a diaeresis, if the data has one.
+    pub fn hiatus_nucleus(&self, sign: &str) -> Option<&str> {
+        self.hiatus_nuclei.get(sign).map(String::as_str)
+    }
+
+    pub fn final_rules(&self) -> &[FinalRule] {
+        &self.final_list
     }
 
     pub fn rule_count(&self) -> usize {

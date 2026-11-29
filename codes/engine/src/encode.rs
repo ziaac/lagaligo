@@ -5,100 +5,14 @@
 //! than one Lontara outcome, the one with the highest support is used, ties are broken by rule id, and the other
 //! outcomes are returned as alternatives.
 
-use unicode_normalization::UnicodeNormalization;
-
 use crate::letters::syllable_text;
-use crate::mapping::{ClusterRule, MappingTable, Position, VowelRule};
+use crate::mapping::{MappingTable, RuleStatus};
+use crate::segment::analyze;
 use crate::types::{
-    Alternative, AlternativeSource, EncodeResult, Omitted, OmittedKind, OutOfScopeReason, SymbolKind, SyllableOut, Tier,
+    Alternative, AlternativeSource, EncodeResult, Omitted, OmittedKind, OutOfScopeReason, SyllableOut, Tier,
 };
 
-pub const MAX_WORD_CHARS: usize = 64;
-
-#[derive(Debug, Clone)]
-struct Unit {
-    base: char,
-    marks: Vec<char>,
-}
-
-fn is_combining(c: char) -> bool {
-    ('\u{0300}'..='\u{036F}').contains(&c)
-}
-
-fn is_vowel(c: char) -> bool {
-    matches!(c, 'a' | 'e' | 'i' | 'o' | 'u')
-}
-
-fn unit_nfc(unit: &Unit) -> String {
-    std::iter::once(unit.base).chain(unit.marks.iter().copied()).nfc().collect()
-}
-
-fn run_nfc(run: &[Unit]) -> String {
-    run.iter().flat_map(|u| std::iter::once(u.base).chain(u.marks.iter().copied())).nfc().collect()
-}
-
-/// Lowercase NFD text into letter units. Anything that is not a Latin letter or a combining mark is rejected.
-fn units_of(text: &str) -> Result<Vec<Unit>, OutOfScopeReason> {
-    let mut out: Vec<Unit> = Vec::new();
-    for c in text.nfd() {
-        if is_combining(c) {
-            match out.last_mut() {
-                Some(unit) => unit.marks.push(c),
-                None => return Err(OutOfScopeReason::UnmappedSymbol { kind: SymbolKind::Mark, symbol: c.to_string() }),
-            }
-        } else if c.is_ascii_lowercase() {
-            out.push(Unit { base: c, marks: Vec::new() });
-        } else {
-            return Err(OutOfScopeReason::NonLetter(c));
-        }
-    }
-    Ok(out)
-}
-
-struct Segmented {
-    /// runs[i] is the consonant run before nucleus i. The last item is the run after the last nucleus.
-    runs: Vec<Vec<Unit>>,
-    /// Nuclei in NFC. The pair o + e (marks on either, no diaeresis on e) is one nucleus: the table shows it as sign u.
-    nuclei: Vec<String>,
-}
-
-fn segment(units: &[Unit]) -> Segmented {
-    let mut runs = Vec::new();
-    let mut nuclei = Vec::new();
-    let mut current: Vec<Unit> = Vec::new();
-    let mut i = 0;
-    while i < units.len() {
-        let unit = &units[i];
-        if is_vowel(unit.base) {
-            let mut raw: Vec<char> = std::iter::once(unit.base).chain(unit.marks.iter().copied()).collect();
-            let next_is_e = i + 1 < units.len() && units[i + 1].base == 'e' && !units[i + 1].marks.contains(&'\u{0308}');
-            if unit.base == 'o' && next_is_e {
-                raw.push('e');
-                raw.extend(units[i + 1].marks.iter().copied());
-                i += 1;
-            }
-            nuclei.push(raw.into_iter().nfc().collect());
-            runs.push(std::mem::take(&mut current));
-        } else {
-            current.push(unit.clone());
-        }
-        i += 1;
-    }
-    runs.push(current);
-    Segmented { runs, nuclei }
-}
-
-/// The run with marks folded. A mark the table does not fold makes the word out of scope, with the unit named.
-fn fold_run(table: &MappingTable, run: &[Unit]) -> Result<String, OutOfScopeReason> {
-    let mut folded = String::new();
-    for unit in run {
-        if unit.marks.iter().any(|m| !table.folds_mark(*m)) {
-            return Err(OutOfScopeReason::UnmappedSymbol { kind: SymbolKind::Mark, symbol: unit_nfc(unit) });
-        }
-        folded.push(unit.base);
-    }
-    Ok(folded)
-}
+pub use crate::segment::MAX_WORD_CHARS;
 
 fn omitted_kind(coda: &str, onset: &str) -> OmittedKind {
     if coda == onset {
@@ -108,6 +22,10 @@ fn omitted_kind(coda: &str, onset: &str) -> OmittedKind {
     } else {
         OmittedKind::Other
     }
+}
+
+pub(crate) fn omitted_kind_of(coda: &str, onset: &str) -> OmittedKind {
+    omitted_kind(coda, onset)
 }
 
 pub fn encode(input: &str) -> EncodeResult {
@@ -121,39 +39,20 @@ pub fn encode_with(table: &MappingTable, input: &str) -> EncodeResult {
     }
 }
 
+fn syllable_key(letter: &str, sign: &str) -> String {
+    format!("{}_{}", letter.to_lowercase(), sign)
+}
+
 fn try_encode(table: &MappingTable, input: &str) -> Result<EncodeResult, OutOfScopeReason> {
-    let count = input.chars().count();
-    if count == 0 {
-        return Err(OutOfScopeReason::EmptyInput);
-    }
-    if count > MAX_WORD_CHARS {
-        return Err(OutOfScopeReason::TooLong { max: MAX_WORD_CHARS, found: count });
-    }
-    let units = units_of(&input.to_lowercase())?;
-    let seg = segment(&units);
-    if seg.nuclei.is_empty() {
-        return Err(OutOfScopeReason::NoVowel);
-    }
+    let analysis = analyze(table, input)?;
 
     let mut syllables: Vec<SyllableOut> = Vec::new();
     let mut omitted: Vec<Omitted> = Vec::new();
     let mut statuses = Vec::new();
-    // Rules per syllable, kept for the alternatives.
-    let mut choices: Vec<(&[ClusterRule], &[VowelRule])> = Vec::new();
 
-    for (index, nucleus) in seg.nuclei.iter().enumerate() {
-        let position = if index == 0 { Position::Initial } else { Position::Medial };
-        let folded = fold_run(table, &seg.runs[index])?;
-        let run_rules = table.cluster_rules(position, &folded).ok_or_else(|| OutOfScopeReason::UnmappedSymbol {
-            kind: SymbolKind::Run,
-            symbol: run_nfc(&seg.runs[index]),
-        })?;
-        let vowel_rules = table
-            .vowel_rules(nucleus)
-            .ok_or_else(|| OutOfScopeReason::UnmappedSymbol { kind: SymbolKind::Vowel, symbol: nucleus.clone() })?;
-        let (run_rule, vowel_rule) = (&run_rules[0], &vowel_rules[0]);
-
-        let key = format!("{}_{}", run_rule.letter.to_lowercase(), vowel_rule.sign);
+    for (index, s) in analysis.syllables.iter().enumerate() {
+        let (run_rule, vowel_rule) = (&s.run_rules[0], &s.vowel_rules[0]);
+        let key = syllable_key(&run_rule.letter, &vowel_rule.sign);
         let lontara = syllable_text(&run_rule.letter, &vowel_rule.sign)
             .ok_or_else(|| OutOfScopeReason::MissingLetterData { key: key.clone() })?;
         let syllable_status = table.syllable_rule(&key).map(|r| r.status);
@@ -161,7 +60,7 @@ fn try_encode(table: &MappingTable, input: &str) -> Result<EncodeResult, OutOfSc
         statuses.push(run_rule.status);
         statuses.push(vowel_rule.status);
         // A syllable row missing from the table counts as flagged, never as proven.
-        statuses.push(syllable_status.unwrap_or(crate::mapping::RuleStatus::Flagged));
+        statuses.push(syllable_status.unwrap_or(RuleStatus::Flagged));
 
         if !run_rule.coda.is_empty() {
             omitted.push(Omitted {
@@ -172,8 +71,8 @@ fn try_encode(table: &MappingTable, input: &str) -> Result<EncodeResult, OutOfSc
         }
         syllables.push(SyllableOut {
             index,
-            run: run_nfc(&seg.runs[index]),
-            nucleus: nucleus.clone(),
+            run: s.run_text.clone(),
+            nucleus: s.nucleus.clone(),
             letter: run_rule.letter.clone(),
             sign: vowel_rule.sign.clone(),
             lontara: lontara.to_string(),
@@ -183,28 +82,20 @@ fn try_encode(table: &MappingTable, input: &str) -> Result<EncodeResult, OutOfSc
             vowel_variable: vowel_rule.variable,
             letter_tier: Tier::from_statuses(syllable_status),
         });
-        choices.push((run_rules, vowel_rules));
     }
 
-    // The run after the last vowel. Only final consonants with support in the table are allowed (currently ng).
-    let last_run = seg.runs.last().expect("segment always returns at least one run");
-    let final_folded = fold_run(table, last_run)?;
-    if !final_folded.is_empty() {
-        let rule = table.final_rule(&final_folded).ok_or_else(|| OutOfScopeReason::UnmappedSymbol {
-            kind: SymbolKind::Final,
-            symbol: run_nfc(last_run),
-        })?;
+    if let Some(rule) = analysis.final_rule {
         statuses.push(rule.status);
-        omitted.push(Omitted { kind: OmittedKind::Final, text: final_folded, before_syllable: None });
+        omitted.push(Omitted { kind: OmittedKind::Final, text: analysis.final_folded.clone(), before_syllable: None });
     }
 
     let texts: Vec<String> = syllables.iter().map(|s| s.lontara.clone()).collect();
     let mut alternatives = Vec::new();
-    for (index, (run_rules, vowel_rules)) in choices.iter().enumerate() {
+    for (index, s) in analysis.syllables.iter().enumerate() {
         let chosen_sign = &syllables[index].sign;
         let chosen_letter = &syllables[index].letter;
-        for rule in run_rules.iter().skip(1) {
-            let key = format!("{}_{}", rule.letter.to_lowercase(), chosen_sign);
+        for rule in s.run_rules.iter().skip(1) {
+            let key = syllable_key(&rule.letter, chosen_sign);
             let text = syllable_text(&rule.letter, chosen_sign).ok_or(OutOfScopeReason::MissingLetterData { key })?;
             alternatives.push(Alternative {
                 syllable: index,
@@ -216,8 +107,8 @@ fn try_encode(table: &MappingTable, input: &str) -> Result<EncodeResult, OutOfSc
                 share: rule.share,
             });
         }
-        for rule in vowel_rules.iter().skip(1) {
-            let key = format!("{}_{}", chosen_letter.to_lowercase(), rule.sign);
+        for rule in s.vowel_rules.iter().skip(1) {
+            let key = syllable_key(chosen_letter, &rule.sign);
             let text = syllable_text(chosen_letter, &rule.sign).ok_or(OutOfScopeReason::MissingLetterData { key })?;
             alternatives.push(Alternative {
                 syllable: index,
@@ -250,10 +141,42 @@ fn replace_one(texts: &[String], index: usize, replacement: &str) -> String {
         .collect()
 }
 
+/// Every Lontara string that the table gives for this Latin word, over all combinations of the choices at each
+/// run and each vowel. It is an independent way to enumerate the outcomes (a product, not a per-syllable check)
+/// and serves as the oracle for the forward check of candidates. None when the word is out of scope or when there
+/// are more than `limit` outcomes.
+pub fn encode_all(table: &MappingTable, input: &str, limit: usize) -> Option<Vec<String>> {
+    let analysis = analyze(table, input).ok()?;
+    let mut results: Vec<String> = vec![String::new()];
+    for s in &analysis.syllables {
+        let mut options: Vec<&str> = Vec::new();
+        for run_rule in s.run_rules {
+            for vowel_rule in s.vowel_rules {
+                options.push(syllable_text(&run_rule.letter, &vowel_rule.sign)?);
+            }
+        }
+        options.sort_unstable();
+        options.dedup();
+        let mut next = Vec::with_capacity(results.len() * options.len());
+        for prefix in &results {
+            for option in &options {
+                next.push(format!("{prefix}{option}"));
+            }
+        }
+        if next.len() > limit {
+            return None;
+        }
+        results = next;
+    }
+    results.sort();
+    results.dedup();
+    Some(results)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::types::OutOfScopeReason as R;
+    use crate::types::{OutOfScopeReason as R, SymbolKind};
 
     fn lontara(input: &str) -> String {
         let result = encode(input);
@@ -390,20 +313,11 @@ mod tests {
 
     #[test]
     fn unmapped_pieces_are_named() {
-        assert_eq!(
-            encode("fa").reason,
-            Some(R::UnmappedSymbol { kind: SymbolKind::Run, symbol: "f".into() })
-        );
+        assert_eq!(encode("fa").reason, Some(R::UnmappedSymbol { kind: SymbolKind::Run, symbol: "f".into() }));
         // plain u has no rule (the data writes the sign u as oe)
-        assert_eq!(
-            encode("ku").reason,
-            Some(R::UnmappedSymbol { kind: SymbolKind::Vowel, symbol: "u".into() })
-        );
+        assert_eq!(encode("ku").reason, Some(R::UnmappedSymbol { kind: SymbolKind::Vowel, symbol: "u".into() }));
         // a mark on a consonant that the table does not fold
-        assert!(matches!(
-            encode("k\u{326}a").reason,
-            Some(R::UnmappedSymbol { kind: SymbolKind::Mark, .. })
-        ));
+        assert!(matches!(encode("k\u{326}a").reason, Some(R::UnmappedSymbol { kind: SymbolKind::Mark, .. })));
     }
 
     #[test]
@@ -415,5 +329,20 @@ mod tests {
     fn out_of_scope_results_carry_no_lontara_and_no_syllables() {
         let result = encode("fa");
         assert!(result.lontara.is_none() && result.syllables.is_empty() && result.alternatives.is_empty());
+    }
+
+    #[test]
+    fn encode_all_lists_every_outcome_and_contains_the_result() {
+        let table = MappingTable::embedded();
+        let word = "g\u{e2}m\u{303}p\u{e5}";
+        let all = encode_all(table, word, 1000).expect("small word");
+        let best = encode(word).lontara.unwrap();
+        assert!(all.contains(&best));
+        assert!(all.len() >= 4, "two runs and two vowels give at least four outcomes: {all:?}");
+    }
+
+    #[test]
+    fn encode_all_gives_up_beyond_its_limit() {
+        assert_eq!(encode_all(MappingTable::embedded(), "g\u{e2}m\u{303}p\u{e5}", 1), None);
     }
 }
