@@ -33,16 +33,16 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 4.4 Tier assignment from the rows used. _Requirements: 6.1, 6.4_
   - [x] 4.5 Example tests for the five hypothesis rows from design section 2.2. Report which hold and which do not. _Requirements: 3_
 
-- [ ] 5. Engine: Lontara to ranked candidates
-  - [ ] 5.1 Lontara syllable parser and out-of-scope handling (unknown character, over 24 syllables, empty). _Requirements: 4.6, 4.7_
-  - [ ] 5.2 Beam search over coda choices with gemination, rendering through the Mapping table, forward verification of every candidate. _Requirements: 4.1 to 4.3_
-  - [ ] 5.3 Evidence input type and the fixed ranking rule with its weight table. Cap, `truncated`, deterministic order, multi-word handling. _Requirements: 4.4, 4.5, 4.8, 5.2, 5.3_
-  - [ ] 5.4 Types that make `Proven` unreachable for evidence (no setter path). _Requirements: 6.2, 6.3_
+- [x] 5. Engine: Lontara to ranked candidates
+  - [x] 5.1 Lontara syllable parser and out-of-scope handling (unknown character, over 24 syllables, empty). _Requirements: 4.6, 4.7_
+  - [x] 5.2 Beam search over coda choices with gemination, rendering through the Mapping table, forward verification of every candidate. _Requirements: 4.1 to 4.3_
+  - [x] 5.3 Evidence input type and the fixed ranking rule with its weight table. Cap, `truncated`, deterministic order, multi-word handling. _Requirements: 4.4, 4.5, 4.8, 5.2, 5.3_
+  - [x] 5.4 Types that make `Proven` unreachable for evidence (no setter path). _Requirements: 6.2, 6.3_
 
-- [ ] 6. Property-based tests (`proptest`), run in Docker
-  - [ ] 6.1 Generators for valid Latin words and for arbitrary Unicode strings. _Requirements: 11.1_
-  - [ ] 6.2 Implement P1 to P12 from design section 3. Save failing seeds as regression cases. _Requirements: 11.1_
-  - [ ] 6.3 If a property fails, show the output and fix the code or the stated property, and say which. _Requirements: 11.1_
+- [x] 6. Property-based tests (`proptest`), run in Docker
+  - [x] 6.1 Generators for valid Latin words and for arbitrary Unicode strings. _Requirements: 11.1_
+  - [x] 6.2 Implement P1 to P12 from design section 3. Save failing seeds as regression cases. _Requirements: 11.1_
+  - [x] 6.3 If a property fails, show the output and fix the code or the stated property, and say which. _Requirements: 11.1_
 
 - [ ] 7. Lexicon schema and import
   - [ ] 7.1 Migration `0002_lexicon.sql` (design section 4). _Requirements: 7.1_

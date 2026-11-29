@@ -59,7 +59,7 @@ Spec 1 of 2 (the second is the manuscript viewer). The engine converts between L
 
 1. WHEN given a Lontara word, THE Engine SHALL return a list of candidates, each a Latin reading in normalized Matthes spelling.
 2. THE Engine SHALL generate candidates by choosing, at each syllable boundary and at the word end, either no final consonant or one final consonant from the allowed set in the Mapping table, including gemination of the next syllable's consonant.
-3. FOR EVERY candidate, re-encoding the candidate with the Engine SHALL give exactly the input Lontara.
+3. FOR EVERY candidate, THE Engine SHALL verify in the forward direction that the input Lontara is one of the outcomes that the Mapping table gives for that candidate (the result of encoding it, or one of the outcomes it lists for a variable run or vowel, in any combination). THE candidate SHALL record whether the input is exactly the result of encoding it (`exact`) or only one of the listed outcomes (`via_alternative`). A candidate that fails this check SHALL NOT be returned.
 4. THE Engine SHALL return at most N candidates (default 50) and SHALL set `truncated = true` whenever candidates were cut. THE Engine SHALL NOT silently drop candidates.
 5. THE candidate list SHALL contain no duplicates and SHALL have a stable order.
 6. IF the input contains a character outside the Lontara table, THEN THE Engine SHALL return `out_of_scope` for that word, name the character, and return no candidates.
@@ -67,6 +67,7 @@ Spec 1 of 2 (the second is the manuscript viewer). The engine converts between L
 8. WHEN the input contains several words separated by spaces or by the Lontara marks U+1A1E and U+1A1F, THE Engine SHALL process each word independently, in order, and SHALL keep each word's result separate.
 9. THE set of final consonants used for candidates SHALL contain only consonants that have support in the Mapping table (currently `ng` only). THE Engine SHALL NOT add a final consonant without support in the data.
 10. THE UI and the API SHALL state that this set is only what appears in Matthes's spelling, which may not mark the glottal stop. A candidate that would need a glottal stop, or any other final consonant outside the set, SHALL be reported as out of scope, and SHALL NOT be called wrong.
+11. WHEN the number of possible readings of a word is more than 100,000, THE Engine SHALL return `out_of_scope` with the reason `too_many_readings` and the count. THE Engine SHALL NOT sample or guess. WHEN a Lontara letter has no rule at its position (for example a word-initial prenasalized letter), THE Engine SHALL return `out_of_scope` and name the letter and the position.
 
 ## Requirement 5: Ranking and lexicon evidence
 

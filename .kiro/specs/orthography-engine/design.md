@@ -121,7 +121,7 @@ Generators build valid Matthes-normalized Latin words from the Mapping table's `
 | ID | Property | Validates |
 |---|---|---|
 | P1 | Round trip: for any generated Latin word `w`, `decode(encode(w))` contains the canonical form of `w`, when `truncated` is false. | R3, R4 |
-| P2 | Soundness: for every candidate `c` returned by `decode(L)`, `encode(c) == L`. | R4.3 |
+| P2 | Soundness: for every candidate `c` returned by `decode(L)`, `L` is one of the outcomes of `c` (checked by `reproduces`, and cross-checked against `encode_all(c)`, an independent enumeration of all outcomes). `exact` holds exactly when `encode(c)` equals `L`. No candidate is dropped by verification. | R4.3 |
 | P3 | Determinism: calling `encode` and `decode` twice, and in a different thread, gives identical output including order. | R3.5 |
 | P4 | Output alphabet: every `encode` output char is in U+1A00 to U+1A1F or a space. | R3.1 |
 | P5 | Normalization is idempotent, and NFC and NFD forms of any input give the same result. | R2.5 |
@@ -132,6 +132,7 @@ Generators build valid Matthes-normalized Latin words from the Mapping table's `
 | P10 | Unmapped symbol: inserting a symbol not in the Mapping table into a valid word yields `OutOfScope` naming that symbol, with no candidates. | R2.4 |
 | P11 | Word independence: results for `a + " " + b` equal the results of `a` and `b` computed separately. | R4.8 |
 | P12 | Cap honesty: if the full candidate set (computed with a very high cap) is larger than N, then `truncated` is true, and the returned list is a prefix of the full ranked list. | R4.4 |
+| P13 | Vowels next to each other: for Lontara words made of vowel-only syllables and a few others, every candidate still reproduces the input, and an `o` followed by a bare `e` is written with a diaeresis in every candidate (the pair `oe` would merge into the sign u). Added after a mutation test showed that P1 to P12 did not reach this case. | R4.1, R4.3 |
 
 Example-based tests also cover the five sample rows in section 2.2 (once the Mapping table is reviewed), and a fixture check that old reference numbers are reproduced (rule 73).
 
