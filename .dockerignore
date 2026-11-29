@@ -1,0 +1,33 @@
+# Secrets and environment files never enter an image or a build context.
+.env
+.env.*
+!.env.example
+credentials/
+**/credentials/
+
+# Version control and tooling
+.git
+.kiro
+.agents
+**/node_modules
+**/target
+**/build
+**/.react-router
+
+# Not needed by any service
+assets
+agents
+docs
+scripts
+KIROWEEN.txt
+project-global-rule.md
+read_folder.md
+
+# resources: only what the services need
+resources/*
+!resources/lexicon
+resources/lexicon/*
+!resources/lexicon/lexicon.jsonl
+!resources/lontara-letters
+resources/lontara-letters/*
+!resources/lontara-letters/letters.csv

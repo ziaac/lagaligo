@@ -1,0 +1,82 @@
+# Local development only. The database here is a LOCAL PostgreSQL, never the Dokploy "dbpg".
+# Setup: copy .env.example to .env, then: docker compose up --build
+# Tests:  scripts/test.ps1  (or: docker compose --profile tools run --rm --build engine-test)
+
+name: lagaligo
+
+services:
+  db:
+    # PostgreSQL 19.0 (Docker official image, checked 2026-11-29). Keep the same major as dbpg in Dokploy.
+    image: postgres:19.0-alpine3.24
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - dbdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: codes/backend/Dockerfile
+      target: runtime
+      args:
+        BUILD_ID: ${BUILD_ID:-local}
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      PORT: "8080"
+      RUST_LOG: info
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: codes/frontend/Dockerfile
+      target: runtime
+    environment:
+      BACKEND_URL: http://backend:8080
+      PORT: "3000"
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # Tools: docker compose --profile tools run --rm --build <name>
+  engine-test:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: codes/backend/Dockerfile
+      target: test
+    command: ["cargo", "test", "-p", "lagaligo-engine"]
+
+  backend-test:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: codes/backend/Dockerfile
+      target: test
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    command: ["cargo", "test", "-p", "lagaligo-backend"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend-test:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: codes/frontend/Dockerfile
+      target: test
+
+volumes:
+  dbdata:

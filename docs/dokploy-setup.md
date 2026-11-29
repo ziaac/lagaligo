@@ -1,0 +1,58 @@
+# Dokploy setup (Task 1.9)
+
+The owner does these steps in the Dokploy UI. Values for secrets are typed in Dokploy only. They are never sent to the agent or committed.
+
+Project: `lagaligo`. Repository: `https://github.com/ziaac/lagaligo`, branch `main`.
+
+## 1. dbpg (PostgreSQL)
+
+1. Create a PostgreSQL database service named `dbpg`.
+2. Use image `postgres:19.0-alpine3.24` if Dokploy lets you choose, otherwise the newest it offers. Note the version.
+3. Deploy it. Open the page of `dbpg` and copy the internal connection details (host, port, user, password, database name). They are used only in step 2.
+
+## 2. backrust (backend)
+
+| Field | Value |
+|---|---|
+| Type | Application, provider Git (GitHub, public repo) |
+| Build type | Dockerfile |
+| Dockerfile path | `codes/backend/Dockerfile` |
+| Docker context path | `.` |
+| Docker build stage | `runtime` |
+| Domain | none (internal only) |
+
+Environment (Environment tab):
+
+- `DATABASE_URL`: `postgres://USER:PASSWORD@INTERNAL_HOST:5432/DBNAME`, built from the details of `dbpg`. Typed in Dokploy only.
+- `PORT`: `8080`
+
+Build-time argument (Build Time Arguments, not a secret): `BUILD_ID` = the short commit SHA you are deploying (for example `a1b2c3d`). Update it on each deploy, because it is how a deploy is proven.
+
+Then deploy. The container runs migrations on start, then listens on 8080.
+
+## 3. frontrouter (frontend)
+
+| Field | Value |
+|---|---|
+| Type | Application, provider Git (GitHub, public repo) |
+| Build type | Dockerfile |
+| Dockerfile path | `codes/frontend/Dockerfile` |
+| Docker context path | `.` |
+| Docker build stage | `runtime` |
+| Domain | `lagaligo.zia.ac`, container port `3000`, HTTPS on, certificate provider Let's Encrypt |
+
+Environment:
+
+- `BACKEND_URL`: `http://INTERNAL_HOST_OF_BACKRUST:8080`
+- `PORT`: `3000`
+
+The internal host name of `backrust` is shown by Dokploy for the application (its app name on the Dokploy network). It has not been verified from documentation, so read it from the UI and tell the agent what you found.
+
+DNS: an A record for `lagaligo.zia.ac` pointing to the Dokploy server must exist before the certificate can be issued.
+
+## 4. Proof (Task 1.10), done by the agent after you say the deploy finished
+
+1. `https://lagaligo.zia.ac/en` loads with a valid certificate.
+2. `https://lagaligo.zia.ac/api/health` returns `status: ok` and `build_id` equal to the pushed commit.
+3. The served page and bundle contain the expected strings (both languages).
+4. Both services were checked, not only one.
