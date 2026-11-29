@@ -16,13 +16,20 @@ Status of this table: every Matthes spelling rule below is **flagged: derived fr
 | Readings used for the derivation | 13931 |
 | Lontara syllables aligned to a Latin nucleus | 30355 |
 
-Thresholds, set by me and open to change: rules with fewer than 3 occurrences are not in the table (reported as out of scope); support below 10 is marked `low_support`; a share below 90% is marked `variable`; a word-initial spelling counts as known from 3 occurrences.
+**Thresholds.** These are choices, not facts. The owner approved them, and they can be changed in the constants at the top of `scripts/mapping/derive.py`. The tables below repeat them in their column headers.
+
+| Threshold | Value | Effect |
+|---|---|---|
+| Minimum occurrences | 3 | An outcome seen fewer times is not a rule. It is listed in section 7 as out of scope. |
+| Low support | below 10 | The row is marked `low_support`. |
+| Variable | share below 90% | The row is marked `variable`: other outcomes were seen. |
+| Known word-initial spelling | 3 occurrences | Needed before a spelling is used to split a run into coda and onset. |
 
 ## 2. Consonant runs before a vowel (onset, with the dropped coda)
 
 `coda` is written in Latin and not written in Lontara. `share` is the share among all occurrences of the same run in the same position. Rows with `variable` show real ambiguity in the data, not a mistake of the table.
 
-| Pos | Run | Coda dropped | Onset | Letter | Support | Share | Flags | Example |
+| Pos | Run | Coda dropped | Onset | Letter | Support (low below 10) | Share (variable below 90%) | Flags | Example |
 |---|---|---|---|---|---|---|---|---|
 | initial | (none) | - | - | A | 2175 | 99.9% | - | ôlo ᨕᨚᨒᨚ (kb_0002_L_010) |
 | initial | s | - | s | SA | 1791 | 100.0% | - | sidåkka ᨔᨗᨉᨛᨀ (kb_0002_L_003) |
@@ -91,7 +98,7 @@ Thresholds, set by me and open to change: rules with fewer than 3 occurrences ar
 
 The nucleus is written with its marks (NFC). `oe` stands for the vowel sign u. Rows whose outcome is the sign `e` or `ae` are tied to the unconfirmed vowel signs of `letters.csv`.
 
-| Nucleus | Sign | Support | Share | Flags | Example |
+| Nucleus | Sign | Support (low below 10) | Share (variable below 90%) | Flags | Example |
 |---|---|---|---|---|---|
 | a | a | 5485 | 99.0% | - | sidåkka ᨔᨗᨉᨛᨀ (kb_0002_L_003) |
 | a | ae | 54 | 1.0% | sign_e_or_ae;variable | sarra ᨔᨛᨑ (kb_0012_R_012) |
@@ -163,6 +170,8 @@ Counted over the 13931 used readings. Anything not listed here has fewer than 3 
 
 Readings with no final consonant: 11217. Readings with a final: 2714.
 
+**Limit of this set.** It is only what appears in Matthes's spelling. That spelling may not mark the glottal stop. A candidate that needs a glottal stop, or any other final consonant not listed here, is therefore not wrong. It is out of scope, and the engine says so. No other final consonant is added without support in the data.
+
 ## 5. Medial codas and mark folding
 
 A coda inside a word is written in Latin and not written in Lontara. `Share` is how often this coda precedes the given onset among all medial syllables with that onset. `geminate` means the coda equals the next onset.
@@ -206,7 +215,7 @@ Marks on vowel letters stay part of the nucleus symbol (section 3). Counts: U+03
 
 A syllable row is `proven` only if (a) the Unicode names and the romanization in `letters.csv` agree (letter name plus vowel, for example KA + i = `ki`), and (b) at least one `agree` reading supports the pair with the expected Latin consonant. Only plain consonants (not prenasalized, not the vowel carrier A) with the vowels a, i, u, o qualify. `validated=no` in `letters.csv` is a separate fact and is shown in the UI as it is. Support counts syllables whose Latin onset is the plain consonant and whose nucleus gives the same sign. Conflicts are syllables with the same letter and sign where the nucleus usually gives another sign.
 
-| Key | Lontara | Romanization | Latin onset | Support | Conflicts | Status |
+| Key | Lontara | Romanization | Latin onset | Support (low below 10) | Conflicts | Status |
 |---|---|---|---|---|---|---|
 | ka_a | ᨀ | ka | k | 744 | 4 | proven |
 | ka_i | ᨀᨗ | ki | k | 123 | 0 | proven |

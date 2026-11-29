@@ -35,7 +35,9 @@ Findings of Task 2 that shape the engine:
 
 - A run of consonants before a vowel splits into a dropped coda and an onset. Final consonants, geminates and nasals before consonants are all dropped in Lontara.
 - Some Latin runs have more than one Lontara outcome in the data: `mp` is MPA 80.5% and PA 18.9%, `ngk` is NGKA 72.5% and KA 27.5%. The engine encodes with the outcome of highest support and reports the others as alternatives. It never hides the variation.
-- The only regular final consonant is `ng` (all spellings fold to it). Other finals occur fewer than 3 times and are out of scope.
+- The only regular final consonant is `ng` (all spellings fold to it). Other finals occur fewer than 3 times and are out of scope. This set is only what appears in Matthes's spelling, which may not mark the glottal stop. A candidate with a glottal stop is out of scope, not wrong. No other final consonant is added without support in the data.
+- The four VA rows stay `flagged` with reason `name_mismatch`: the Unicode name of the letter is VA, while `letters.csv` and the lexicon read it as "w". The data records the exact reason and the support count. No exception is made, and no text says that "w" is certainly correct.
+- The thresholds (3, 10, 90 percent) are choices approved by the owner and can be changed. They are repeated in the report tables and shown in the UI.
 - The Latin vowel `a` or `â` is paired with the sign ae in 1.0% and 6.9% of cases, and `å` with the sign a in 4.8%. This is the e and ae uncertainty of `letters.csv` showing in the data.
 - Combining marks on consonants (tilde, double tilde, joiner) are folded. Marks on vowels are part of the nucleus symbol.
 

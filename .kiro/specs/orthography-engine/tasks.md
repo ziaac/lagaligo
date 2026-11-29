@@ -60,7 +60,7 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [ ] 9.2 Parity test (keys, empty values, placeholders, no em dash) and ESLint `react/jsx-no-literals`. Prove the parity test by breaking a key on purpose, seeing it fail, then reverting. _Requirements: 9.7 to 9.9_
   - [ ] 9.3 Translator page `/:lang/translate`: input, Latin to Lontara result with omitted consonants shown, Lontara to candidates with ranking, evidence cards, tier badges, skeletons, breadcrumb, (i) tooltips. Shareable via query string. _Requirements: 3, 4, 5, 6_
   - [ ] 9.4 `GlossView` and `pickGloss` with fallback label, uncertain mark, and the machine-translation note in both languages. _Requirements: 10_
-  - [ ] 9.5 `LimitsPanel` with proven, flagged, and out-of-scope explanations, visible on the translator page, in both languages. _Requirements: 6.5, 6.6_
+  - [ ] 9.5 `LimitsPanel` with proven, flagged, and out-of-scope explanations, visible on the translator page, in both languages. It also states: the final consonant set is only what Matthes's spelling shows (`ng`), a glottal stop is out of scope and not wrong; the exact reason of `name_mismatch` rows (VA); and the thresholds 3, 10 and 90 percent as changeable choices. _Requirements: 4.10, 6.5, 6.6, 6.8, 6.9_
   - [ ] 9.6 Check no mixed-language page in both languages. _Requirements: 9.10_
 
 - [ ] 10. Measurement report

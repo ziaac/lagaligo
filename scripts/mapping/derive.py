@@ -307,8 +307,16 @@ for row in letters:
     if not proven and not reasons:
         reasons.append("no_agree_support")
     total = support + conflicts
-    note = (f"proven: Unicode name matches romanization '{row['roman_draft']}' and agree support is {support}"
-            if proven else f"flagged: {', '.join(reasons)}")
+    if proven:
+        note = f"proven: Unicode name matches romanization '{row['roman_draft']}' and agree support is {support}"
+    elif "name_mismatch" in reasons:
+        # Exact reason, no claim about which reading is right.
+        note = (f"flagged: name_mismatch. The Unicode name of the letter is {cons} (stem '{stem}'), while letters.csv "
+                f"reads it as '{row['roman_draft']}'. The lexicon pairs the Latin onset '{expected}' with this letter "
+                f"(agree support {support}, conflicts {conflicts}). Data support shows that the model readings are "
+                f"consistent, not that the reading is correct. Not reviewed by a Lontara reader")
+    else:
+        note = f"flagged: {', '.join(reasons)}"
     if proven and support < LOW_SUPPORT:
         note += " (low support)"
     rows.append({"kind": "syllable", "position": "", "symbol": row["key"], "coda": "", "onset": expected if expected is not None else "",
@@ -377,10 +385,15 @@ md.append(md_table(["Item", "Count"], [
     ("Readings used for the derivation", stats["used"]),
     ("Lontara syllables aligned to a Latin nucleus", stats["syllables"]),
 ]))
-md.append("\nThresholds, set by me and open to change: rules with fewer than "
-          f"{MIN_TOTAL} occurrences are not in the table (reported as out of scope); support below {LOW_SUPPORT} is marked "
-          f"`low_support`; a share below {int(VARIABLE_SHARE * 100)}% is marked `variable`; a word-initial spelling counts as "
-          f"known from {INITIAL_MIN} occurrences.\n")
+md.append("\n**Thresholds.** These are choices, not facts. The owner approved them, and they can be changed in the constants "
+          "at the top of `scripts/mapping/derive.py`. The tables below repeat them in their column headers.\n")
+md.append(md_table(["Threshold", "Value", "Effect"], [
+    ("Minimum occurrences", MIN_TOTAL, "An outcome seen fewer times is not a rule. It is listed in section 7 as out of scope."),
+    ("Low support", f"below {LOW_SUPPORT}", "The row is marked `low_support`."),
+    ("Variable", f"share below {int(VARIABLE_SHARE * 100)}%", "The row is marked `variable`: other outcomes were seen."),
+    ("Known word-initial spelling", f"{INITIAL_MIN} occurrences", "Needed before a spelling is used to split a run into coda and onset."),
+]))
+md.append("")
 
 md.append("## 2. Consonant runs before a vowel (onset, with the dropped coda)\n")
 md.append("`coda` is written in Latin and not written in Lontara. `share` is the share among all occurrences of the same "
@@ -390,14 +403,16 @@ for r in rows:
     if r["kind"] == "cluster":
         body.append((r["position"], r["symbol"] or "(none)", r["coda"] or "-", r["onset"] or "-", r["outcome"],
                      r["support"], pct(r["share"]), r["flags"] or "-", r["example"]))
-md.append(md_table(["Pos", "Run", "Coda dropped", "Onset", "Letter", "Support", "Share", "Flags", "Example"], body))
+md.append(md_table(["Pos", "Run", "Coda dropped", "Onset", "Letter", f"Support (low below {LOW_SUPPORT})",
+                    f"Share (variable below {int(VARIABLE_SHARE * 100)}%)", "Flags", "Example"], body))
 
 md.append("\n## 3. Vowel nuclei\n")
 md.append("The nucleus is written with its marks (NFC). `oe` stands for the vowel sign u. Rows whose outcome is the sign "
           "`e` or `ae` are tied to the unconfirmed vowel signs of `letters.csv`.\n")
 body = [(r["symbol"], r["outcome"], r["support"], pct(r["share"]), r["flags"] or "-", r["example"])
         for r in rows if r["kind"] == "vowel"]
-md.append(md_table(["Nucleus", "Sign", "Support", "Share", "Flags", "Example"], body))
+md.append(md_table(["Nucleus", "Sign", f"Support (low below {LOW_SUPPORT})",
+                    f"Share (variable below {int(VARIABLE_SHARE * 100)}%)", "Flags", "Example"], body))
 
 md.append("\n## 4. Final consonants (the set for candidates)\n")
 md.append(f"Counted over the {stats['used']} used readings. Anything not listed here has fewer than {MIN_TOTAL} occurrences "
@@ -405,6 +420,9 @@ md.append(f"Counted over the {stats['used']} used readings. Anything not listed 
 body = [(r["symbol"], r["support"], pct(r["share"]), r["flags"] or "-", r["example"]) for r in rows if r["kind"] == "final"]
 md.append(md_table(["Final (marks folded)", "Support", "Share of non-empty finals", "Flags", "Example"], body))
 md.append(f"\nReadings with no final consonant: {final_out[''] }. Readings with a final: {final_nonempty}.\n")
+md.append("**Limit of this set.** It is only what appears in Matthes's spelling. That spelling may not mark the glottal stop. "
+          "A candidate that needs a glottal stop, or any other final consonant not listed here, is therefore not wrong. "
+          "It is out of scope, and the engine says so. No other final consonant is added without support in the data.\n")
 
 md.append("## 5. Medial codas and mark folding\n")
 md.append("A coda inside a word is written in Latin and not written in Lontara. `Share` is how often this coda precedes "
@@ -429,7 +447,7 @@ body = []
 for row, proven, support, conflicts, reasons, expected in syllable_rows:
     body.append((row["key"], row["text"], row["roman_draft"], expected or "-", support, conflicts,
                  ("proven (low support)" if support < LOW_SUPPORT else "proven") if proven else "flagged: " + ", ".join(reasons)))
-md.append(md_table(["Key", "Lontara", "Romanization", "Latin onset", "Support", "Conflicts", "Status"], body))
+md.append(md_table(["Key", "Lontara", "Romanization", "Latin onset", f"Support (low below {LOW_SUPPORT})", "Conflicts", "Status"], body))
 md.append("\nNotes on the flagged rows. `name_mismatch`: the Unicode letter name and the romanization in `letters.csv` "
           "differ (the letter VA is romanized `wa`), so the two-fact rule cannot hold and the row stays flagged. This is "
           "the rule applied as written, not a finding about the data. `prenasalized_letter` and `vowel_carrier_letter`: "

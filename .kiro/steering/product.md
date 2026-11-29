@@ -29,6 +29,8 @@ Never show "flagged" content as proven. Never hide what is out of scope. State t
 - Lexicon accuracy has not been audited by a person. Agreement between models is not accuracy.
 - Lexicon Latin spelling is Matthes's own (circumflex, tilde, acute, "oe" for u, and so on). It is not modern Bugis spelling. The mapping must be an explicit, tested table.
 - Glosses (`gloss_en`, `gloss_id`) are machine translations of the Dutch headword. They are not definitions of the Bugis word. Say so in both languages.
+- The final consonant set for candidates is `ng` only, because that is all Matthes's spelling shows. That spelling may not mark the glottal stop, so a candidate with a glottal stop is out of scope, not wrong.
+- The letter VA stays flagged: its Unicode name is VA, while `letters.csv` and the lexicon read it as "w". Large data support does not change this, because support shows consistency of the model readings, not correctness.
 - Third-party books and dictionaries are not app data.
 - The app does not claim to read arbitrary manuscripts. It teaches reading with one verified-for-demo page.
 

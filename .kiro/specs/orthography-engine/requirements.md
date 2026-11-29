@@ -65,6 +65,8 @@ Spec 1 of 2 (the second is the manuscript viewer). The engine converts between L
 6. IF the input contains a character outside the Lontara table, THEN THE Engine SHALL return `out_of_scope` for that word, name the character, and return no candidates.
 7. IF the input has no spaces and is longer than 24 syllables, THEN THE Engine SHALL return `out_of_scope` with the reason "word segmentation is not attempted".
 8. WHEN the input contains several words separated by spaces or by the Lontara marks U+1A1E and U+1A1F, THE Engine SHALL process each word independently, in order, and SHALL keep each word's result separate.
+9. THE set of final consonants used for candidates SHALL contain only consonants that have support in the Mapping table (currently `ng` only). THE Engine SHALL NOT add a final consonant without support in the data.
+10. THE UI and the API SHALL state that this set is only what appears in Matthes's spelling, which may not mark the glottal stop. A candidate that would need a glottal stop, or any other final consonant outside the set, SHALL be reported as out of scope, and SHALL NOT be called wrong.
 
 ## Requirement 5: Ranking and lexicon evidence
 
@@ -91,6 +93,8 @@ Spec 1 of 2 (the second is the manuscript viewer). The engine converts between L
 5. THE UI SHALL show a tier badge on every result, and SHALL show the limits of the method in a visible place, in both languages.
 6. THE UI SHALL state, in both languages, that glosses are machine translations of the Dutch headword and not definitions of the Bugis word.
 7. WHEN the stored Lontara of a Lexicon reading differs from the Engine's encoding of its Latin form, THE system SHALL record the mismatch and SHALL show it as `flagged`. It SHALL NOT be hidden.
+8. WHEN a syllable row is flagged with `name_mismatch` (for example the letter VA), THE data SHALL record the exact reason and THE UI SHALL show it in both languages: the Unicode name of the letter differs from the romanization in `letters.csv`, the lexicon pairs it with a Latin spelling with the recorded support count, the support shows consistency of the model readings and not correctness, and no Lontara reader has reviewed it. THE system SHALL NOT state that the reading is certainly correct, and SHALL NOT make an exception to the name rule because the support is large.
+9. THE UI SHALL show the thresholds used by the Mapping table (minimum occurrences 3, low support below 10, variable share below 90%) and SHALL say that they are choices that can be changed.
 
 ## Requirement 7: Lexicon in PostgreSQL
 
