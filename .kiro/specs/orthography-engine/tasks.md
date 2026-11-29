@@ -66,8 +66,8 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
 - [x] 10. Measurement report
   - [x] 10.1 Script that compares `encode(latin_norm)` with stored Lontara for `agree` readings and lists every mismatch by cause. Store the report in `docs/`. Report numbers as found. _Requirements: 11.3, 6.7_
 
-- [ ] 11. Release checks
-  - [ ] 11.1 Run all tests in Docker (engine, backend, frontend). Show output. _Requirements: 11.2_
-  - [ ] 11.2 Search the whole repo for em dash and fix. Check `git ls-files` and secret patterns. _Requirements: 11.5_
-  - [ ] 11.3 Deploy to Dokploy and repeat the deploy proof for both services. Check the translator on `lagaligo.zia.ac` in both languages. _Requirements: 1.6_
-  - [ ] 11.4 README: what the project is, how to run and test (commands only), what is not claimed, the disclosure that `resources/` were prepared outside Kiro with another coding assistant, and the use of a Code Assistant for development acceleration and debugging. Architecture diagram as SVG and PNG in `assets/`, rendered and checked. _Requirements: 11_
+- [x] 11. Release checks
+  - [x] 11.1 Run all tests in Docker (engine, backend, frontend). Show output. _Requirements: 11.2_
+  - [x] 11.2 Search the whole repo for em dash and fix. Check `git ls-files` and secret patterns. _Requirements: 11.5_
+  - [x] 11.3 Deploy to Dokploy and repeat the deploy proof for both services. Check the translator on `lagaligo.zia.ac` in both languages. _Requirements: 1.6_
+  - [x] 11.4 README: what the project is, how to run and test (commands only), what is not claimed, the disclosure that `resources/` were prepared outside Kiro with another coding assistant, and the use of a Code Assistant for development acceleration and debugging. Architecture diagram as SVG and PNG in `assets/`, rendered and checked. _Requirements: 11_

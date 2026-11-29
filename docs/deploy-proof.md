@@ -43,3 +43,11 @@ Not yet proven: that the Dokploy build context really contains `.git`. This is e
 - `/en` 200, `/id` 200, `/fr` 404. The frontend bundle name is unchanged (`i18n-87POZAav.js`), as expected because no frontend source changed in these commits.
 - Not proven: that the frontend container was rebuilt. With unchanged source the served files are identical either way. The next commit that changes the frontend will show a new bundle hash.
 - Each later push redeploys, so `build_id` moves to the newest pushed commit.
+
+## Production proof for 148711d (translator, Tasks 7-9)
+- HTTPS is served. GET /api/health returns 200 with uild_id 148711d and lexicon counts 8,598 entries and 18,760 readings.
+- The frontend bundle hashes changed: translate-DFk1Tkah.js, i18n-jumHntJB.js, home-BjMZhxwD.js, root-pzyjhtk3.js, lang-layout-aHjMgBfb.js (before: home-CHk591U5, root-DnsQXks7, lang-layout-BHlEJw9D). This proves the frontend was rebuilt. Strings of both languages are in the served bundle.
+- The font file and OFL.txt are served (200).
+- Real-browser check on production: 0 mixed-language messages, no horizontal overflow at 390 px.
+- The translator API on production returned 3 candidates for the input with evidence strength 5 and 4, and one ordered by the fixed rule only.
+- Later docs-only pushes move uild_id without changing the frontend bundle.
