@@ -4,6 +4,8 @@ pub mod api;
 pub mod import;
 pub mod lexicon;
 pub mod manuscript;
+pub mod marker;
+pub mod viewer;
 
 use axum::{
     Json, Router,
@@ -11,6 +13,8 @@ use axum::{
     http::StatusCode,
     routing::{get, post},
 };
+use std::sync::Arc;
+
 use serde::Serialize;
 use sqlx::PgPool;
 
@@ -18,6 +22,27 @@ use sqlx::PgPool;
 pub struct AppState {
     pub pool: PgPool,
     pub build_id: String,
+    /// The demo page, loaded and validated at start. It never changes while the service runs.
+    pub manuscript: Arc<manuscript::LoadResult>,
+}
+
+impl AppState {
+    /// A state without a manuscript page (the page endpoints answer 503 `manuscript_absent`).
+    pub fn new(pool: PgPool, build_id: String) -> AppState {
+        AppState { pool, build_id, manuscript: Arc::new(manuscript::LoadResult::Absent { reason: "not loaded".to_string() }) }
+    }
+
+    pub fn with_manuscript(mut self, manuscript: manuscript::LoadResult) -> AppState {
+        self.manuscript = Arc::new(manuscript);
+        self
+    }
+}
+
+#[derive(Serialize)]
+pub struct ManuscriptHealth {
+    /// `ok`, `absent`, or `invalid`. The details of a problem are in the log, not in this answer.
+    pub status: &'static str,
+    pub page_id: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -37,6 +62,7 @@ pub struct Health {
     pub db: &'static str,
     /// Rows in the lexicon tables. Zero means that the lexicon is not imported, and decoding has no evidence.
     pub lexicon: Option<LexiconCounts>,
+    pub manuscript: ManuscriptHealth,
 }
 
 /// Path of the file written at image build time from the repository `.git` data.
@@ -59,6 +85,9 @@ pub fn router(state: AppState) -> Router {
         .route("/api/health", get(health))
         .route("/api/encode", post(api::encode_handler))
         .route("/api/decode", post(api::decode_handler))
+        .route("/api/manuscript", get(viewer::index_handler))
+        .route("/api/manuscript/pages/{page_id}", get(viewer::page_handler))
+        .route("/api/manuscript/pages/{page_id}/image", get(viewer::image_handler))
         .with_state(state)
 }
 
@@ -88,6 +117,7 @@ async fn health(State(state): State<AppState>) -> (StatusCode, Json<Health>) {
                 schema_version: Some(schema_version),
                 db: "ok",
                 lexicon: Some(LexiconCounts { entries, readings }),
+                manuscript: manuscript_health(&state.manuscript),
             }),
         ),
         Err(err) => {
@@ -102,8 +132,19 @@ async fn health(State(state): State<AppState>) -> (StatusCode, Json<Health>) {
                     schema_version: None,
                     db: "unavailable",
                     lexicon: None,
+                    manuscript: manuscript_health(&state.manuscript),
                 }),
             )
         }
+    }
+}
+
+fn manuscript_health(result: &manuscript::LoadResult) -> ManuscriptHealth {
+    ManuscriptHealth {
+        status: result.status(),
+        page_id: match result {
+            manuscript::LoadResult::Valid(loaded) => Some(loaded.page.page_id.clone()),
+            _ => None,
+        },
     }
 }

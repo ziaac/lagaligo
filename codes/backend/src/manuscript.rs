@@ -460,8 +460,21 @@ fn check_image(c: &mut Checker, image: &Map<String, Value>, dir: Option<&Path>) 
     };
     if metadata.len() > MAX_IMAGE_BYTES {
         c.error("image.file", "image_too_large", format!("the image is {} bytes, the limit is {MAX_IMAGE_BYTES}", metadata.len()));
+        return None;
     }
-    match imagesize::size(&path) {
+    let bytes = match std::fs::read(&path) {
+        Ok(bytes) => bytes,
+        Err(error) => {
+            c.error("image.file", "image_unreadable", format!("the file could not be read: {error}"));
+            return None;
+        }
+    };
+    match imagesize::image_type(&bytes) {
+        Ok(imagesize::ImageType::Jpeg | imagesize::ImageType::Png) => {}
+        Ok(_) => c.error("image.file", "image_type_not_supported", "the image must be a JPEG or a PNG file"),
+        Err(error) => c.error("image.file", "image_unreadable", format!("the image type could not be read: {error}")),
+    }
+    match imagesize::blob_size(&bytes) {
         Ok(real) => {
             if let [Some(w), Some(h)] = size {
                 if real.width as u64 != w || real.height as u64 != h {
@@ -835,8 +848,20 @@ fn check_split_pairs(c: &mut Checker, lines: &mut [(u64, String, Vec<WordFacts>)
 pub struct LoadedPage {
     pub page: Page,
     pub image_path: PathBuf,
+    /// The bytes that were validated. The image endpoint serves exactly these bytes.
+    pub image_bytes: Vec<u8>,
     pub image_sha256: String,
     pub warnings: Vec<Problem>,
+}
+
+impl LoadedPage {
+    /// `image/jpeg` or `image/png`, from the bytes (the validator accepts only these two).
+    pub fn image_content_type(&self) -> &'static str {
+        match imagesize::image_type(&self.image_bytes) {
+            Ok(imagesize::ImageType::Png) => "image/png",
+            _ => "image/jpeg",
+        }
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -927,5 +952,5 @@ pub fn load(dir: &Path) -> LoadResult {
         Err(error) => return LoadResult::Invalid(vec![fatal("image.file", "unreadable_file", format!("{}: {error}", image_path.display()))]),
     };
     let image_sha256 = Sha256::digest(&image_bytes).iter().map(|byte| format!("{byte:02x}")).collect();
-    LoadResult::Valid(Box::new(LoadedPage { page, image_path, image_sha256, warnings: problems }))
+    LoadResult::Valid(Box::new(LoadedPage { page, image_path, image_bytes, image_sha256, warnings: problems }))
 }

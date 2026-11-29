@@ -1,6 +1,7 @@
 use std::{env, process::ExitCode, time::Duration};
 
 use lagaligo_backend::import::{ImportError, run_import_file};
+use lagaligo_backend::manuscript::{self, LoadResult};
 use lagaligo_backend::{AppState, BUILD_ID_FILE, migrate, pick_build_id, router};
 use sqlx::postgres::PgPoolOptions;
 use tokio::{
@@ -64,6 +65,12 @@ async fn main() -> ExitCode {
         }
     }
 
+    // The demo page. A missing or invalid page never stops the service. Every problem is logged, and
+    // GET /api/health shows the status.
+    let manuscript_dir = env::var("MANUSCRIPT_DIR").unwrap_or_else(|_| "/app/data/manuscript".to_string());
+    let manuscript = manuscript::load(std::path::Path::new(&manuscript_dir));
+    log_manuscript(&manuscript);
+
     let listener = match TcpListener::bind(("0.0.0.0", port)).await {
         Ok(l) => l,
         Err(err) => {
@@ -73,7 +80,7 @@ async fn main() -> ExitCode {
     };
     tracing::info!(port, build_id = %build_id, "backrust listening");
 
-    let app = router(AppState { pool, build_id });
+    let app = router(AppState::new(pool, build_id).with_manuscript(manuscript));
     if let Err(err) = axum::serve(listener, app)
         .with_graceful_shutdown(shutdown_signal())
         .await
@@ -124,4 +131,25 @@ async fn healthcheck(port: u16) -> ExitCode {
 
 async fn shutdown_signal() {
     let _ = tokio::signal::ctrl_c().await;
+}
+
+fn log_manuscript(result: &LoadResult) {
+    match result {
+        LoadResult::Valid(loaded) => {
+            tracing::info!(
+                page = %loaded.page.page_id, lines = loaded.page.lines.len(), words = loaded.page.word_count(),
+                image_sha256 = %loaded.image_sha256, "manuscript page loaded"
+            );
+            for warning in &loaded.warnings {
+                tracing::warn!(problem = %warning, "manuscript page warning");
+            }
+        }
+        LoadResult::Absent { reason } => tracing::warn!(reason = %reason, "no manuscript page, the viewer is unavailable"),
+        LoadResult::Invalid(problems) => {
+            for problem in problems {
+                tracing::error!(problem = %problem, "manuscript page is invalid");
+            }
+            tracing::error!(count = problems.len(), "manuscript page is invalid, the viewer is unavailable");
+        }
+    }
 }

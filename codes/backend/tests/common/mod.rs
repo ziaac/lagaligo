@@ -8,7 +8,7 @@
 
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use lagaligo_backend::{AppState, import, migrate, router};
+use lagaligo_backend::{AppState, import, manuscript, migrate, router};
 use serde_json::Value;
 use sqlx::postgres::PgPoolOptions;
 use sqlx::{PgPool, Row};
@@ -18,6 +18,7 @@ use tokio::net::{TcpListener, TcpStream};
 pub const FIXTURE: &str = include_str!("../fixtures/lexicon_small.jsonl");
 
 const PREFIX: &str = "lagaligo_test_";
+static SERIAL: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
 
 pub struct TestDb {
     pub pool: PgPool,
@@ -58,7 +59,9 @@ impl TestDb {
         }
 
         let nanos = SystemTime::now().duration_since(UNIX_EPOCH).expect("clock").subsec_nanos();
-        let name = format!("{PREFIX}{now}_{nanos}_{}", std::process::id());
+        // A counter is part of the name: two tests of one process can start within the same clock tick.
+        let serial = SERIAL.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        let name = format!("{PREFIX}{now}_{nanos}_{}_{serial}", std::process::id());
         // The name has digits and underscores only, so it is safe as an identifier.
         sqlx::query(sqlx::AssertSqlSafe(format!("CREATE DATABASE {name}"))).execute(&admin).await.expect("create test database");
         let url = with_database(&admin_url, &name);
@@ -104,7 +107,19 @@ impl TestDb {
     pub async fn serve(&self) -> String {
         let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
         let addr = listener.local_addr().expect("addr").to_string();
-        let app = router(AppState { pool: self.pool.clone(), build_id: "test-build".into() });
+        let app = router(AppState::new(self.pool.clone(), "test-build".into()));
+        tokio::spawn(async move {
+            axum::serve(listener, app).await.expect("serve");
+        });
+        addr
+    }
+
+    /// Like `serve`, with a manuscript page loaded from a folder.
+    pub async fn serve_with_manuscript(&self, dir: &std::path::Path) -> String {
+        let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
+        let addr = listener.local_addr().expect("addr").to_string();
+        let state = AppState::new(self.pool.clone(), "test-build".into()).with_manuscript(manuscript::load(dir));
+        let app = router(state);
         tokio::spawn(async move {
             axum::serve(listener, app).await.expect("serve");
         });
@@ -155,4 +170,25 @@ fn dechunk(mut data: &[u8]) -> Vec<u8> {
 
 pub async fn post_json(addr: &str, path: &str, body: &Value) -> (u16, Value) {
     request(addr, "POST", path, Some(body.to_string().as_bytes())).await
+}
+
+/// One GET with request headers. Returns the status, the response headers (lower case, one per line) and the body bytes.
+pub async fn get_raw(addr: &str, path: &str, extra_headers: &[(&str, &str)]) -> (u16, String, Vec<u8>) {
+    let mut stream = TcpStream::connect(addr).await.expect("connect");
+    let mut head = format!("GET {path} HTTP/1.1\r\nHost: test\r\nConnection: close\r\n");
+    for (name, value) in extra_headers {
+        head.push_str(&format!("{name}: {value}\r\n"));
+    }
+    head.push_str("\r\n");
+    stream.write_all(head.as_bytes()).await.expect("write");
+    let mut raw = Vec::new();
+    stream.read_to_end(&mut raw).await.expect("read");
+    let split = raw.windows(4).position(|w| w == b"\r\n\r\n").expect("header end");
+    let header = String::from_utf8_lossy(&raw[..split]).to_lowercase();
+    let status: u16 = header.split_whitespace().nth(1).and_then(|s| s.parse().ok()).expect("status code");
+    let mut payload = raw[split + 4..].to_vec();
+    if header.contains("transfer-encoding: chunked") {
+        payload = dechunk(&payload);
+    }
+    (status, header, payload)
 }

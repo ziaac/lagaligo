@@ -33,8 +33,12 @@ pub const MAX_CANDIDATES_LIMIT: usize = 100;
 pub const EVIDENCE_LIMIT: i64 = 200;
 
 fn error_response(code: &'static str) -> Response {
-    (StatusCode::BAD_REQUEST, Json(json!({ "error": { "code": code, "message_key": format!("error.api.{code}") } })))
-        .into_response()
+    error_with_status(StatusCode::BAD_REQUEST, code)
+}
+
+/// An error answer with a code (never prose), so the frontend can translate it.
+pub fn error_with_status(status: StatusCode, code: &str) -> Response {
+    (status, Json(json!({ "error": { "code": code, "message_key": format!("error.api.{code}") } }))).into_response()
 }
 
 async fn read_json<T: DeserializeOwned>(request: Request) -> Result<T, &'static str> {
@@ -365,35 +369,50 @@ pub async fn decode_handler(State(state): State<AppState>, request: Request) -> 
         return error_response(code);
     }
 
-    let table = MappingTable::embedded();
     let mut results = Vec::with_capacity(words.len());
     for word in &words {
-        // Evidence is only looked up for a word that the engine can read at all.
-        let readable = parse_word(table, word).is_ok();
-        let (rows, evidence_state) = if !readable {
-            (Vec::new(), json!({ "status": "not_applicable" }))
-        } else {
-            match fetch_evidence(&state.pool, word).await {
-                Ok((rows, truncated)) => {
-                    let found = rows.len();
-                    (rows, json!({ "status": "ok", "readings_found": found, "truncated": truncated, "limit": EVIDENCE_LIMIT }))
-                }
-                Err(error) => {
-                    // The engine still answers, without evidence, and the response says that evidence was unavailable.
-                    tracing::error!(error = %error, "could not read lexicon evidence");
-                    (Vec::new(), json!({ "status": "unavailable" }))
-                }
-            }
-        };
-        let (evidence, unparsed) = evidence_readings(&rows);
-        let mut evidence_state = evidence_state;
-        if unparsed > 0 {
-            evidence_state["unparsed_readings"] = json!(unparsed);
-        }
-        let by_key: HashMap<(String, i32), ReadingRow> =
-            rows.into_iter().map(|r| ((r.entry_id.clone(), r.ordinal), r)).collect();
-        let result = decode_word(table, word, &DecodeOptions { max_candidates, evidence: &evidence });
-        results.push(decode_json(&result, &by_key, evidence_state));
+        results.push(decode_one(&state.pool, word, max_candidates).await.json);
     }
     Json(json!({ "words": results })).into_response()
+}
+
+/// The answer for one word: the engine result, the JSON that `/api/decode` returns for it, and whether the
+/// lexicon evidence could be read (`ok`, `unavailable`, or `not_applicable` for a word the engine cannot read).
+pub struct DecodedWord {
+    pub result: DecodeResult,
+    pub json: Value,
+    pub evidence_status: String,
+}
+
+/// The one function that decodes a word with lexicon evidence. `/api/decode` and the manuscript page both use it.
+pub async fn decode_one(pool: &PgPool, word: &str, max_candidates: usize) -> DecodedWord {
+    let table = MappingTable::embedded();
+    // Evidence is only looked up for a word that the engine can read at all.
+    let readable = parse_word(table, word).is_ok();
+    let (rows, evidence_state) = if !readable {
+        (Vec::new(), json!({ "status": "not_applicable" }))
+    } else {
+        match fetch_evidence(pool, word).await {
+            Ok((rows, truncated)) => {
+                let found = rows.len();
+                (rows, json!({ "status": "ok", "readings_found": found, "truncated": truncated, "limit": EVIDENCE_LIMIT }))
+            }
+            Err(error) => {
+                // The engine still answers, without evidence, and the response says that evidence was unavailable.
+                tracing::error!(error = %error, "could not read lexicon evidence");
+                (Vec::new(), json!({ "status": "unavailable" }))
+            }
+        }
+    };
+    let (evidence, unparsed) = evidence_readings(&rows);
+    let mut evidence_state = evidence_state;
+    if unparsed > 0 {
+        evidence_state["unparsed_readings"] = json!(unparsed);
+    }
+    let evidence_status = evidence_state["status"].as_str().unwrap_or("unknown").to_string();
+    let by_key: HashMap<(String, i32), ReadingRow> =
+        rows.into_iter().map(|r| ((r.entry_id.clone(), r.ordinal), r)).collect();
+    let result = decode_word(table, word, &DecodeOptions { max_candidates, evidence: &evidence });
+    let json = decode_json(&result, &by_key, evidence_state);
+    DecodedWord { result, json, evidence_status }
 }

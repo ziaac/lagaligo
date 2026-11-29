@@ -48,10 +48,7 @@ async fn health_reads_schema_version_from_postgres() {
     // Idempotent: running migrations twice must be fine.
     migrate(&pool).await.expect("migrate again");
 
-    let (status, json) = get_health(AppState {
-        pool,
-        build_id: "test-build".into(),
-    })
+    let (status, json) = get_health(AppState::new(pool, "test-build".into()))
     .await;
 
     assert_eq!(status, 200);
@@ -69,10 +66,7 @@ async fn health_returns_503_when_database_is_unreachable() {
         .connect_lazy("postgres://nobody:nobody@127.0.0.1:1/none")
         .expect("lazy pool");
 
-    let (status, json) = get_health(AppState {
-        pool,
-        build_id: "test-build".into(),
-    })
+    let (status, json) = get_health(AppState::new(pool, "test-build".into()))
     .await;
 
     assert_eq!(status, 503);
