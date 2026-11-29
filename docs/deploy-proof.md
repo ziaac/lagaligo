@@ -1,6 +1,6 @@
 # Deploy proof (Task 1.10)
 
-Status: NOT PASSED. The site is live, but the running backend cannot yet be tied to a commit.
+Status: PASSED for the backend (2026-11-30, see the last section). Frontend: live and serving the expected code, but its rebuild cannot be told apart from the old one.
 
 ## Checked on 2026-11-29 against https://lagaligo.zia.ac
 
@@ -35,3 +35,11 @@ Not yet proven: that the Dokploy build context really contains `.git`. This is e
 - Push the fix and redeploy `backrust` with a full rebuild (Deploy, not Reload).
 - Then `build_id` from `https://lagaligo.zia.ac/api/health` must equal the pushed commit. Record it here.
 - The frontend has no commit marker. Its freshness was checked only by strings in the bundle. A commit marker for the frontend is proposed, not built.
+
+## Result after the fix (2026-11-30)
+
+- Pushed commit `8609cd6`. Auto Deploy is enabled in Dokploy and the deploy was run.
+- `GET https://lagaligo.zia.ac/api/health` returns 200 with `"build_id":"8609cd6"`, equal to `git rev-parse --short HEAD` at the push. So the Dokploy build context does contain `.git`, and the earlier assumption holds.
+- `/en` 200, `/id` 200, `/fr` 404. The frontend bundle name is unchanged (`i18n-87POZAav.js`), as expected because no frontend source changed in these commits.
+- Not proven: that the frontend container was rebuilt. With unchanged source the served files are identical either way. The next commit that changes the frontend will show a new bundle hash.
+- Each later push redeploys, so `build_id` moves to the newest pushed commit.
