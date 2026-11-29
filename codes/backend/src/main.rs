@@ -1,0 +1,109 @@
+use std::{env, process::ExitCode, time::Duration};
+
+use lagaligo_backend::{AppState, migrate, router};
+use sqlx::postgres::PgPoolOptions;
+use tokio::{
+    io::{AsyncReadExt, AsyncWriteExt},
+    net::{TcpListener, TcpStream},
+};
+
+const CONNECT_ATTEMPTS: u32 = 10;
+const CONNECT_PAUSE: Duration = Duration::from_secs(3);
+
+#[tokio::main]
+async fn main() -> ExitCode {
+    tracing_subscriber::fmt()
+        .with_env_filter(
+            tracing_subscriber::EnvFilter::try_from_default_env()
+                .unwrap_or_else(|_| "info".into()),
+        )
+        .init();
+
+    let port: u16 = env::var("PORT")
+        .ok()
+        .and_then(|p| p.parse().ok())
+        .unwrap_or(8080);
+
+    // `lagaligo-backend healthcheck` is used by the container HEALTHCHECK (no curl in the image).
+    if env::args().nth(1).as_deref() == Some("healthcheck") {
+        return healthcheck(port).await;
+    }
+
+    let Ok(database_url) = env::var("DATABASE_URL") else {
+        // Log the variable name only, never a value.
+        tracing::error!("environment variable DATABASE_URL is not set");
+        return ExitCode::FAILURE;
+    };
+    let build_id = env::var("BUILD_ID").unwrap_or_else(|_| "dev".to_string());
+
+    let pool = match connect_with_retry(&database_url).await {
+        Some(pool) => pool,
+        None => return ExitCode::FAILURE,
+    };
+
+    if let Err(err) = migrate(&pool).await {
+        tracing::error!(error = %err, "migrations failed");
+        return ExitCode::FAILURE;
+    }
+
+    let listener = match TcpListener::bind(("0.0.0.0", port)).await {
+        Ok(l) => l,
+        Err(err) => {
+            tracing::error!(error = %err, port, "could not bind port");
+            return ExitCode::FAILURE;
+        }
+    };
+    tracing::info!(port, build_id = %build_id, "backrust listening");
+
+    let app = router(AppState { pool, build_id });
+    if let Err(err) = axum::serve(listener, app)
+        .with_graceful_shutdown(shutdown_signal())
+        .await
+    {
+        tracing::error!(error = %err, "server stopped with an error");
+        return ExitCode::FAILURE;
+    }
+    ExitCode::SUCCESS
+}
+
+/// Bounded retry for start-up only. Every pause is logged.
+async fn connect_with_retry(database_url: &str) -> Option<sqlx::PgPool> {
+    for attempt in 1..=CONNECT_ATTEMPTS {
+        match PgPoolOptions::new()
+            .max_connections(5)
+            .acquire_timeout(Duration::from_secs(5))
+            .connect(database_url)
+            .await
+        {
+            Ok(pool) => return Some(pool),
+            Err(err) => {
+                tracing::warn!(attempt, max = CONNECT_ATTEMPTS, error = %err, "database not reachable, will retry");
+                if attempt < CONNECT_ATTEMPTS {
+                    tokio::time::sleep(CONNECT_PAUSE).await;
+                }
+            }
+        }
+    }
+    tracing::error!(attempts = CONNECT_ATTEMPTS, "giving up on the database");
+    None
+}
+
+async fn healthcheck(port: u16) -> ExitCode {
+    let result = async {
+        let mut stream = TcpStream::connect(("127.0.0.1", port)).await?;
+        stream
+            .write_all(b"GET /api/health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n")
+            .await?;
+        let mut buf = String::new();
+        stream.read_to_string(&mut buf).await?;
+        Ok::<_, std::io::Error>(buf)
+    };
+    match tokio::time::timeout(Duration::from_secs(4), result).await {
+        Ok(Ok(body)) if body.starts_with("HTTP/1.1 200") => ExitCode::SUCCESS,
+        _ => ExitCode::FAILURE,
+    }
+}
+
+async fn shutdown_signal() {
+    let _ = tokio::signal::ctrl_c().await;
+}
