@@ -10,6 +10,7 @@ type Health = {
   build_id: string;
   schema_version: string | null;
   db: string;
+  lexicon?: { entries: number; readings: number } | null;
 };
 
 type State = { kind: "loading" } | { kind: "done"; health: Health } | { kind: "error" };
@@ -56,6 +57,12 @@ export function HealthPanel() {
             <dd>{state.health.build_id}</dd>
             <dt>{t("status.field.schema")}</dt>
             <dd>{state.health.schema_version ?? t("status.value.none")}</dd>
+            <dt>{t("status.field.lexicon")}</dt>
+            <dd>
+              {state.health.lexicon && state.health.lexicon.entries > 0
+                ? t("status.value.lexicon", { entries: state.health.lexicon.entries, readings: state.health.lexicon.readings })
+                : t("status.value.lexicon_empty")}
+            </dd>
             <dt>{t("status.field.database")}</dt>
             <dd>{state.health.db === "ok" ? t("status.value.db_ok") : t("status.value.db_down")}</dd>
           </dl>

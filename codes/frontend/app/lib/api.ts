@@ -1,0 +1,197 @@
+/** Types of the backend API (POST /api/encode and POST /api/decode) and a small client. */
+
+export type Tier = "proven" | "flagged" | "out_of_scope";
+
+/** An out-of-scope reason. `code` is always present. The other fields depend on the code. */
+export interface Reason {
+  code: string;
+  piece?: "run" | "vowel" | "mark" | "final";
+  symbol?: string;
+  key?: string;
+  max?: number;
+  found?: number;
+  count?: number;
+  syllables?: number;
+  letter?: string;
+  position?: "initial" | "medial";
+}
+
+export type OmittedKind = "final" | "geminate" | "nasal" | "other";
+
+export interface Omitted {
+  kind: OmittedKind;
+  text: string;
+  before_syllable: number | null;
+}
+
+export interface EncodeSyllable {
+  index: number;
+  run: string;
+  nucleus: string;
+  letter: string;
+  sign: string;
+  lontara: string;
+  run_variable: boolean;
+  vowel_variable: boolean;
+  letter_tier: Tier;
+}
+
+export interface EncodeAlternative {
+  syllable: number;
+  source: "run" | "vowel";
+  rule_id: string;
+  lontara: string;
+  support: number;
+  total: number;
+  share: number;
+}
+
+export interface EncodeWord {
+  input: string;
+  tier: Tier;
+  lontara: string | null;
+  syllables: EncodeSyllable[];
+  omitted: Omitted[];
+  alternatives: EncodeAlternative[];
+  reason: Reason | null;
+}
+
+export interface Evidence {
+  entry_id: string;
+  ordinal: number;
+  weight: number;
+  tier: Tier;
+  latin_raw: string | null;
+  latin_confidence: string | null;
+  lontara_status: string | null;
+  stored_lontara: string | null;
+}
+
+export interface Candidate {
+  latin: string;
+  tier: Tier;
+  inserted_codas: number;
+  reencode: "exact" | "via_alternative";
+  omitted: Omitted[];
+  evidence: Evidence[];
+  evidence_strength: number;
+  order_reason: "lexicon_evidence" | "fixed_rule";
+}
+
+export interface EntryInfo {
+  headword_nl: string;
+  printed_page: number;
+  note: string | null;
+  gloss_en: string | null;
+  gloss_id: string | null;
+  gloss_unsure: boolean;
+}
+
+export interface LontaraSyllable {
+  index: number;
+  text: string;
+  letter: string;
+  sign: string;
+  key: string;
+  roman_draft: string;
+  tier: Tier;
+}
+
+export interface SkippedEvidence {
+  entry_id: string;
+  ordinal: number;
+  latin: string;
+  reason: Reason;
+}
+
+export interface EvidenceState {
+  status: "ok" | "unavailable" | "not_applicable";
+  readings_found?: number;
+  truncated?: boolean;
+  limit?: number;
+}
+
+export interface DecodeWord {
+  input: string;
+  tier: Tier;
+  letter_tier: Tier;
+  reason: Reason | null;
+  syllables: LontaraSyllable[];
+  candidates: Candidate[];
+  total_candidates: number;
+  truncated: boolean;
+  order_is_fixed_rule_only: boolean;
+  entries: Record<string, EntryInfo>;
+  skipped_evidence: SkippedEvidence[];
+  evidence: EvidenceState;
+  verification_failures: number;
+}
+
+export interface Health {
+  status: string;
+  service_version: string;
+  engine_version: string;
+  build_id: string;
+  schema_version: string | null;
+  db: string;
+  lexicon?: { entries: number; readings: number } | null;
+}
+
+/** Error codes that the UI has a message for. Anything else becomes `unknown`. */
+export const API_ERROR_CODES = [
+  "invalid_json",
+  "input_too_large",
+  "empty_text",
+  "too_many_words",
+  "invalid_max_candidates",
+  "network",
+  "server",
+  "unknown",
+] as const;
+export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
+
+export class ApiError extends Error {
+  constructor(public readonly code: ApiErrorCode) {
+    super(code);
+  }
+}
+
+export function normalizeErrorCode(code: unknown): ApiErrorCode {
+  return (API_ERROR_CODES as readonly string[]).includes(String(code)) ? (code as ApiErrorCode) : "unknown";
+}
+
+async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(path, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify(body),
+      signal,
+    });
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    console.error("api request failed", path, error);
+    throw new ApiError("network");
+  }
+  let payload: unknown = null;
+  try {
+    payload = await response.json();
+  } catch (error) {
+    console.error("api answer is not JSON", path, response.status, error);
+  }
+  if (response.ok && payload && typeof payload === "object" && "words" in payload) {
+    return payload as T;
+  }
+  const code = (payload as { error?: { code?: string } } | null)?.error?.code;
+  if (response.status >= 500) throw new ApiError("server");
+  throw new ApiError(normalizeErrorCode(code));
+}
+
+export function encodeText(text: string, signal?: AbortSignal) {
+  return post<{ words: EncodeWord[] }>("/api/encode", { text }, signal);
+}
+
+export function decodeText(text: string, signal?: AbortSignal) {
+  return post<{ words: DecodeWord[] }>("/api/decode", { text }, signal);
+}

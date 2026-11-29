@@ -55,13 +55,13 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 8.2 Evidence lookup by `lontara_engine`, passing plain data to the Engine, returning glosses in both languages and the readings' statuses. _Requirements: 5.1, 5.5, 8.4_
   - [x] 8.3 Backend tests including a full path through HTTP with the local database. _Requirements: 8_
 
-- [ ] 9. Frontend: language switching and translator
-  - [ ] 9.1 Complete i18n: `/:lang` routes, redirect from `/`, cookie memory, switch that keeps the page and the query. _Requirements: 9.1 to 9.6_
-  - [ ] 9.2 Parity test (keys, empty values, placeholders, no em dash) and ESLint `react/jsx-no-literals`. Prove the parity test by breaking a key on purpose, seeing it fail, then reverting. _Requirements: 9.7 to 9.9_
-  - [ ] 9.3 Translator page `/:lang/translate`: input, Latin to Lontara result with omitted consonants shown, Lontara to candidates with ranking, evidence cards, tier badges, skeletons, breadcrumb, (i) tooltips. Shareable via query string. _Requirements: 3, 4, 5, 6_
-  - [ ] 9.4 `GlossView` and `pickGloss` with fallback label, uncertain mark, and the machine-translation note in both languages. _Requirements: 10_
-  - [ ] 9.5 `LimitsPanel` with proven, flagged, and out-of-scope explanations, visible on the translator page, in both languages. It also states: the final consonant set is only what Matthes's spelling shows (`ng`), a glottal stop is out of scope and not wrong; the exact reason of `name_mismatch` rows (VA); and the thresholds 3, 10 and 90 percent as changeable choices. _Requirements: 4.10, 6.5, 6.6, 6.8, 6.9_
-  - [ ] 9.6 Check no mixed-language page in both languages. _Requirements: 9.10_
+- [x] 9. Frontend: language switching and translator
+  - [x] 9.1 Complete i18n: `/:lang` routes, redirect from `/`, cookie memory, switch that keeps the page and the query. _Requirements: 9.1 to 9.6_
+  - [x] 9.2 Parity test (keys, empty values, placeholders, no em dash) and ESLint `react/jsx-no-literals`. Prove the parity test by breaking a key on purpose, seeing it fail, then reverting. _Requirements: 9.7 to 9.9_
+  - [x] 9.3 Translator page `/:lang/translate`: input, Latin to Lontara result with omitted consonants shown, Lontara to candidates with ranking, evidence cards, tier badges, skeletons, breadcrumb, (i) tooltips. Shareable via query string. _Requirements: 3, 4, 5, 6_
+  - [x] 9.4 `GlossView` and `pickGloss` with fallback label, uncertain mark, and the machine-translation note in both languages. _Requirements: 10_
+  - [x] 9.5 `LimitsPanel` with proven, flagged, and out-of-scope explanations, visible on the translator page, in both languages. It also states: the final consonant set is only what Matthes's spelling shows (`ng`), a glottal stop is out of scope and not wrong; the exact reason of `name_mismatch` rows (VA); and the thresholds 3, 10 and 90 percent as changeable choices. _Requirements: 4.10, 6.5, 6.6, 6.8, 6.9_
+  - [x] 9.6 Check no mixed-language page in both languages. _Requirements: 9.10_
 
 - [ ] 10. Measurement report
   - [ ] 10.1 Script that compares `encode(latin_norm)` with stored Lontara for `agree` readings and lists every mismatch by cause. Store the report in `docs/`. Report numbers as found. _Requirements: 11.3, 6.7_

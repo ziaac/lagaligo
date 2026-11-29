@@ -1,0 +1,98 @@
+import { InfoTip } from "~/components/InfoTip";
+import { LontaraText } from "~/components/LontaraText";
+import { OmittedList } from "~/components/OmittedList";
+import { OutOfScopeNotice } from "~/components/OutOfScopeNotice";
+import { TierBadge } from "~/components/TierBadge";
+import { useT } from "~/i18n/context";
+import type { EncodeWord } from "~/lib/api";
+import { percent } from "~/lib/translate";
+
+/**
+ * The result of writing one Latin word in Lontara: the Lontara and its level, the syllables with the rule behind
+ * each, what Lontara leaves out, and the other outcomes that the data shows. Out of scope is shown with its reason.
+ */
+export function EncodeResultView({ word, index }: { word: EncodeWord; index: number }) {
+  const t = useT();
+  return (
+    <article className="result-card">
+      <header className="result-head">
+        <span className="muted">{t("translate.word.number", { n: index + 1 })}</span>
+        <span className="latin-chip latin-large" lang="und">
+          {word.input}
+        </span>
+        <TierBadge tier={word.tier} />
+      </header>
+
+      {word.reason || word.lontara === null ? (
+        // A word without a result always shows a reason. If the backend sent none, the reason is "unknown".
+        <OutOfScopeNotice reason={word.reason ?? { code: "unknown" }} />
+      ) : (
+        <>
+          <section className="block">
+            <h4 className="block-title">{t("encode.lontara")}</h4>
+            <LontaraText text={word.lontara} large />
+          </section>
+
+          <section className="block">
+            <h4 className="block-title">
+              {t("encode.syllables.title")} <InfoTip text={t("encode.syllables.tip")} />
+            </h4>
+            <table className="syllable-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t("encode.syllable.latin")}</th>
+                  <th scope="col">{t("encode.syllable.letter")}</th>
+                  <th scope="col">{t("encode.syllable.lontara")}</th>
+                  <th scope="col">{t("tier.label")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {word.syllables.map((s) => (
+                  <tr key={s.index}>
+                    <td>
+                      <span className="latin-chip">
+                        {s.run}
+                        {s.nucleus}
+                      </span>
+                    </td>
+                    <td>
+                      {s.letter}
+                      <span className="sign-part">{s.sign}</span>
+                    </td>
+                    <td>
+                      <LontaraText text={s.lontara} large />
+                    </td>
+                    <td>
+                      <TierBadge tier={s.letter_tier} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+
+          <OmittedList items={word.omitted} titleKey="encode.omitted.title" />
+
+          {word.alternatives.length > 0 ? (
+            <section className="block">
+              <h4 className="block-title">
+                {t("encode.alternatives.title")} <InfoTip text={t("encode.alternatives.tip")} />
+              </h4>
+              <ul className="plain-list">
+                {word.alternatives.map((a) => (
+                  <li key={a.rule_id + a.lontara}>
+                    <LontaraText text={a.lontara} large />
+                    <span className="muted">{a.source === "run" ? t("encode.alternative.run", { n: a.syllable + 1 }) : t("encode.alternative.vowel", { n: a.syllable + 1 })}</span>
+                    <span className="chip chip-note">
+                      {t("encode.alternative.support", { support: a.support, total: a.total, percent: percent(a.share) })}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </>
+      )}
+    </article>
+  );
+}

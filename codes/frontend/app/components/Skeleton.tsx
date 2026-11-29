@@ -11,3 +11,26 @@ export function SkeletonRows({ rows }: { rows: number }) {
     </div>
   );
 }
+
+/** The shape of a result card: a head with the word and a level, a block of glyphs, and a few candidate rows. */
+export function SkeletonResult() {
+  return (
+    <div className="result-card skeleton-result" aria-hidden="true">
+      <div className="skeleton-head">
+        <span className="skeleton-bar skeleton-chip" />
+        <span className="skeleton-bar skeleton-glyph" />
+        <span className="skeleton-bar skeleton-chip" />
+      </div>
+      <div className="skeleton-strip">
+        <span className="skeleton-bar skeleton-cell" />
+        <span className="skeleton-bar skeleton-cell" />
+        <span className="skeleton-bar skeleton-cell" />
+      </div>
+      <div className="skeleton-candidates">
+        <span className="skeleton-bar skeleton-line" />
+        <span className="skeleton-bar skeleton-line" />
+        <span className="skeleton-bar skeleton-line skeleton-short" />
+      </div>
+    </div>
+  );
+}

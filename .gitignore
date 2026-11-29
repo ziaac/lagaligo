@@ -23,3 +23,6 @@ __pycache__/
 KIROWEEN.txt
 project-global-rule.md
 read_folder.md
+
+# screenshots for a visual check (scripts/shots)
+scripts/shots/out/
