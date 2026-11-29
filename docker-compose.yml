@@ -85,6 +85,19 @@ services:
       db:
         condition: service_healthy
 
+  # Measurement report of the engine against the lexicon. Writes docs/engine-measurements.md. See scripts/measure.ps1.
+  measure:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: codes/backend/Dockerfile
+      target: test
+    environment:
+      MEASURE_OUT: /docs-out/engine-measurements.md
+      MEASURE_DATE: ${MEASURE_DATE:-unknown}
+    volumes:
+      - ./docs:/docs-out
+    command: ["cargo", "run", "--locked", "--release", "-p", "lagaligo-engine", "--example", "measure_report"]
   frontend-test:
     profiles: ["tools"]
     build:

@@ -63,8 +63,8 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 9.5 `LimitsPanel` with proven, flagged, and out-of-scope explanations, visible on the translator page, in both languages. It also states: the final consonant set is only what Matthes's spelling shows (`ng`), a glottal stop is out of scope and not wrong; the exact reason of `name_mismatch` rows (VA); and the thresholds 3, 10 and 90 percent as changeable choices. _Requirements: 4.10, 6.5, 6.6, 6.8, 6.9_
   - [x] 9.6 Check no mixed-language page in both languages. _Requirements: 9.10_
 
-- [ ] 10. Measurement report
-  - [ ] 10.1 Script that compares `encode(latin_norm)` with stored Lontara for `agree` readings and lists every mismatch by cause. Store the report in `docs/`. Report numbers as found. _Requirements: 11.3, 6.7_
+- [x] 10. Measurement report
+  - [x] 10.1 Script that compares `encode(latin_norm)` with stored Lontara for `agree` readings and lists every mismatch by cause. Store the report in `docs/`. Report numbers as found. _Requirements: 11.3, 6.7_
 
 - [ ] 11. Release checks
   - [ ] 11.1 Run all tests in Docker (engine, backend, frontend). Show output. _Requirements: 11.2_
