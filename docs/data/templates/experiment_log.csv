@@ -1,0 +1,1 @@
+run_id,date,goal,data_manifest_sha256,train_pages,val_pages,test_pages,base_model,base_model_version,seed,epochs,batch_size,learning_rate,gpu,gpu_hours,estimated_cost,val_cer,val_wer,test_cer,test_wer,checkpoint_path,decision,notes

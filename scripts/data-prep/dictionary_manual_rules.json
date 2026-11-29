@@ -1,0 +1,4 @@
+{
+  "85": {"rule_x": 918, "right_x1": 1830, "note": "rule too faint for detection; position read by eye on a gridded view"},
+  "91": {"rule_x": 729, "right_x1": 1560, "note": "page shifted left in the scan, left column cut at the scan edge; position read by eye"}
+}

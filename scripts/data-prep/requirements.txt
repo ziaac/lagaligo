@@ -1,0 +1,3 @@
+# Versi yang terpasang dan sudah dipakai menguji skrip. Belum dibandingkan dengan rilis terbaru.
+pymupdf==2.0
+pillow==12.3.0

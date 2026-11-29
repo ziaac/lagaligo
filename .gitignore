@@ -1,0 +1,20 @@
+# secrets: never committed (one file per service)
+credentials/
+
+# raw and processed data live outside the repo (E:\pre-project); never copy bulk data in
+*.pdf
+*.m4a
+_split_debug/
+
+# build and tooling
+node_modules/
+dist/
+build/
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# NOT ignored on purpose: .kiro/ (required by the hackathon at the repo root)

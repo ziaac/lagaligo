@@ -1,0 +1,146 @@
+﻿key,kind,text,codepoints,unicode_names,consonant,vowel_key,roman_draft,validated,glyph_file,audio_file
+ka_a,syllable,ᨀ,U+1A00,BUGINESE LETTER KA,KA,a,ka,no,glyphs/ka_a.png,audio/ka_a.wav
+ka_i,syllable,ᨀᨗ,U+1A00 U+1A17,BUGINESE LETTER KA + BUGINESE VOWEL SIGN I,KA,i,ki,no,glyphs/ka_i.png,audio/ka_i.wav
+ka_u,syllable,ᨀᨘ,U+1A00 U+1A18,BUGINESE LETTER KA + BUGINESE VOWEL SIGN U,KA,u,ku,no,glyphs/ka_u.png,audio/ka_u.wav
+ka_e,syllable,ᨀᨙ,U+1A00 U+1A19,BUGINESE LETTER KA + BUGINESE VOWEL SIGN E,KA,e,ke (to confirm),no,glyphs/ka_e.png,audio/ka_e.wav
+ka_o,syllable,ᨀᨚ,U+1A00 U+1A1A,BUGINESE LETTER KA + BUGINESE VOWEL SIGN O,KA,o,ko,no,glyphs/ka_o.png,audio/ka_o.wav
+ka_ae,syllable,ᨀᨛ,U+1A00 U+1A1B,BUGINESE LETTER KA + BUGINESE VOWEL SIGN AE,KA,ae,ke (to confirm),no,glyphs/ka_ae.png,audio/ka_ae.wav
+ga_a,syllable,ᨁ,U+1A01,BUGINESE LETTER GA,GA,a,ga,no,glyphs/ga_a.png,audio/ga_a.wav
+ga_i,syllable,ᨁᨗ,U+1A01 U+1A17,BUGINESE LETTER GA + BUGINESE VOWEL SIGN I,GA,i,gi,no,glyphs/ga_i.png,audio/ga_i.wav
+ga_u,syllable,ᨁᨘ,U+1A01 U+1A18,BUGINESE LETTER GA + BUGINESE VOWEL SIGN U,GA,u,gu,no,glyphs/ga_u.png,audio/ga_u.wav
+ga_e,syllable,ᨁᨙ,U+1A01 U+1A19,BUGINESE LETTER GA + BUGINESE VOWEL SIGN E,GA,e,ge (to confirm),no,glyphs/ga_e.png,audio/ga_e.wav
+ga_o,syllable,ᨁᨚ,U+1A01 U+1A1A,BUGINESE LETTER GA + BUGINESE VOWEL SIGN O,GA,o,go,no,glyphs/ga_o.png,audio/ga_o.wav
+ga_ae,syllable,ᨁᨛ,U+1A01 U+1A1B,BUGINESE LETTER GA + BUGINESE VOWEL SIGN AE,GA,ae,ge (to confirm),no,glyphs/ga_ae.png,audio/ga_ae.wav
+nga_a,syllable,ᨂ,U+1A02,BUGINESE LETTER NGA,NGA,a,nga,no,glyphs/nga_a.png,audio/nga_a.wav
+nga_i,syllable,ᨂᨗ,U+1A02 U+1A17,BUGINESE LETTER NGA + BUGINESE VOWEL SIGN I,NGA,i,ngi,no,glyphs/nga_i.png,audio/nga_i.wav
+nga_u,syllable,ᨂᨘ,U+1A02 U+1A18,BUGINESE LETTER NGA + BUGINESE VOWEL SIGN U,NGA,u,ngu,no,glyphs/nga_u.png,audio/nga_u.wav
+nga_e,syllable,ᨂᨙ,U+1A02 U+1A19,BUGINESE LETTER NGA + BUGINESE VOWEL SIGN E,NGA,e,nge (to confirm),no,glyphs/nga_e.png,audio/nga_e.wav
+nga_o,syllable,ᨂᨚ,U+1A02 U+1A1A,BUGINESE LETTER NGA + BUGINESE VOWEL SIGN O,NGA,o,ngo,no,glyphs/nga_o.png,audio/nga_o.wav
+nga_ae,syllable,ᨂᨛ,U+1A02 U+1A1B,BUGINESE LETTER NGA + BUGINESE VOWEL SIGN AE,NGA,ae,nge (to confirm),no,glyphs/nga_ae.png,audio/nga_ae.wav
+ngka_a,syllable,ᨃ,U+1A03,BUGINESE LETTER NGKA,NGKA,a,ngka,no,glyphs/ngka_a.png,audio/ngka_a.wav
+ngka_i,syllable,ᨃᨗ,U+1A03 U+1A17,BUGINESE LETTER NGKA + BUGINESE VOWEL SIGN I,NGKA,i,ngki,no,glyphs/ngka_i.png,audio/ngka_i.wav
+ngka_u,syllable,ᨃᨘ,U+1A03 U+1A18,BUGINESE LETTER NGKA + BUGINESE VOWEL SIGN U,NGKA,u,ngku,no,glyphs/ngka_u.png,audio/ngka_u.wav
+ngka_e,syllable,ᨃᨙ,U+1A03 U+1A19,BUGINESE LETTER NGKA + BUGINESE VOWEL SIGN E,NGKA,e,ngke (to confirm),no,glyphs/ngka_e.png,audio/ngka_e.wav
+ngka_o,syllable,ᨃᨚ,U+1A03 U+1A1A,BUGINESE LETTER NGKA + BUGINESE VOWEL SIGN O,NGKA,o,ngko,no,glyphs/ngka_o.png,audio/ngka_o.wav
+ngka_ae,syllable,ᨃᨛ,U+1A03 U+1A1B,BUGINESE LETTER NGKA + BUGINESE VOWEL SIGN AE,NGKA,ae,ngke (to confirm),no,glyphs/ngka_ae.png,audio/ngka_ae.wav
+pa_a,syllable,ᨄ,U+1A04,BUGINESE LETTER PA,PA,a,pa,no,glyphs/pa_a.png,audio/pa_a.wav
+pa_i,syllable,ᨄᨗ,U+1A04 U+1A17,BUGINESE LETTER PA + BUGINESE VOWEL SIGN I,PA,i,pi,no,glyphs/pa_i.png,audio/pa_i.wav
+pa_u,syllable,ᨄᨘ,U+1A04 U+1A18,BUGINESE LETTER PA + BUGINESE VOWEL SIGN U,PA,u,pu,no,glyphs/pa_u.png,audio/pa_u.wav
+pa_e,syllable,ᨄᨙ,U+1A04 U+1A19,BUGINESE LETTER PA + BUGINESE VOWEL SIGN E,PA,e,pe (to confirm),no,glyphs/pa_e.png,audio/pa_e.wav
+pa_o,syllable,ᨄᨚ,U+1A04 U+1A1A,BUGINESE LETTER PA + BUGINESE VOWEL SIGN O,PA,o,po,no,glyphs/pa_o.png,audio/pa_o.wav
+pa_ae,syllable,ᨄᨛ,U+1A04 U+1A1B,BUGINESE LETTER PA + BUGINESE VOWEL SIGN AE,PA,ae,pe (to confirm),no,glyphs/pa_ae.png,audio/pa_ae.wav
+ba_a,syllable,ᨅ,U+1A05,BUGINESE LETTER BA,BA,a,ba,no,glyphs/ba_a.png,audio/ba_a.wav
+ba_i,syllable,ᨅᨗ,U+1A05 U+1A17,BUGINESE LETTER BA + BUGINESE VOWEL SIGN I,BA,i,bi,no,glyphs/ba_i.png,audio/ba_i.wav
+ba_u,syllable,ᨅᨘ,U+1A05 U+1A18,BUGINESE LETTER BA + BUGINESE VOWEL SIGN U,BA,u,bu,no,glyphs/ba_u.png,audio/ba_u.wav
+ba_e,syllable,ᨅᨙ,U+1A05 U+1A19,BUGINESE LETTER BA + BUGINESE VOWEL SIGN E,BA,e,be (to confirm),no,glyphs/ba_e.png,audio/ba_e.wav
+ba_o,syllable,ᨅᨚ,U+1A05 U+1A1A,BUGINESE LETTER BA + BUGINESE VOWEL SIGN O,BA,o,bo,no,glyphs/ba_o.png,audio/ba_o.wav
+ba_ae,syllable,ᨅᨛ,U+1A05 U+1A1B,BUGINESE LETTER BA + BUGINESE VOWEL SIGN AE,BA,ae,be (to confirm),no,glyphs/ba_ae.png,audio/ba_ae.wav
+ma_a,syllable,ᨆ,U+1A06,BUGINESE LETTER MA,MA,a,ma,no,glyphs/ma_a.png,audio/ma_a.wav
+ma_i,syllable,ᨆᨗ,U+1A06 U+1A17,BUGINESE LETTER MA + BUGINESE VOWEL SIGN I,MA,i,mi,no,glyphs/ma_i.png,audio/ma_i.wav
+ma_u,syllable,ᨆᨘ,U+1A06 U+1A18,BUGINESE LETTER MA + BUGINESE VOWEL SIGN U,MA,u,mu,no,glyphs/ma_u.png,audio/ma_u.wav
+ma_e,syllable,ᨆᨙ,U+1A06 U+1A19,BUGINESE LETTER MA + BUGINESE VOWEL SIGN E,MA,e,me (to confirm),no,glyphs/ma_e.png,audio/ma_e.wav
+ma_o,syllable,ᨆᨚ,U+1A06 U+1A1A,BUGINESE LETTER MA + BUGINESE VOWEL SIGN O,MA,o,mo,no,glyphs/ma_o.png,audio/ma_o.wav
+ma_ae,syllable,ᨆᨛ,U+1A06 U+1A1B,BUGINESE LETTER MA + BUGINESE VOWEL SIGN AE,MA,ae,me (to confirm),no,glyphs/ma_ae.png,audio/ma_ae.wav
+mpa_a,syllable,ᨇ,U+1A07,BUGINESE LETTER MPA,MPA,a,mpa,no,glyphs/mpa_a.png,audio/mpa_a.wav
+mpa_i,syllable,ᨇᨗ,U+1A07 U+1A17,BUGINESE LETTER MPA + BUGINESE VOWEL SIGN I,MPA,i,mpi,no,glyphs/mpa_i.png,audio/mpa_i.wav
+mpa_u,syllable,ᨇᨘ,U+1A07 U+1A18,BUGINESE LETTER MPA + BUGINESE VOWEL SIGN U,MPA,u,mpu,no,glyphs/mpa_u.png,audio/mpa_u.wav
+mpa_e,syllable,ᨇᨙ,U+1A07 U+1A19,BUGINESE LETTER MPA + BUGINESE VOWEL SIGN E,MPA,e,mpe (to confirm),no,glyphs/mpa_e.png,audio/mpa_e.wav
+mpa_o,syllable,ᨇᨚ,U+1A07 U+1A1A,BUGINESE LETTER MPA + BUGINESE VOWEL SIGN O,MPA,o,mpo,no,glyphs/mpa_o.png,audio/mpa_o.wav
+mpa_ae,syllable,ᨇᨛ,U+1A07 U+1A1B,BUGINESE LETTER MPA + BUGINESE VOWEL SIGN AE,MPA,ae,mpe (to confirm),no,glyphs/mpa_ae.png,audio/mpa_ae.wav
+ta_a,syllable,ᨈ,U+1A08,BUGINESE LETTER TA,TA,a,ta,no,glyphs/ta_a.png,audio/ta_a.wav
+ta_i,syllable,ᨈᨗ,U+1A08 U+1A17,BUGINESE LETTER TA + BUGINESE VOWEL SIGN I,TA,i,ti,no,glyphs/ta_i.png,audio/ta_i.wav
+ta_u,syllable,ᨈᨘ,U+1A08 U+1A18,BUGINESE LETTER TA + BUGINESE VOWEL SIGN U,TA,u,tu,no,glyphs/ta_u.png,audio/ta_u.wav
+ta_e,syllable,ᨈᨙ,U+1A08 U+1A19,BUGINESE LETTER TA + BUGINESE VOWEL SIGN E,TA,e,te (to confirm),no,glyphs/ta_e.png,audio/ta_e.wav
+ta_o,syllable,ᨈᨚ,U+1A08 U+1A1A,BUGINESE LETTER TA + BUGINESE VOWEL SIGN O,TA,o,to,no,glyphs/ta_o.png,audio/ta_o.wav
+ta_ae,syllable,ᨈᨛ,U+1A08 U+1A1B,BUGINESE LETTER TA + BUGINESE VOWEL SIGN AE,TA,ae,te (to confirm),no,glyphs/ta_ae.png,audio/ta_ae.wav
+da_a,syllable,ᨉ,U+1A09,BUGINESE LETTER DA,DA,a,da,no,glyphs/da_a.png,audio/da_a.wav
+da_i,syllable,ᨉᨗ,U+1A09 U+1A17,BUGINESE LETTER DA + BUGINESE VOWEL SIGN I,DA,i,di,no,glyphs/da_i.png,audio/da_i.wav
+da_u,syllable,ᨉᨘ,U+1A09 U+1A18,BUGINESE LETTER DA + BUGINESE VOWEL SIGN U,DA,u,du,no,glyphs/da_u.png,audio/da_u.wav
+da_e,syllable,ᨉᨙ,U+1A09 U+1A19,BUGINESE LETTER DA + BUGINESE VOWEL SIGN E,DA,e,de (to confirm),no,glyphs/da_e.png,audio/da_e.wav
+da_o,syllable,ᨉᨚ,U+1A09 U+1A1A,BUGINESE LETTER DA + BUGINESE VOWEL SIGN O,DA,o,do,no,glyphs/da_o.png,audio/da_o.wav
+da_ae,syllable,ᨉᨛ,U+1A09 U+1A1B,BUGINESE LETTER DA + BUGINESE VOWEL SIGN AE,DA,ae,de (to confirm),no,glyphs/da_ae.png,audio/da_ae.wav
+na_a,syllable,ᨊ,U+1A0A,BUGINESE LETTER NA,NA,a,na,no,glyphs/na_a.png,audio/na_a.wav
+na_i,syllable,ᨊᨗ,U+1A0A U+1A17,BUGINESE LETTER NA + BUGINESE VOWEL SIGN I,NA,i,ni,no,glyphs/na_i.png,audio/na_i.wav
+na_u,syllable,ᨊᨘ,U+1A0A U+1A18,BUGINESE LETTER NA + BUGINESE VOWEL SIGN U,NA,u,nu,no,glyphs/na_u.png,audio/na_u.wav
+na_e,syllable,ᨊᨙ,U+1A0A U+1A19,BUGINESE LETTER NA + BUGINESE VOWEL SIGN E,NA,e,ne (to confirm),no,glyphs/na_e.png,audio/na_e.wav
+na_o,syllable,ᨊᨚ,U+1A0A U+1A1A,BUGINESE LETTER NA + BUGINESE VOWEL SIGN O,NA,o,no,no,glyphs/na_o.png,audio/na_o.wav
+na_ae,syllable,ᨊᨛ,U+1A0A U+1A1B,BUGINESE LETTER NA + BUGINESE VOWEL SIGN AE,NA,ae,ne (to confirm),no,glyphs/na_ae.png,audio/na_ae.wav
+nra_a,syllable,ᨋ,U+1A0B,BUGINESE LETTER NRA,NRA,a,nra,no,glyphs/nra_a.png,audio/nra_a.wav
+nra_i,syllable,ᨋᨗ,U+1A0B U+1A17,BUGINESE LETTER NRA + BUGINESE VOWEL SIGN I,NRA,i,nri,no,glyphs/nra_i.png,audio/nra_i.wav
+nra_u,syllable,ᨋᨘ,U+1A0B U+1A18,BUGINESE LETTER NRA + BUGINESE VOWEL SIGN U,NRA,u,nru,no,glyphs/nra_u.png,audio/nra_u.wav
+nra_e,syllable,ᨋᨙ,U+1A0B U+1A19,BUGINESE LETTER NRA + BUGINESE VOWEL SIGN E,NRA,e,nre (to confirm),no,glyphs/nra_e.png,audio/nra_e.wav
+nra_o,syllable,ᨋᨚ,U+1A0B U+1A1A,BUGINESE LETTER NRA + BUGINESE VOWEL SIGN O,NRA,o,nro,no,glyphs/nra_o.png,audio/nra_o.wav
+nra_ae,syllable,ᨋᨛ,U+1A0B U+1A1B,BUGINESE LETTER NRA + BUGINESE VOWEL SIGN AE,NRA,ae,nre (to confirm),no,glyphs/nra_ae.png,audio/nra_ae.wav
+ca_a,syllable,ᨌ,U+1A0C,BUGINESE LETTER CA,CA,a,ca,no,glyphs/ca_a.png,audio/ca_a.wav
+ca_i,syllable,ᨌᨗ,U+1A0C U+1A17,BUGINESE LETTER CA + BUGINESE VOWEL SIGN I,CA,i,ci,no,glyphs/ca_i.png,audio/ca_i.wav
+ca_u,syllable,ᨌᨘ,U+1A0C U+1A18,BUGINESE LETTER CA + BUGINESE VOWEL SIGN U,CA,u,cu,no,glyphs/ca_u.png,audio/ca_u.wav
+ca_e,syllable,ᨌᨙ,U+1A0C U+1A19,BUGINESE LETTER CA + BUGINESE VOWEL SIGN E,CA,e,ce (to confirm),no,glyphs/ca_e.png,audio/ca_e.wav
+ca_o,syllable,ᨌᨚ,U+1A0C U+1A1A,BUGINESE LETTER CA + BUGINESE VOWEL SIGN O,CA,o,co,no,glyphs/ca_o.png,audio/ca_o.wav
+ca_ae,syllable,ᨌᨛ,U+1A0C U+1A1B,BUGINESE LETTER CA + BUGINESE VOWEL SIGN AE,CA,ae,ce (to confirm),no,glyphs/ca_ae.png,audio/ca_ae.wav
+ja_a,syllable,ᨍ,U+1A0D,BUGINESE LETTER JA,JA,a,ja,no,glyphs/ja_a.png,audio/ja_a.wav
+ja_i,syllable,ᨍᨗ,U+1A0D U+1A17,BUGINESE LETTER JA + BUGINESE VOWEL SIGN I,JA,i,ji,no,glyphs/ja_i.png,audio/ja_i.wav
+ja_u,syllable,ᨍᨘ,U+1A0D U+1A18,BUGINESE LETTER JA + BUGINESE VOWEL SIGN U,JA,u,ju,no,glyphs/ja_u.png,audio/ja_u.wav
+ja_e,syllable,ᨍᨙ,U+1A0D U+1A19,BUGINESE LETTER JA + BUGINESE VOWEL SIGN E,JA,e,je (to confirm),no,glyphs/ja_e.png,audio/ja_e.wav
+ja_o,syllable,ᨍᨚ,U+1A0D U+1A1A,BUGINESE LETTER JA + BUGINESE VOWEL SIGN O,JA,o,jo,no,glyphs/ja_o.png,audio/ja_o.wav
+ja_ae,syllable,ᨍᨛ,U+1A0D U+1A1B,BUGINESE LETTER JA + BUGINESE VOWEL SIGN AE,JA,ae,je (to confirm),no,glyphs/ja_ae.png,audio/ja_ae.wav
+nya_a,syllable,ᨎ,U+1A0E,BUGINESE LETTER NYA,NYA,a,nya,no,glyphs/nya_a.png,audio/nya_a.wav
+nya_i,syllable,ᨎᨗ,U+1A0E U+1A17,BUGINESE LETTER NYA + BUGINESE VOWEL SIGN I,NYA,i,nyi,no,glyphs/nya_i.png,audio/nya_i.wav
+nya_u,syllable,ᨎᨘ,U+1A0E U+1A18,BUGINESE LETTER NYA + BUGINESE VOWEL SIGN U,NYA,u,nyu,no,glyphs/nya_u.png,audio/nya_u.wav
+nya_e,syllable,ᨎᨙ,U+1A0E U+1A19,BUGINESE LETTER NYA + BUGINESE VOWEL SIGN E,NYA,e,nye (to confirm),no,glyphs/nya_e.png,audio/nya_e.wav
+nya_o,syllable,ᨎᨚ,U+1A0E U+1A1A,BUGINESE LETTER NYA + BUGINESE VOWEL SIGN O,NYA,o,nyo,no,glyphs/nya_o.png,audio/nya_o.wav
+nya_ae,syllable,ᨎᨛ,U+1A0E U+1A1B,BUGINESE LETTER NYA + BUGINESE VOWEL SIGN AE,NYA,ae,nye (to confirm),no,glyphs/nya_ae.png,audio/nya_ae.wav
+nyca_a,syllable,ᨏ,U+1A0F,BUGINESE LETTER NYCA,NYCA,a,nca,no,glyphs/nyca_a.png,audio/nyca_a.wav
+nyca_i,syllable,ᨏᨗ,U+1A0F U+1A17,BUGINESE LETTER NYCA + BUGINESE VOWEL SIGN I,NYCA,i,nci,no,glyphs/nyca_i.png,audio/nyca_i.wav
+nyca_u,syllable,ᨏᨘ,U+1A0F U+1A18,BUGINESE LETTER NYCA + BUGINESE VOWEL SIGN U,NYCA,u,ncu,no,glyphs/nyca_u.png,audio/nyca_u.wav
+nyca_e,syllable,ᨏᨙ,U+1A0F U+1A19,BUGINESE LETTER NYCA + BUGINESE VOWEL SIGN E,NYCA,e,nce (to confirm),no,glyphs/nyca_e.png,audio/nyca_e.wav
+nyca_o,syllable,ᨏᨚ,U+1A0F U+1A1A,BUGINESE LETTER NYCA + BUGINESE VOWEL SIGN O,NYCA,o,nco,no,glyphs/nyca_o.png,audio/nyca_o.wav
+nyca_ae,syllable,ᨏᨛ,U+1A0F U+1A1B,BUGINESE LETTER NYCA + BUGINESE VOWEL SIGN AE,NYCA,ae,nce (to confirm),no,glyphs/nyca_ae.png,audio/nyca_ae.wav
+ya_a,syllable,ᨐ,U+1A10,BUGINESE LETTER YA,YA,a,ya,no,glyphs/ya_a.png,audio/ya_a.wav
+ya_i,syllable,ᨐᨗ,U+1A10 U+1A17,BUGINESE LETTER YA + BUGINESE VOWEL SIGN I,YA,i,yi,no,glyphs/ya_i.png,audio/ya_i.wav
+ya_u,syllable,ᨐᨘ,U+1A10 U+1A18,BUGINESE LETTER YA + BUGINESE VOWEL SIGN U,YA,u,yu,no,glyphs/ya_u.png,audio/ya_u.wav
+ya_e,syllable,ᨐᨙ,U+1A10 U+1A19,BUGINESE LETTER YA + BUGINESE VOWEL SIGN E,YA,e,ye (to confirm),no,glyphs/ya_e.png,audio/ya_e.wav
+ya_o,syllable,ᨐᨚ,U+1A10 U+1A1A,BUGINESE LETTER YA + BUGINESE VOWEL SIGN O,YA,o,yo,no,glyphs/ya_o.png,audio/ya_o.wav
+ya_ae,syllable,ᨐᨛ,U+1A10 U+1A1B,BUGINESE LETTER YA + BUGINESE VOWEL SIGN AE,YA,ae,ye (to confirm),no,glyphs/ya_ae.png,audio/ya_ae.wav
+ra_a,syllable,ᨑ,U+1A11,BUGINESE LETTER RA,RA,a,ra,no,glyphs/ra_a.png,audio/ra_a.wav
+ra_i,syllable,ᨑᨗ,U+1A11 U+1A17,BUGINESE LETTER RA + BUGINESE VOWEL SIGN I,RA,i,ri,no,glyphs/ra_i.png,audio/ra_i.wav
+ra_u,syllable,ᨑᨘ,U+1A11 U+1A18,BUGINESE LETTER RA + BUGINESE VOWEL SIGN U,RA,u,ru,no,glyphs/ra_u.png,audio/ra_u.wav
+ra_e,syllable,ᨑᨙ,U+1A11 U+1A19,BUGINESE LETTER RA + BUGINESE VOWEL SIGN E,RA,e,re (to confirm),no,glyphs/ra_e.png,audio/ra_e.wav
+ra_o,syllable,ᨑᨚ,U+1A11 U+1A1A,BUGINESE LETTER RA + BUGINESE VOWEL SIGN O,RA,o,ro,no,glyphs/ra_o.png,audio/ra_o.wav
+ra_ae,syllable,ᨑᨛ,U+1A11 U+1A1B,BUGINESE LETTER RA + BUGINESE VOWEL SIGN AE,RA,ae,re (to confirm),no,glyphs/ra_ae.png,audio/ra_ae.wav
+la_a,syllable,ᨒ,U+1A12,BUGINESE LETTER LA,LA,a,la,no,glyphs/la_a.png,audio/la_a.wav
+la_i,syllable,ᨒᨗ,U+1A12 U+1A17,BUGINESE LETTER LA + BUGINESE VOWEL SIGN I,LA,i,li,no,glyphs/la_i.png,audio/la_i.wav
+la_u,syllable,ᨒᨘ,U+1A12 U+1A18,BUGINESE LETTER LA + BUGINESE VOWEL SIGN U,LA,u,lu,no,glyphs/la_u.png,audio/la_u.wav
+la_e,syllable,ᨒᨙ,U+1A12 U+1A19,BUGINESE LETTER LA + BUGINESE VOWEL SIGN E,LA,e,le (to confirm),no,glyphs/la_e.png,audio/la_e.wav
+la_o,syllable,ᨒᨚ,U+1A12 U+1A1A,BUGINESE LETTER LA + BUGINESE VOWEL SIGN O,LA,o,lo,no,glyphs/la_o.png,audio/la_o.wav
+la_ae,syllable,ᨒᨛ,U+1A12 U+1A1B,BUGINESE LETTER LA + BUGINESE VOWEL SIGN AE,LA,ae,le (to confirm),no,glyphs/la_ae.png,audio/la_ae.wav
+va_a,syllable,ᨓ,U+1A13,BUGINESE LETTER VA,VA,a,wa,no,glyphs/va_a.png,audio/va_a.wav
+va_i,syllable,ᨓᨗ,U+1A13 U+1A17,BUGINESE LETTER VA + BUGINESE VOWEL SIGN I,VA,i,wi,no,glyphs/va_i.png,audio/va_i.wav
+va_u,syllable,ᨓᨘ,U+1A13 U+1A18,BUGINESE LETTER VA + BUGINESE VOWEL SIGN U,VA,u,wu,no,glyphs/va_u.png,audio/va_u.wav
+va_e,syllable,ᨓᨙ,U+1A13 U+1A19,BUGINESE LETTER VA + BUGINESE VOWEL SIGN E,VA,e,we (to confirm),no,glyphs/va_e.png,audio/va_e.wav
+va_o,syllable,ᨓᨚ,U+1A13 U+1A1A,BUGINESE LETTER VA + BUGINESE VOWEL SIGN O,VA,o,wo,no,glyphs/va_o.png,audio/va_o.wav
+va_ae,syllable,ᨓᨛ,U+1A13 U+1A1B,BUGINESE LETTER VA + BUGINESE VOWEL SIGN AE,VA,ae,we (to confirm),no,glyphs/va_ae.png,audio/va_ae.wav
+sa_a,syllable,ᨔ,U+1A14,BUGINESE LETTER SA,SA,a,sa,no,glyphs/sa_a.png,audio/sa_a.wav
+sa_i,syllable,ᨔᨗ,U+1A14 U+1A17,BUGINESE LETTER SA + BUGINESE VOWEL SIGN I,SA,i,si,no,glyphs/sa_i.png,audio/sa_i.wav
+sa_u,syllable,ᨔᨘ,U+1A14 U+1A18,BUGINESE LETTER SA + BUGINESE VOWEL SIGN U,SA,u,su,no,glyphs/sa_u.png,audio/sa_u.wav
+sa_e,syllable,ᨔᨙ,U+1A14 U+1A19,BUGINESE LETTER SA + BUGINESE VOWEL SIGN E,SA,e,se (to confirm),no,glyphs/sa_e.png,audio/sa_e.wav
+sa_o,syllable,ᨔᨚ,U+1A14 U+1A1A,BUGINESE LETTER SA + BUGINESE VOWEL SIGN O,SA,o,so,no,glyphs/sa_o.png,audio/sa_o.wav
+sa_ae,syllable,ᨔᨛ,U+1A14 U+1A1B,BUGINESE LETTER SA + BUGINESE VOWEL SIGN AE,SA,ae,se (to confirm),no,glyphs/sa_ae.png,audio/sa_ae.wav
+a_a,syllable,ᨕ,U+1A15,BUGINESE LETTER A,A,a,a,no,glyphs/a_a.png,audio/a_a.wav
+a_i,syllable,ᨕᨗ,U+1A15 U+1A17,BUGINESE LETTER A + BUGINESE VOWEL SIGN I,A,i,i,no,glyphs/a_i.png,audio/a_i.wav
+a_u,syllable,ᨕᨘ,U+1A15 U+1A18,BUGINESE LETTER A + BUGINESE VOWEL SIGN U,A,u,u,no,glyphs/a_u.png,audio/a_u.wav
+a_e,syllable,ᨕᨙ,U+1A15 U+1A19,BUGINESE LETTER A + BUGINESE VOWEL SIGN E,A,e,e (to confirm),no,glyphs/a_e.png,audio/a_e.wav
+a_o,syllable,ᨕᨚ,U+1A15 U+1A1A,BUGINESE LETTER A + BUGINESE VOWEL SIGN O,A,o,o,no,glyphs/a_o.png,audio/a_o.wav
+a_ae,syllable,ᨕᨛ,U+1A15 U+1A1B,BUGINESE LETTER A + BUGINESE VOWEL SIGN AE,A,ae,e (to confirm),no,glyphs/a_ae.png,audio/a_ae.wav
+ha_a,syllable,ᨖ,U+1A16,BUGINESE LETTER HA,HA,a,ha,no,glyphs/ha_a.png,audio/ha_a.wav
+ha_i,syllable,ᨖᨗ,U+1A16 U+1A17,BUGINESE LETTER HA + BUGINESE VOWEL SIGN I,HA,i,hi,no,glyphs/ha_i.png,audio/ha_i.wav
+ha_u,syllable,ᨖᨘ,U+1A16 U+1A18,BUGINESE LETTER HA + BUGINESE VOWEL SIGN U,HA,u,hu,no,glyphs/ha_u.png,audio/ha_u.wav
+ha_e,syllable,ᨖᨙ,U+1A16 U+1A19,BUGINESE LETTER HA + BUGINESE VOWEL SIGN E,HA,e,he (to confirm),no,glyphs/ha_e.png,audio/ha_e.wav
+ha_o,syllable,ᨖᨚ,U+1A16 U+1A1A,BUGINESE LETTER HA + BUGINESE VOWEL SIGN O,HA,o,ho,no,glyphs/ha_o.png,audio/ha_o.wav
+ha_ae,syllable,ᨖᨛ,U+1A16 U+1A1B,BUGINESE LETTER HA + BUGINESE VOWEL SIGN AE,HA,ae,he (to confirm),no,glyphs/ha_ae.png,audio/ha_ae.wav
+sign_i,vowel_sign,ᨗ,U+1A17,BUGINESE VOWEL SIGN I,,i,i,no,glyphs/sign_i.png,
+sign_u,vowel_sign,ᨘ,U+1A18,BUGINESE VOWEL SIGN U,,u,u,no,glyphs/sign_u.png,
+sign_e,vowel_sign,ᨙ,U+1A19,BUGINESE VOWEL SIGN E,,e,e (to confirm),no,glyphs/sign_e.png,
+sign_o,vowel_sign,ᨚ,U+1A1A,BUGINESE VOWEL SIGN O,,o,o,no,glyphs/sign_o.png,
+sign_ae,vowel_sign,ᨛ,U+1A1B,BUGINESE VOWEL SIGN AE,,ae,e (to confirm),no,glyphs/sign_ae.png,
+pallawa,mark,᨞,U+1A1E,BUGINESE PALLAWA,,,,no,glyphs/pallawa.png,
+section_end,mark,᨟,U+1A1F,BUGINESE END OF SECTION,,,,no,glyphs/section_end.png,

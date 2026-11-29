@@ -1,0 +1,14 @@
+{
+  "entries": 8598,
+  "readings": 18760,
+  "counts": {
+    "lontara_agree": 14025,
+    "lontara_resolved": 1158,
+    "lontara_unresolved": 158,
+    "lontara_missing": 1990,
+    "lontara_resolved_by_latin": 1035,
+    "lontara_one_model": 394,
+    "latin_low": 596
+  },
+  "note": "Statuses come from model agreement and rules; accuracy has not been audited by a person."
+}
