@@ -4,7 +4,7 @@ Order matters. The real Page file and Page image already exist in `resources/man
 
 Commit rules: one change per commit, message explains the reason, no em dash, no AI co-author line. Explicit `git add` of files. Test, then build, then deploy.
 
-- [ ] 1. Page file format and validator
+- [x] 1. Page file format and validator
   - [x] 1.1 Write `docs/manuscript-format.md` (English) from design section 2: versions 1 and 2, the field tables, the rules of 2.5. _Requirements: 1.3, 1.4_
   - [x] 1.2 Add `codes/backend/src/manuscript.rs`: typed structs with unknown fields denied, version-dependent rules, the validator with all rules of design 2.5 returning every problem with its path (and warnings apart), and `load(dir)`. Look up the version of any new crate (image header reader, HMAC and SHA-256 crates used later) on crates.io, pin it, and record it in `docs/versions.md`. _Requirements: 1.1, 1.3 to 1.8_
   - [x] 1.3 Fixtures under `codes/backend/tests/fixtures/manuscript/` with invented data and a small generated image, marked as fake: a good v1 file, a good v2 file (with a split pair and a mark), and one bad variant for each rule (made in the test by changing the good fixture, so the bad file and the rule sit next to each other). One test for each rule (right problem path), plus a test that all problems are reported together, a test that a v1 file with a v2 field is rejected, and a test that a split pair whose joined text is over 64 characters is rejected. _Requirements: 12.2_
