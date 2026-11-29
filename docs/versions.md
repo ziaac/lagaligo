@@ -13,7 +13,7 @@ Checked on 2026-11-29 from official sources. Exact pins are in `Cargo.toml`, `Ca
 | serde / serde_json | 1.0.229 / 1.0.154 | crates.io | |
 | tracing / tracing-subscriber | 0.1.44 / 0.3.23 | crates.io | |
 | Node image | `node:26.13.1-slim` | nodejs.org/dist/index.json (26.13.1, LTS "Lithium", 2026-11-10) | |
-| PostgreSQL image | `postgres:19.0-alpine3.24` | Docker Hub tags | Keep the same major version as `dbpg` in Dokploy. Check that `dbpg` runs 19 before the first deploy. |
+| PostgreSQL image (local) | `postgres:18.7-alpine3.24` | Docker Hub tags | Held on major 18 on purpose: `dbpg` in Dokploy runs 18 (read from the Dokploy UI by the owner). 19.0 is newer. Local and production share one major version. |
 | react-router, @react-router/* | 8.5.3 | npm | Template generated with `create-react-router@8.5.3`. |
 | react / react-dom | 19.3.1 | npm | |
 | vite | 8.4.0 | npm | |
@@ -25,4 +25,4 @@ Checked on 2026-11-29 from official sources. Exact pins are in `Cargo.toml`, `Ca
 | typescript-eslint | 8.74.0 | npm | |
 | eslint-plugin-react | 7.37.5 | npm | |
 
-Not verified yet: the Dokploy internal hostname of an application and the exact PostgreSQL version `dbpg` offers. Both are checked on the Dokploy side in Task 1.9.
+Read from the Dokploy UI by the owner on 2026-11-29: `dbpg` runs PostgreSQL 18, and the internal host name of `backrust` is `lagaligo-backrust-sq9gtf`.

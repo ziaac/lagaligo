@@ -21,6 +21,21 @@ pub struct Health {
     pub db: &'static str,
 }
 
+/// Path of the file written at image build time from the repository `.git` data.
+pub const BUILD_ID_FILE: &str = "/app/build_id";
+
+/// Picks the build id. An explicit `BUILD_ID` wins, then the file written at build time.
+/// Empty values count as unset. `dev` means the image carries no commit information.
+pub fn pick_build_id(from_env: Option<&str>, from_file: Option<&str>) -> String {
+    [from_env, from_file]
+        .into_iter()
+        .flatten()
+        .map(str::trim)
+        .find(|value| !value.is_empty())
+        .unwrap_or("dev")
+        .to_string()
+}
+
 pub fn router(state: AppState) -> Router {
     Router::new()
         .route("/api/health", get(health))

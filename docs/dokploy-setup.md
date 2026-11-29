@@ -26,7 +26,9 @@ Environment (Environment tab):
 - `DATABASE_URL`: `postgres://USER:PASSWORD@INTERNAL_HOST:5432/DBNAME`, built from the details of `dbpg`. Typed in Dokploy only.
 - `PORT`: `8080`
 
-Build-time argument (Build Time Arguments, not a secret): `BUILD_ID` = the short commit SHA you are deploying (for example `a1b2c3d`). Update it on each deploy, because it is how a deploy is proven.
+No build argument is needed. `build_id` in `/api/health` is the short commit SHA, read from the `.git` data that Dokploy keeps in the build context (it clones with `git clone --depth 1`). A `BUILD_ID` set in Build Time Arguments is no longer required. Remove it if it is still there. If you leave a value there, it overrides the commit read from `.git`.
+
+Changes to build arguments or environment variables only take effect after a full rebuild (Deploy), not after Reload.
 
 Then deploy. The container runs migrations on start, then listens on 8080.
 

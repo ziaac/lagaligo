@@ -31,12 +31,22 @@ COPY codes/engine codes/engine
 COPY codes/backend codes/backend
 RUN cargo build --release -p lagaligo-backend
 
+# Reads the deployed commit from the repository data in the build context. Small stage, so the
+# heavy Rust layers above stay cached. .dockerignore lets only .git/HEAD, .git/refs and
+# .git/packed-refs into the context. The glob ".git*" also matches .gitignore, so the COPY
+# does not fail when the context has no .git directory.
+FROM debian:trixie-slim AS buildid
+COPY codes/backend/build-id.sh /build-id.sh
+COPY .git* /srcgit/
+RUN sh /build-id.sh /srcgit /build_id_out || true; touch /build_id_out
+
 FROM debian:trixie-slim AS runtime
 RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin app
 WORKDIR /app
 COPY --from=builder /app/target/release/lagaligo-backend /app/lagaligo-backend
-# BUILD_ID is not a secret. Dokploy passes it as a build argument (the commit short SHA).
-ARG BUILD_ID=dev
+COPY --from=buildid /build_id_out /app/build_id
+# Optional override. Normally empty: the backend then reads /app/build_id (written above).
+ARG BUILD_ID=
 ENV BUILD_ID=${BUILD_ID} PORT=8080
 USER app
 EXPOSE 8080

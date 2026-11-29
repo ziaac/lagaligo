@@ -5,8 +5,13 @@
 credentials/
 **/credentials/
 
-# Version control and tooling
-.git
+# Version control: only what the backend needs to read the deployed commit (see codes/backend/build-id.sh)
+.git/*
+!.git/HEAD
+!.git/packed-refs
+!.git/refs
+
+# Tooling
 .kiro
 .agents
 **/node_modules

@@ -1,6 +1,6 @@
 use std::{env, process::ExitCode, time::Duration};
 
-use lagaligo_backend::{AppState, migrate, router};
+use lagaligo_backend::{AppState, BUILD_ID_FILE, migrate, pick_build_id, router};
 use sqlx::postgres::PgPoolOptions;
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
@@ -34,7 +34,10 @@ async fn main() -> ExitCode {
         tracing::error!("environment variable DATABASE_URL is not set");
         return ExitCode::FAILURE;
     };
-    let build_id = env::var("BUILD_ID").unwrap_or_else(|_| "dev".to_string());
+    let build_id = pick_build_id(
+        env::var("BUILD_ID").ok().as_deref(),
+        std::fs::read_to_string(BUILD_ID_FILE).ok().as_deref(),
+    );
 
     let pool = match connect_with_retry(&database_url).await {
         Some(pool) => pool,

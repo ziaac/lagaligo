@@ -6,14 +6,15 @@ name: lagaligo
 
 services:
   db:
-    # PostgreSQL 19.0 (Docker official image, checked 2026-11-29). Keep the same major as dbpg in Dokploy.
-    image: postgres:19.0-alpine3.24
+    # PostgreSQL 18.7 (Docker official image, checked 2026-11-29). dbpg in Dokploy runs major version 18.
+    # 19 exists but is not used so that local and production share the same major version.
+    image: postgres:18.7-alpine3.24
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
-      - dbdata:/var/lib/postgresql
+      - dbdata18:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 3s
@@ -25,8 +26,6 @@ services:
       context: .
       dockerfile: codes/backend/Dockerfile
       target: runtime
-      args:
-        BUILD_ID: ${BUILD_ID:-local}
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       PORT: "8080"
@@ -79,4 +78,4 @@ services:
       target: test
 
 volumes:
-  dbdata:
+  dbdata18:
