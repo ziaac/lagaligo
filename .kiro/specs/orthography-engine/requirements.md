@@ -51,6 +51,7 @@ Spec 1 of 2 (the second is the manuscript viewer). The engine converts between L
 4. WHEN a prenasalized consonant sequence (for example mp, ngk, nr, nc) occurs, THE Engine SHALL use the matching prenasalized letter.
 5. THE Engine SHALL return the same output for the same input on every run and on every platform.
 6. THE Engine SHALL accept input of at most 64 characters per word and SHALL return `out_of_scope` with a reason for longer input.
+7. WHEN a Latin run has more than one Lontara outcome in the Mapping table (a `variable` row), THE Engine SHALL return the outcome with the highest support as the Lontara string, and SHALL list every other outcome as an alternative with its support and share. WHEN two outcomes have equal support, THE Engine SHALL choose by a fixed order so the result stays deterministic.
 
 ## Requirement 4: Lontara to ranked Latin candidates
 

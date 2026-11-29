@@ -17,10 +17,10 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 1.10 Deploy proof: `https://lagaligo.zia.ac` loads over valid HTTPS, shows the health result, `build_id` equals the pushed commit, a new string is present in the served frontend bundle, and both services were checked. Record the evidence in `docs/deploy-proof.md`. _Requirements: 1.4, 1.5, 1.6_
   - **Gate: stop and report to the owner before Task 2.**
 
-- [ ] 2. Mapping study (derive the Matthes mapping table from evidence)
-  - [ ] 2.1 Write a read-only analysis script in `scripts/` that aligns Latin symbols to Lontara components using readings with `lontara_status = agree`, and counts support per symbol and per sequence. It must not change `resources/`. _Requirements: 2.1, 2.2_
-  - [ ] 2.2 Produce `codes/engine/data/matthes_map.csv` with `symbol`, `unit`, `lontara_component`, `status`, `support`, `note`. Store `unicode_name_match` and `agree_support` per row. Compute `status`: `proven` only for plain consonant plus a, i, u, o rows with a name match and support of at least 1, `flagged` for everything else (e, ae, prenasalized, marks, and all derived Matthes rules, with the note "flagged: derived from data, not reviewed by a Lontara reader"). List unmapped symbols and rare symbols (likely extraction noise) separately. Do not guess. _Requirements: 2.2, 2.3, 2.4_
-  - [ ] 2.3 Derive the allowed final-consonant set from the data and list it with counts. _Requirements: 4.2_
+- [x] 2. Mapping study (derive the Matthes mapping table from evidence)
+  - [x] 2.1 Write a read-only analysis script in `scripts/` that aligns Latin symbols to Lontara components using readings with `lontara_status = agree`, and counts support per symbol and per sequence. It must not change `resources/`. _Requirements: 2.1, 2.2_
+  - [x] 2.2 Produce `codes/engine/data/matthes_map.csv` with `symbol`, `unit`, `lontara_component`, `status`, `support`, `note`. Store `unicode_name_match` and `agree_support` per row. Compute `status`: `proven` only for plain consonant plus a, i, u, o rows with a name match and support of at least 1, `flagged` for everything else (e, ae, prenasalized, marks, and all derived Matthes rules, with the note "flagged: derived from data, not reviewed by a Lontara reader"). List unmapped symbols and rare symbols (likely extraction noise) separately. Do not guess. _Requirements: 2.2, 2.3, 2.4_
+  - [x] 2.3 Derive the allowed final-consonant set from the data and list it with counts. _Requirements: 4.2_
 
 - [ ] 3. Sample check gate: owner checks samples of the Mapping table
   - [ ] 3.1 Present a sample of the table with support counts, the unmapped list, and the final-consonant set. The owner confirms the set and records a dated sample check note. No status changes by decision. _Requirements: 2.8_

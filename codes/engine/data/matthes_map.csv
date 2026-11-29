@@ -1,0 +1,286 @@
+rule_id,kind,position,symbol,coda,onset,outcome,support,total,share,status,flags,note,example
+cluster-0001,cluster,initial,,,,A,2175,2178,0.9986,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",ôlo ᨕᨚᨒᨚ (kb_0002_L_010)
+cluster-0002,cluster,initial,s,,s,SA,1791,1791,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",sidåkka ᨔᨗᨉᨛᨀ (kb_0002_L_003)
+cluster-0003,cluster,initial,t,,t,TA,1657,1658,0.9994,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",tañrêre ᨈᨋᨙᨑᨙ (kb_0002_L_010)
+cluster-0004,cluster,initial,l,,l,LA,1466,1469,0.9980,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",lêñroñg ᨒᨙᨋᨚ (kb_0002_L_001)
+cluster-0005,cluster,initial,l,,l,TA,3,1469,0.0020,flagged,unparsed;low_support;variable,"flagged: derived from data, not reviewed by a Lontara reader",loêwá ᨈᨘᨓ (kb_0030_R_016)
+cluster-0006,cluster,initial,b,,b,BA,1144,1144,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",bôene ᨅᨘᨊᨙ (kb_0002_L_002)
+cluster-0007,cluster,initial,p,,p,PA,1004,1004,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",pîtará ᨄᨗᨈᨑ (kb_0002_L_004)
+cluster-0008,cluster,initial,k,,k,KA,879,879,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",koêkoé ᨀᨘᨀᨘ (kb_0002_R_010)
+cluster-0009,cluster,initial,r,,r,RA,778,778,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",ri ᨑᨗ (kb_0002_L_005)
+cluster-0010,cluster,initial,w,,w,VA,585,585,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",wårroeñg ᨓᨛᨑᨘ (kb_0002_L_011)
+cluster-0011,cluster,initial,tj,,tj,CA,559,559,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",t͠jånnīn͠g ᨌᨛᨊᨗ (kb_0003_L_001)
+cluster-0012,cluster,initial,g,,g,GA,448,448,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",gåttåñg ᨁᨛᨈᨛ (kb_0002_L_014)
+cluster-0013,cluster,initial,m,,m,MA,415,415,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",mâta ᨆᨈ (kb_0002_R_004)
+cluster-0014,cluster,initial,dj,,dj,JA,389,389,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",d̃jâkká ᨍᨀ (kb_0002_L_003)
+cluster-0015,cluster,initial,d,,d,DA,327,327,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",dâra ᨉᨑ (kb_0002_L_008)
+cluster-0016,cluster,initial,n,,n,NA,170,170,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",naîmi ᨊᨕᨗᨆᨗ (kb_0003_L_001)
+cluster-0017,cluster,initial,h,,h,HA,59,59,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",Haroêna ᨖᨑᨘᨊ (kb_0006_L_007)
+cluster-0018,cluster,initial,nj,,nj,NYA,47,47,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",n͠jâmån͠g ᨎᨆᨛ (kb_0003_L_001)
+cluster-0019,cluster,initial,ng,,ng,NGA,27,27,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",ñgâñga ᨂᨂ (kb_0002_R_012)
+cluster-0020,cluster,initial,y,,y,YA,4,4,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",yakô ᨐᨀᨚ (kb_0063_R_008)
+cluster-0021,cluster,medial,l,,l,LA,2286,2287,0.9996,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",ôlo ᨕᨚᨒᨚ (kb_0002_L_010)
+cluster-0022,cluster,medial,r,,r,RA,1801,1801,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",pîtará ᨄᨗᨈᨑ (kb_0002_L_004)
+cluster-0023,cluster,medial,w,,w,VA,1040,1040,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",tîwí ᨈᨗᨓᨗ (kb_0002_L_016)
+cluster-0024,cluster,medial,s,,s,SA,822,822,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",parasêro ᨄᨑᨔᨙᨑᨚ (kb_0002_R_003)
+cluster-0025,cluster,medial,t,,t,TA,785,786,0.9987,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",pîtará ᨄᨗᨈᨑ (kb_0002_L_004)
+cluster-0026,cluster,medial,p,,p,PA,704,704,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",lêpañg ᨒᨙᨄ (kb_0002_R_005)
+cluster-0027,cluster,medial,dj,,dj,JA,635,635,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",toêd̃joe ᨈᨘᨍᨘ (kb_0002_R_002)
+cluster-0028,cluster,medial,n,,n,NA,612,613,0.9984,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",bôene ᨅᨘᨊᨙ (kb_0002_L_002)
+cluster-0029,cluster,medial,k,,k,KA,588,588,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",koêkoé ᨀᨘᨀᨘ (kb_0002_R_010)
+cluster-0030,cluster,medial,,,,A,524,525,0.9981,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",pâoe ᨄᨕᨘ (kb_0002_R_001)
+cluster-0031,cluster,medial,pp,p,p,PA,495,495,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",tâppó ᨈᨄᨚ (kb_0002_L_011)
+cluster-0032,cluster,medial,m,,m,MA,489,489,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",oetâma ᨕᨘᨈᨆ (kb_0002_R_002)
+cluster-0033,cluster,medial,d,,d,DA,485,485,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",sidåkka ᨔᨗᨉᨛᨀ (kb_0002_L_003)
+cluster-0034,cluster,medial,ll,l,l,LA,484,485,0.9979,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",d͠jålloe ᨍᨛᨒᨘ (kb_0003_L_004)
+cluster-0035,cluster,medial,nr,,nr,NRA,438,440,0.9955,flagged,prenasalized,"flagged: derived from data, not reviewed by a Lontara reader",lêñroñg ᨒᨙᨋᨚ (kb_0002_L_001)
+cluster-0036,cluster,medial,b,,b,BA,400,400,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",bîbå ᨅᨗᨅᨛ (kb_0002_R_006)
+cluster-0037,cluster,medial,ng,,ng,NGA,382,382,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",åñgóe ᨕᨂᨘ (kb_0002_L_012)
+cluster-0038,cluster,medial,tt,t,t,TA,375,375,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",gåttåñg ᨁᨛᨈᨛ (kb_0002_L_014)
+cluster-0039,cluster,medial,kk,k,k,KA,337,337,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",d̃jâkká ᨍᨀ (kb_0002_L_003)
+cluster-0040,cluster,medial,y,,y,YA,294,294,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",pêyá ᨄᨙᨐ (kb_0005_R_010)
+cluster-0041,cluster,medial,tj,,tj,CA,279,279,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",kåtjá ᨀᨛᨌ (kb_0005_R_015)
+cluster-0042,cluster,medial,nn,n,n,NA,270,270,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",t͠jånnīn͠g ᨌᨛᨊᨗ (kb_0003_L_001)
+cluster-0043,cluster,medial,ss,s,s,SA,243,243,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",så̂ssoé ᨔᨛᨔᨘ (kb_0002_L_009)
+cluster-0044,cluster,medial,g,,g,GA,233,233,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",âga ᨕᨁ (kb_0011_R_003)
+cluster-0045,cluster,medial,rr,r,r,RA,211,211,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",wårroeñg ᨓᨛᨑᨘ (kb_0002_L_011)
+cluster-0046,cluster,medial,mp,,mp,MPA,149,185,0.8054,flagged,prenasalized;variable,"flagged: derived from data, not reviewed by a Lontara reader",gâm̃på ᨁᨇᨛ (kb_0002_R_009)
+cluster-0047,cluster,medial,mp,m,p,PA,35,185,0.1892,flagged,variable,"flagged: derived from data, not reviewed by a Lontara reader",sâm̃pe ᨔᨄᨙ (kb_0010_L_016)
+cluster-0048,cluster,medial,mb,m,b,BA,157,157,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",ambarâla ᨕᨅᨑᨒ (kb_0007_L_016)
+cluster-0049,cluster,medial,bb,b,b,BA,138,138,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",t̃jåbbañg ᨌᨛᨅ (kb_0004_R_019)
+cluster-0050,cluster,medial,mm,m,m,MA,133,133,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",dj̃åmma ᨍᨛᨆ (kb_0003_L_008)
+cluster-0051,cluster,medial,nt,n,t,TA,101,101,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",antîmoe ᨕᨈᨗᨆᨘ (kb_0010_R_016)
+cluster-0052,cluster,medial,nd,n,d,DA,93,94,0.9894,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",wîndoe ᨓᨗᨉᨘ (kb_0006_L_017)
+cluster-0053,cluster,medial,dd,d,d,DA,87,87,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",såddīn͠g ᨔᨛᨉᨗ (kb_0005_L_007)
+cluster-0054,cluster,medial,ngk,,ngk,NGKA,50,69,0.7246,flagged,prenasalized;variable,"flagged: derived from data, not reviewed by a Lontara reader",bôn͠gkasá ᨅᨚᨃᨔ (kb_0003_R_010)
+cluster-0055,cluster,medial,ngk,ng,k,KA,19,69,0.2754,flagged,variable,"flagged: derived from data, not reviewed by a Lontara reader",å̂n͠gkoen͠g ᨕᨛᨀᨘ (kb_0014_R_013)
+cluster-0056,cluster,medial,h,,h,HA,59,59,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",barahâla ᨅᨑᨖᨒ (kb_0008_L_001)
+cluster-0057,cluster,medial,ngg,ng,g,GA,44,44,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",poeñggâwa ᨄᨘᨁᨓ (kb_0005_L_015)
+cluster-0058,cluster,medial,njtj,,njtj,NYCA,43,44,0.9773,flagged,prenasalized,"flagged: derived from data, not reviewed by a Lontara reader",tân͠jtjá ᨈᨏ (kb_0015_L_021)
+cluster-0059,cluster,medial,nj,,nj,NYA,36,39,0.9231,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",bôn͠jó ᨅᨚᨎᨚ (kb_0015_L_019)
+cluster-0060,cluster,medial,gg,g,g,GA,25,25,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",tåggan͠g ᨈᨛᨁ (kb_0003_L_021)
+cluster-0061,cluster,medial,njdj,nj,dj,JA,24,24,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",în͠jd͠jilîri ᨕᨗᨍᨗᨒᨗᨑᨗ (kb_0011_R_021)
+cluster-0062,cluster,medial,ns,n,s,SA,6,6,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",bânsa ᨅᨔ (kb_0008_L_021)
+vowel-0063,vowel,,a,,,a,5485,5539,0.9903,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",sidåkka ᨔᨗᨉᨛᨀ (kb_0002_L_003)
+vowel-0064,vowel,,a,,,ae,54,5539,0.0097,flagged,sign_e_or_ae;variable,"flagged: derived from data, not reviewed by a Lontara reader",sarra ᨔᨛᨑ (kb_0012_R_012)
+vowel-0065,vowel,,â,,,a,4817,5176,0.9306,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",d̃jâkká ᨍᨀ (kb_0002_L_003)
+vowel-0066,vowel,,â,,,ae,358,5176,0.0692,flagged,sign_e_or_ae;variable,"flagged: derived from data, not reviewed by a Lontara reader",gâttång̃ ᨁᨛᨈᨛ (kb_0003_L_010)
+vowel-0067,vowel,,å,,,ae,2181,2293,0.9512,flagged,sign_e_or_ae,"flagged: derived from data, not reviewed by a Lontara reader",sidåkka ᨔᨗᨉᨛᨀ (kb_0002_L_003)
+vowel-0068,vowel,,å,,,a,111,2293,0.0484,flagged,variable,"flagged: derived from data, not reviewed by a Lontara reader",åñgóe ᨕᨂᨘ (kb_0002_L_012)
+vowel-0069,vowel,,ô,,,o,1746,1756,0.9943,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",ôlo ᨕᨚᨒᨚ (kb_0002_L_010)
+vowel-0070,vowel,,ô,,,e,8,1756,0.0046,flagged,sign_e_or_ae;low_support;variable,"flagged: derived from data, not reviewed by a Lontara reader",kôoe ᨀᨙᨕᨘ (kb_0023_L_014)
+vowel-0071,vowel,,oe,,,u,1722,1723,0.9994,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",wårroeñg ᨓᨛᨑᨘ (kb_0002_L_011)
+vowel-0072,vowel,,î,,,i,1666,1669,0.9982,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",pîtará ᨄᨗᨈᨑ (kb_0002_L_004)
+vowel-0073,vowel,,oê,,,u,1644,1645,0.9994,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",toêd̃joe ᨈᨘᨍᨘ (kb_0002_R_002)
+vowel-0074,vowel,,o,,,o,1542,1558,0.9897,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",lêñroñg ᨒᨙᨋᨚ (kb_0002_L_001)
+vowel-0075,vowel,,o,,,e,12,1558,0.0077,flagged,sign_e_or_ae;variable,"flagged: derived from data, not reviewed by a Lontara reader",sôro ᨔᨚᨑᨙ (kb_0003_R_015)
+vowel-0076,vowel,,o,,,u,3,1558,0.0019,flagged,low_support;variable,"flagged: derived from data, not reviewed by a Lontara reader",loêlo ᨒᨘᨒᨘ (kb_0154_R_004)
+vowel-0077,vowel,,ê,,,e,1450,1452,0.9986,flagged,sign_e_or_ae,"flagged: derived from data, not reviewed by a Lontara reader",lêñroñg ᨒᨙᨋᨚ (kb_0002_L_001)
+vowel-0078,vowel,,i,,,i,1210,1210,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",sidåkka ᨔᨗᨉᨛᨀ (kb_0002_L_003)
+vowel-0079,vowel,,á,,,a,1196,1197,0.9992,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",d̃jâkká ᨍᨀ (kb_0002_L_003)
+vowel-0080,vowel,,e,,,e,1183,1186,0.9975,flagged,sign_e_or_ae,"flagged: derived from data, not reviewed by a Lontara reader",bôene ᨅᨘᨊᨙ (kb_0002_L_002)
+vowel-0081,vowel,,ó,,,o,841,846,0.9941,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",tâppó ᨈᨄᨚ (kb_0002_L_011)
+vowel-0082,vowel,,ó,,,e,3,846,0.0035,flagged,sign_e_or_ae;low_support;variable,"flagged: derived from data, not reviewed by a Lontara reader",dåppó ᨉᨛᨄᨙ (kb_0018_R_018)
+vowel-0083,vowel,,í,,,i,722,723,0.9986,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",îrí ᨕᨗᨑᨗ (kb_0002_L_011)
+vowel-0084,vowel,,oé,,,u,471,471,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",så̂ssoé ᨔᨛᨔᨘ (kb_0002_L_009)
+vowel-0085,vowel,,é,,,e,461,461,1.0000,flagged,sign_e_or_ae,"flagged: derived from data, not reviewed by a Lontara reader",dåkké ᨉᨛᨀᨙ (kb_0002_L_013)
+vowel-0086,vowel,,óe,,,u,404,405,0.9975,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",åñgóe ᨕᨂᨘ (kb_0002_L_012)
+vowel-0087,vowel,,å̂,,,ae,283,297,0.9529,flagged,sign_e_or_ae,"flagged: derived from data, not reviewed by a Lontara reader",så̂ssoé ᨔᨛᨔᨘ (kb_0002_L_009)
+vowel-0088,vowel,,å̂,,,a,14,297,0.0471,flagged,variable,"flagged: derived from data, not reviewed by a Lontara reader",så̂oe ᨔᨕᨘ (kb_0020_L_004)
+vowel-0089,vowel,,ï,,,i,110,110,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",kâï ᨀᨕᨗ (kb_0003_L_009)
+vowel-0090,vowel,,ī,,,i,110,110,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",t͠jånnīn͠g ᨌᨛᨊᨗ (kb_0003_L_001)
+vowel-0091,vowel,,â̊,,,ae,96,99,0.9697,flagged,sign_e_or_ae,"flagged: derived from data, not reviewed by a Lontara reader",â̊sse ᨕᨛᨔᨙ (kb_0002_R_013)
+vowel-0092,vowel,,â̊,,,a,3,99,0.0303,flagged,low_support;variable,"flagged: derived from data, not reviewed by a Lontara reader",sâ̊oe ᨔᨕᨘ (kb_0025_R_021)
+vowel-0093,vowel,,ôe,,,u,98,98,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",bôene ᨅᨘᨊᨙ (kb_0002_L_002)
+vowel-0094,vowel,,ē,,,e,49,49,1.0000,flagged,sign_e_or_ae,"flagged: derived from data, not reviewed by a Lontara reader",gômēn͠g ᨁᨚᨆᨙ (kb_0022_L_021)
+vowel-0095,vowel,,ë,,,e,31,31,1.0000,flagged,sign_e_or_ae,"flagged: derived from data, not reviewed by a Lontara reader",oewâë ᨕᨘᨓᨕᨙ (kb_0017_L_010)
+vowel-0096,vowel,,ā,,,a,27,27,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",tāñg ᨈ (kb_0004_R_018)
+vowel-0097,vowel,,ě,,,e,23,23,1.0000,flagged,sign_e_or_ae,"flagged: derived from data, not reviewed by a Lontara reader",lěpan͠g ᨒᨙᨄ (kb_0003_R_011)
+vowel-0098,vowel,,ō,,,o,22,22,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",pōñg ᨄᨚ (kb_0016_L_018)
+vowel-0099,vowel,,ȧ,,,ae,18,21,0.8571,flagged,sign_e_or_ae;variable,"flagged: derived from data, not reviewed by a Lontara reader",wâlȧ ᨓᨒᨛ (kb_0155_L_005)
+vowel-0100,vowel,,ȧ,,,a,3,21,0.1429,flagged,low_support;variable,"flagged: derived from data, not reviewed by a Lontara reader",oêrȧ ᨕᨘᨑ (kb_0148_R_013)
+vowel-0101,vowel,,ă,,,ae,9,11,0.8182,flagged,sign_e_or_ae;low_support;variable,"flagged: derived from data, not reviewed by a Lontara reader",bănní ᨅᨛᨊᨗ (kb_0058_R_006)
+vowel-0102,vowel,,ĕ,,,e,11,11,1.0000,flagged,sign_e_or_ae,"flagged: derived from data, not reviewed by a Lontara reader",tĕpó ᨈᨙᨄᨚ (kb_0009_L_005)
+vowel-0103,vowel,,oè,,,u,10,10,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",oèloe ᨕᨘᨒᨘ (kb_0018_R_008)
+vowel-0104,vowel,,ĩ,,,i,10,10,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",t͠jâ̊nnĩn͠g ᨌᨛᨊᨗ (kb_0052_L_014)
+vowel-0105,vowel,,à,,,a,9,9,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",àga ᨕᨁ (kb_0035_L_005)
+vowel-0106,vowel,,a͠,,,a,7,7,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",baroêwa͠ng ᨅᨑᨘᨓ (kb_0015_R_020)
+vowel-0107,vowel,,ĭ,,,i,6,6,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",alĭt̃jốt̃jó ᨕᨒᨗᨌᨚᨌᨚ (kb_0010_R_004)
+vowel-0108,vowel,,â̇,,,ae,5,5,1.0000,flagged,sign_e_or_ae;low_support,"flagged: derived from data, not reviewed by a Lontara reader",d̃jâ̇nnañg ᨍᨛᨊ (kb_0048_R_006)
+vowel-0109,vowel,,ò,,,o,5,5,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",òta ᨕᨚᨈ (kb_0021_R_013)
+vowel-0110,vowel,,ŏ,,,o,5,5,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",tŏdó ᨈᨚᨉᨚ (kb_0004_R_020)
+vowel-0111,vowel,,o͠,,,o,4,4,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",â̊llo͠ng ᨕᨛᨒᨚ (kb_0060_L_004)
+vowel-0112,vowel,,ã,,,a,4,4,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",gốtjãng ᨁᨚᨌ (kb_0077_L_003)
+vowel-0113,vowel,,ô̊,,,o,4,4,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",mô̊ñgåñg ᨆᨚᨂᨛ (kb_0017_R_008)
+vowel-0114,vowel,,ǻ,,,ae,4,4,1.0000,flagged,sign_e_or_ae;low_support,"flagged: derived from data, not reviewed by a Lontara reader",lǻppo ᨒᨛᨄᨚ (kb_0004_L_005)
+vowel-0115,vowel,,ố,,,o,4,4,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",t̃jốt̃jó ᨌᨚᨌᨚ (kb_0010_R_004)
+vowel-0116,vowel,,oě,,,u,3,3,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",toědoe ᨈᨘᨉᨘ (kb_0140_R_012)
+vowel-0117,vowel,,ä,,,a,3,3,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",masåälâtå ᨆᨔᨛᨕᨒᨈᨛ (kb_0083_R_011)
+vowel-0118,vowel,,õ,,,o,3,3,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",galêñrõng ᨁᨒᨙᨋᨚ (kb_0077_L_004)
+vowel-0119,vowel,,ė,,,e,3,3,1.0000,flagged,sign_e_or_ae;low_support,"flagged: derived from data, not reviewed by a Lontara reader",tėbá ᨈᨙᨅ (kb_0059_R_006)
+vowel-0120,vowel,,ō̂,,,o,3,3,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",garidimō̂n͠g ᨁᨑᨗᨉᨗᨆᨚ (kb_0032_L_006)
+vowel-0121,vowel,,ế,,,e,3,3,1.0000,flagged,sign_e_or_ae;low_support,"flagged: derived from data, not reviewed by a Lontara reader",lếtjoen͠g ᨒᨙᨌᨘ (kb_0114_R_002)
+final-0122,final,final,ng,ng,,dropped,2712,2714,0.9993,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",lêñroñg ᨒᨙᨋᨚ (kb_0002_L_001)
+coda_medial-0123,coda_medial,medial,p,p,p,dropped,495,1234,0.4011,flagged,geminate,"flagged: derived from data, not reviewed by a Lontara reader",tâppó ᨈᨄᨚ (kb_0002_L_011)
+coda_medial-0124,coda_medial,medial,l,l,l,dropped,484,2770,0.1747,flagged,geminate,"flagged: derived from data, not reviewed by a Lontara reader",d͠jålloe ᨍᨛᨒᨘ (kb_0003_L_004)
+coda_medial-0125,coda_medial,medial,t,t,t,dropped,375,1261,0.2974,flagged,geminate,"flagged: derived from data, not reviewed by a Lontara reader",gåttåñg ᨁᨛᨈᨛ (kb_0002_L_014)
+coda_medial-0126,coda_medial,medial,k,k,k,dropped,337,944,0.3570,flagged,geminate,"flagged: derived from data, not reviewed by a Lontara reader",d̃jâkká ᨍᨀ (kb_0002_L_003)
+coda_medial-0127,coda_medial,medial,n,n,n,dropped,270,882,0.3061,flagged,geminate,"flagged: derived from data, not reviewed by a Lontara reader",t͠jånnīn͠g ᨌᨛᨊᨗ (kb_0003_L_001)
+coda_medial-0128,coda_medial,medial,s,s,s,dropped,243,1071,0.2269,flagged,geminate,"flagged: derived from data, not reviewed by a Lontara reader",så̂ssoé ᨔᨛᨔᨘ (kb_0002_L_009)
+coda_medial-0129,coda_medial,medial,r,r,r,dropped,211,2014,0.1048,flagged,geminate,"flagged: derived from data, not reviewed by a Lontara reader",wårroeñg ᨓᨛᨑᨘ (kb_0002_L_011)
+coda_medial-0130,coda_medial,medial,m,m,b,dropped,157,695,0.2259,flagged,nasal_before_consonant,"flagged: derived from data, not reviewed by a Lontara reader",ambarâla ᨕᨅᨑᨒ (kb_0007_L_016)
+coda_medial-0131,coda_medial,medial,b,b,b,dropped,138,695,0.1986,flagged,geminate,"flagged: derived from data, not reviewed by a Lontara reader",t̃jåbbañg ᨌᨛᨅ (kb_0004_R_019)
+coda_medial-0132,coda_medial,medial,m,m,m,dropped,133,622,0.2138,flagged,geminate,"flagged: derived from data, not reviewed by a Lontara reader",dj̃åmma ᨍᨛᨆ (kb_0003_L_008)
+coda_medial-0133,coda_medial,medial,n,n,t,dropped,101,1261,0.0801,flagged,nasal_before_consonant,"flagged: derived from data, not reviewed by a Lontara reader",antîmoe ᨕᨈᨗᨆᨘ (kb_0010_R_016)
+coda_medial-0134,coda_medial,medial,n,n,d,dropped,93,665,0.1398,flagged,nasal_before_consonant,"flagged: derived from data, not reviewed by a Lontara reader",wîndoe ᨓᨗᨉᨘ (kb_0006_L_017)
+coda_medial-0135,coda_medial,medial,d,d,d,dropped,87,665,0.1308,flagged,geminate,"flagged: derived from data, not reviewed by a Lontara reader",såddīn͠g ᨔᨛᨉᨗ (kb_0005_L_007)
+coda_medial-0136,coda_medial,medial,ng,ng,g,dropped,44,302,0.1457,flagged,nasal_before_consonant,"flagged: derived from data, not reviewed by a Lontara reader",poeñggâwa ᨄᨘᨁᨓ (kb_0005_L_015)
+coda_medial-0137,coda_medial,medial,m,m,p,dropped,35,1234,0.0284,flagged,nasal_before_consonant,"flagged: derived from data, not reviewed by a Lontara reader",sâm̃pe ᨔᨄᨙ (kb_0010_L_016)
+coda_medial-0138,coda_medial,medial,g,g,g,dropped,25,302,0.0828,flagged,geminate,"flagged: derived from data, not reviewed by a Lontara reader",tåggan͠g ᨈᨛᨁ (kb_0003_L_021)
+coda_medial-0139,coda_medial,medial,nj,nj,dj,dropped,24,659,0.0364,flagged,nasal_before_consonant,"flagged: derived from data, not reviewed by a Lontara reader",în͠jd͠jilîri ᨕᨗᨍᨗᨒᨗᨑᨗ (kb_0011_R_021)
+coda_medial-0140,coda_medial,medial,ng,ng,k,dropped,19,944,0.0201,flagged,nasal_before_consonant,"flagged: derived from data, not reviewed by a Lontara reader",å̂n͠gkoen͠g ᨕᨛᨀᨘ (kb_0014_R_013)
+coda_medial-0141,coda_medial,medial,n,n,s,dropped,6,1071,0.0056,flagged,nasal_before_consonant;low_support,"flagged: derived from data, not reviewed by a Lontara reader",bânsa ᨅᨔ (kb_0008_L_021)
+fold-0142,fold,,U+0303,,,stripped,2943,2943,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",
+fold-0143,fold,,U+0360,,,stripped,1828,1828,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",
+fold-0144,fold,,U+0361,,,stripped,17,17,1.0000,flagged,,"flagged: derived from data, not reviewed by a Lontara reader",
+fold-0145,fold,,U+0302,,,stripped,9,9,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",
+fold-0146,fold,,U+0323,,,stripped,4,4,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",
+fold-0147,fold,,U+0301,,,stripped,4,4,1.0000,flagged,low_support,"flagged: derived from data, not reviewed by a Lontara reader",
+syllable-0148,syllable,,ka_a,,k,KA+a,744,748,0.9947,proven,,proven: Unicode name matches romanization 'ka' and agree support is 744,
+syllable-0149,syllable,,ka_i,,k,KA+i,123,123,1.0000,proven,,proven: Unicode name matches romanization 'ki' and agree support is 123,
+syllable-0150,syllable,,ka_u,,k,KA+u,219,219,1.0000,proven,,proven: Unicode name matches romanization 'ku' and agree support is 219,
+syllable-0151,syllable,,ka_e,,k,KA+e,188,193,0.9741,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0152,syllable,,ka_o,,k,KA+o,283,283,1.0000,proven,,proven: Unicode name matches romanization 'ko' and agree support is 283,
+syllable-0153,syllable,,ka_ae,,k,KA+ae,225,257,0.8755,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0154,syllable,,ga_a,,g,GA+a,396,406,0.9754,proven,,proven: Unicode name matches romanization 'ga' and agree support is 396,
+syllable-0155,syllable,,ga_i,,g,GA+i,56,56,1.0000,proven,,proven: Unicode name matches romanization 'gi' and agree support is 56,
+syllable-0156,syllable,,ga_u,,g,GA+u,74,74,1.0000,proven,,proven: Unicode name matches romanization 'gu' and agree support is 74,
+syllable-0157,syllable,,ga_e,,g,GA+e,63,65,0.9692,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0158,syllable,,ga_o,,g,GA+o,70,70,1.0000,proven,,proven: Unicode name matches romanization 'go' and agree support is 70,
+syllable-0159,syllable,,ga_ae,,g,GA+ae,63,79,0.7975,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0160,syllable,,nga_a,,ng,NGA+a,172,185,0.9297,proven,,proven: Unicode name matches romanization 'nga' and agree support is 172,
+syllable-0161,syllable,,nga_i,,ng,NGA+i,48,48,1.0000,proven,,proven: Unicode name matches romanization 'ngi' and agree support is 48,
+syllable-0162,syllable,,nga_u,,ng,NGA+u,12,13,0.9231,proven,,proven: Unicode name matches romanization 'ngu' and agree support is 12,
+syllable-0163,syllable,,nga_e,,ng,NGA+e,28,28,1.0000,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0164,syllable,,nga_o,,ng,NGA+o,53,53,1.0000,proven,,proven: Unicode name matches romanization 'ngo' and agree support is 53,
+syllable-0165,syllable,,nga_ae,,ng,NGA+ae,75,82,0.9146,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0166,syllable,,ngka_a,,ngk,NGKA+a,31,31,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0167,syllable,,ngka_i,,ngk,NGKA+i,4,4,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0168,syllable,,ngka_u,,ngk,NGKA+u,2,2,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0169,syllable,,ngka_e,,ngk,NGKA+e,0,0,0.0000,flagged,prenasalized_letter;sign_e_or_ae,"flagged: prenasalized_letter, sign_e_or_ae",
+syllable-0170,syllable,,ngka_o,,ngk,NGKA+o,11,11,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0171,syllable,,ngka_ae,,ngk,NGKA+ae,2,2,1.0000,flagged,prenasalized_letter;sign_e_or_ae,"flagged: prenasalized_letter, sign_e_or_ae",
+syllable-0172,syllable,,pa_a,,p,PA+a,818,828,0.9879,proven,,proven: Unicode name matches romanization 'pa' and agree support is 818,
+syllable-0173,syllable,,pa_i,,p,PA+i,264,265,0.9962,proven,,proven: Unicode name matches romanization 'pi' and agree support is 264,
+syllable-0174,syllable,,pa_u,,p,PA+u,369,369,1.0000,proven,,proven: Unicode name matches romanization 'pu' and agree support is 369,
+syllable-0175,syllable,,pa_e,,p,PA+e,258,263,0.9810,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0176,syllable,,pa_o,,p,PA+o,320,320,1.0000,proven,,proven: Unicode name matches romanization 'po' and agree support is 320,
+syllable-0177,syllable,,pa_ae,,p,PA+ae,166,193,0.8601,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0178,syllable,,ba_a,,b,BA+a,777,787,0.9873,proven,,proven: Unicode name matches romanization 'ba' and agree support is 777,
+syllable-0179,syllable,,ba_i,,b,BA+i,160,160,1.0000,proven,,proven: Unicode name matches romanization 'bi' and agree support is 160,
+syllable-0180,syllable,,ba_u,,b,BA+u,323,323,1.0000,proven,,proven: Unicode name matches romanization 'bu' and agree support is 323,
+syllable-0181,syllable,,ba_e,,b,BA+e,148,151,0.9801,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0182,syllable,,ba_o,,b,BA+o,291,291,1.0000,proven,,proven: Unicode name matches romanization 'bo' and agree support is 291,
+syllable-0183,syllable,,ba_ae,,b,BA+ae,101,127,0.7953,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0184,syllable,,ma_a,,m,MA+a,500,507,0.9862,proven,,proven: Unicode name matches romanization 'ma' and agree support is 500,
+syllable-0185,syllable,,ma_i,,m,MA+i,45,46,0.9783,proven,,proven: Unicode name matches romanization 'mi' and agree support is 45,
+syllable-0186,syllable,,ma_u,,m,MA+u,135,135,1.0000,proven,,proven: Unicode name matches romanization 'mu' and agree support is 135,
+syllable-0187,syllable,,ma_e,,m,MA+e,120,122,0.9836,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0188,syllable,,ma_o,,m,MA+o,86,87,0.9885,proven,,proven: Unicode name matches romanization 'mo' and agree support is 86,
+syllable-0189,syllable,,ma_ae,,m,MA+ae,127,140,0.9071,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0190,syllable,,mpa_a,,mp,MPA+a,62,63,0.9841,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0191,syllable,,mpa_i,,mp,MPA+i,6,6,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0192,syllable,,mpa_u,,mp,MPA+u,32,32,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0193,syllable,,mpa_e,,mp,MPA+e,12,12,1.0000,flagged,prenasalized_letter;sign_e_or_ae,"flagged: prenasalized_letter, sign_e_or_ae",
+syllable-0194,syllable,,mpa_o,,mp,MPA+o,27,27,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0195,syllable,,mpa_ae,,mp,MPA+ae,9,9,1.0000,flagged,prenasalized_letter;sign_e_or_ae,"flagged: prenasalized_letter, sign_e_or_ae",
+syllable-0196,syllable,,ta_a,,t,TA+a,1019,1027,0.9922,proven,,proven: Unicode name matches romanization 'ta' and agree support is 1019,
+syllable-0197,syllable,,ta_i,,t,TA+i,316,317,0.9968,proven,,proven: Unicode name matches romanization 'ti' and agree support is 316,
+syllable-0198,syllable,,ta_u,,t,TA+u,530,530,1.0000,proven,,proven: Unicode name matches romanization 'tu' and agree support is 530,
+syllable-0199,syllable,,ta_e,,t,TA+e,278,280,0.9929,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0200,syllable,,ta_o,,t,TA+o,391,392,0.9974,proven,,proven: Unicode name matches romanization 'to' and agree support is 391,
+syllable-0201,syllable,,ta_ae,,t,TA+ae,303,372,0.8145,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0202,syllable,,da_a,,d,DA+a,358,359,0.9972,proven,,proven: Unicode name matches romanization 'da' and agree support is 358,
+syllable-0203,syllable,,da_i,,d,DA+i,112,112,1.0000,proven,,proven: Unicode name matches romanization 'di' and agree support is 112,
+syllable-0204,syllable,,da_u,,d,DA+u,148,148,1.0000,proven,,proven: Unicode name matches romanization 'du' and agree support is 148,
+syllable-0205,syllable,,da_e,,d,DA+e,141,141,1.0000,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0206,syllable,,da_o,,d,DA+o,174,174,1.0000,proven,,proven: Unicode name matches romanization 'do' and agree support is 174,
+syllable-0207,syllable,,da_ae,,d,DA+ae,53,58,0.9138,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0208,syllable,,na_a,,n,NA+a,503,509,0.9882,proven,,proven: Unicode name matches romanization 'na' and agree support is 503,
+syllable-0209,syllable,,na_i,,n,NA+i,168,168,1.0000,proven,,proven: Unicode name matches romanization 'ni' and agree support is 168,
+syllable-0210,syllable,,na_u,,n,NA+u,116,116,1.0000,proven,,proven: Unicode name matches romanization 'nu' and agree support is 116,
+syllable-0211,syllable,,na_e,,n,NA+e,82,82,1.0000,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0212,syllable,,na_o,,n,NA+o,71,73,0.9726,proven,,proven: Unicode name matches romanization 'no' and agree support is 71,
+syllable-0213,syllable,,na_ae,,n,NA+ae,95,104,0.9135,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0214,syllable,,nra_a,,nr,NRA+a,104,108,0.9630,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0215,syllable,,nra_i,,nr,NRA+i,46,46,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0216,syllable,,nra_u,,nr,NRA+u,75,75,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0217,syllable,,nra_e,,nr,NRA+e,98,98,1.0000,flagged,prenasalized_letter;sign_e_or_ae,"flagged: prenasalized_letter, sign_e_or_ae",
+syllable-0218,syllable,,nra_o,,nr,NRA+o,97,97,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0219,syllable,,nra_ae,,nr,NRA+ae,13,14,0.9286,flagged,prenasalized_letter;sign_e_or_ae,"flagged: prenasalized_letter, sign_e_or_ae",
+syllable-0220,syllable,,ca_a,,tj,CA+a,270,273,0.9890,proven,,proven: Unicode name matches romanization 'ca' and agree support is 270,
+syllable-0221,syllable,,ca_i,,tj,CA+i,152,152,1.0000,proven,,proven: Unicode name matches romanization 'ci' and agree support is 152,
+syllable-0222,syllable,,ca_u,,tj,CA+u,97,98,0.9898,proven,,proven: Unicode name matches romanization 'cu' and agree support is 97,
+syllable-0223,syllable,,ca_e,,tj,CA+e,109,110,0.9909,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0224,syllable,,ca_o,,tj,CA+o,131,131,1.0000,proven,,proven: Unicode name matches romanization 'co' and agree support is 131,
+syllable-0225,syllable,,ca_ae,,tj,CA+ae,67,75,0.8933,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0226,syllable,,ja_a,,dj,JA+a,481,484,0.9938,proven,,proven: Unicode name matches romanization 'ja' and agree support is 481,
+syllable-0227,syllable,,ja_i,,dj,JA+i,102,103,0.9903,proven,,proven: Unicode name matches romanization 'ji' and agree support is 102,
+syllable-0228,syllable,,ja_u,,dj,JA+u,173,174,0.9943,proven,,proven: Unicode name matches romanization 'ju' and agree support is 173,
+syllable-0229,syllable,,ja_e,,dj,JA+e,61,63,0.9683,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0230,syllable,,ja_o,,dj,JA+o,140,140,1.0000,proven,,proven: Unicode name matches romanization 'jo' and agree support is 140,
+syllable-0231,syllable,,ja_ae,,dj,JA+ae,69,84,0.8214,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0232,syllable,,nya_a,,nj,NYA+a,40,40,1.0000,proven,,proven: Unicode name matches romanization 'nya' and agree support is 40,
+syllable-0233,syllable,,nya_i,,nj,NYA+i,3,3,1.0000,proven,low_support,proven: Unicode name matches romanization 'nyi' and agree support is 3 (low support),
+syllable-0234,syllable,,nya_u,,nj,NYA+u,14,14,1.0000,proven,,proven: Unicode name matches romanization 'nyu' and agree support is 14,
+syllable-0235,syllable,,nya_e,,nj,NYA+e,5,5,1.0000,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0236,syllable,,nya_o,,nj,NYA+o,16,16,1.0000,proven,,proven: Unicode name matches romanization 'nyo' and agree support is 16,
+syllable-0237,syllable,,nya_ae,,nj,NYA+ae,4,5,0.8000,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0238,syllable,,nyca_a,,njtj,NYCA+a,19,19,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0239,syllable,,nyca_i,,njtj,NYCA+i,7,7,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0240,syllable,,nyca_u,,njtj,NYCA+u,5,5,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0241,syllable,,nyca_e,,njtj,NYCA+e,3,3,1.0000,flagged,prenasalized_letter;sign_e_or_ae,"flagged: prenasalized_letter, sign_e_or_ae",
+syllable-0242,syllable,,nyca_o,,njtj,NYCA+o,9,9,1.0000,flagged,prenasalized_letter,flagged: prenasalized_letter,
+syllable-0243,syllable,,nyca_ae,,njtj,NYCA+ae,0,0,0.0000,flagged,prenasalized_letter;sign_e_or_ae,"flagged: prenasalized_letter, sign_e_or_ae",
+syllable-0244,syllable,,ya_a,,y,YA+a,217,218,0.9954,proven,,proven: Unicode name matches romanization 'ya' and agree support is 217,
+syllable-0245,syllable,,ya_i,,y,YA+i,1,1,1.0000,proven,low_support,proven: Unicode name matches romanization 'yi' and agree support is 1 (low support),
+syllable-0246,syllable,,ya_u,,y,YA+u,18,18,1.0000,proven,,proven: Unicode name matches romanization 'yu' and agree support is 18,
+syllable-0247,syllable,,ya_e,,y,YA+e,2,2,1.0000,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0248,syllable,,ya_o,,y,YA+o,59,59,1.0000,proven,,proven: Unicode name matches romanization 'yo' and agree support is 59,
+syllable-0249,syllable,,ya_ae,,y,YA+ae,0,0,0.0000,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0250,syllable,,ra_a,,r,RA+a,822,833,0.9868,proven,,proven: Unicode name matches romanization 'ra' and agree support is 822,
+syllable-0251,syllable,,ra_i,,r,RA+i,378,379,0.9974,proven,,proven: Unicode name matches romanization 'ri' and agree support is 378,
+syllable-0252,syllable,,ra_u,,r,RA+u,448,449,0.9978,proven,,proven: Unicode name matches romanization 'ru' and agree support is 448,
+syllable-0253,syllable,,ra_e,,r,RA+e,325,326,0.9969,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0254,syllable,,ra_o,,r,RA+o,503,504,0.9980,proven,,proven: Unicode name matches romanization 'ro' and agree support is 503,
+syllable-0255,syllable,,ra_ae,,r,RA+ae,250,301,0.8306,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0256,syllable,,la_a,,l,LA+a,1284,1298,0.9892,proven,,proven: Unicode name matches romanization 'la' and agree support is 1284,
+syllable-0257,syllable,,la_i,,l,LA+i,749,754,0.9934,proven,,proven: Unicode name matches romanization 'li' and agree support is 749,
+syllable-0258,syllable,,la_u,,l,LA+u,405,407,0.9951,proven,,proven: Unicode name matches romanization 'lu' and agree support is 405,
+syllable-0259,syllable,,la_e,,l,LA+e,647,649,0.9969,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0260,syllable,,la_o,,l,LA+o,693,693,1.0000,proven,,proven: Unicode name matches romanization 'lo' and agree support is 693,
+syllable-0261,syllable,,la_ae,,l,LA+ae,360,435,0.8276,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0262,syllable,,va_a,,w,VA+a,907,914,0.9923,flagged,name_mismatch,flagged: name_mismatch,
+syllable-0263,syllable,,va_i,,w,VA+i,186,186,1.0000,flagged,name_mismatch,flagged: name_mismatch,
+syllable-0264,syllable,,va_u,,w,VA+u,94,95,0.9895,flagged,name_mismatch,flagged: name_mismatch,
+syllable-0265,syllable,,va_e,,w,VA+e,149,150,0.9933,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0266,syllable,,va_o,,w,VA+o,119,119,1.0000,flagged,name_mismatch,flagged: name_mismatch,
+syllable-0267,syllable,,va_ae,,w,VA+ae,141,161,0.8758,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0268,syllable,,sa_a,,s,SA+a,1072,1091,0.9826,proven,,proven: Unicode name matches romanization 'sa' and agree support is 1072,
+syllable-0269,syllable,,sa_i,,s,SA+i,417,418,0.9976,proven,,proven: Unicode name matches romanization 'si' and agree support is 417,
+syllable-0270,syllable,,sa_u,,s,SA+u,430,432,0.9954,proven,,proven: Unicode name matches romanization 'su' and agree support is 430,
+syllable-0271,syllable,,sa_e,,s,SA+e,223,223,1.0000,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0272,syllable,,sa_o,,s,SA+o,346,346,1.0000,proven,,proven: Unicode name matches romanization 'so' and agree support is 346,
+syllable-0273,syllable,,sa_ae,,s,SA+ae,303,352,0.8608,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0274,syllable,,a_a,,,A+a,882,896,0.9844,flagged,vowel_carrier_letter,flagged: vowel_carrier_letter,
+syllable-0275,syllable,,a_i,,,A+i,478,483,0.9896,flagged,vowel_carrier_letter,flagged: vowel_carrier_letter,
+syllable-0276,syllable,,a_u,,,A+u,621,621,1.0000,flagged,vowel_carrier_letter,flagged: vowel_carrier_letter,
+syllable-0277,syllable,,a_e,,,A+e,253,257,0.9844,flagged,vowel_carrier_letter;sign_e_or_ae,"flagged: vowel_carrier_letter, sign_e_or_ae",
+syllable-0278,syllable,,a_o,,,A+o,281,281,1.0000,flagged,vowel_carrier_letter,flagged: vowel_carrier_letter,
+syllable-0279,syllable,,a_ae,,,A+ae,140,161,0.8696,flagged,vowel_carrier_letter;sign_e_or_ae,"flagged: vowel_carrier_letter, sign_e_or_ae",
+syllable-0280,syllable,,ha_a,,h,HA+a,66,68,0.9706,proven,,proven: Unicode name matches romanization 'ha' and agree support is 66,
+syllable-0281,syllable,,ha_i,,h,HA+i,12,12,1.0000,proven,,proven: Unicode name matches romanization 'hi' and agree support is 12,
+syllable-0282,syllable,,ha_u,,h,HA+u,10,10,1.0000,proven,,proven: Unicode name matches romanization 'hu' and agree support is 10,
+syllable-0283,syllable,,ha_e,,h,HA+e,20,20,1.0000,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
+syllable-0284,syllable,,ha_o,,h,HA+o,6,6,1.0000,proven,low_support,proven: Unicode name matches romanization 'ho' and agree support is 6 (low support),
+syllable-0285,syllable,,ha_ae,,h,HA+ae,2,2,1.0000,flagged,sign_e_or_ae,flagged: sign_e_or_ae,
