@@ -29,6 +29,8 @@ pub enum LontaraStatus {
     ResolvedByLatin,
     OneModel,
     Unresolved,
+    /// The Lontara of the reading was not read. The reading is evidence only through its Latin spelling.
+    Missing,
 }
 
 impl LontaraStatus {
@@ -39,6 +41,7 @@ impl LontaraStatus {
             "resolved_by_latin" => Some(LontaraStatus::ResolvedByLatin),
             "one_model" => Some(LontaraStatus::OneModel),
             "unresolved" => Some(LontaraStatus::Unresolved),
+            "missing" => Some(LontaraStatus::Missing),
             _ => None,
         }
     }
@@ -48,8 +51,10 @@ impl LontaraStatus {
 /// and not a measure of accuracy. The values are a documented decision and can be changed in this one table.
 pub fn evidence_weight(status: LontaraStatus, confidence: LatinConfidence) -> u32 {
     use LatinConfidence::{High, Low};
-    use LontaraStatus::{Agree, OneModel, Resolved, ResolvedByLatin, Unresolved};
+    use LontaraStatus::{Agree, Missing, OneModel, Resolved, ResolvedByLatin, Unresolved};
     match (status, confidence) {
+        (Missing, High) => 1,
+        (Missing, Low) => 1,
         (Agree, High) => 4,
         (Agree, Low) => 2,
         (Resolved, High) => 3,
@@ -116,7 +121,7 @@ mod tests {
     fn the_weight_table_is_fixed_and_ordered() {
         use LatinConfidence::{High, Low};
         use LontaraStatus::*;
-        let all = [Agree, Resolved, ResolvedByLatin, OneModel, Unresolved];
+        let all = [Agree, Resolved, ResolvedByLatin, OneModel, Unresolved, Missing];
         // agree is worth most, and a low Latin confidence never weighs more than a high one
         for status in all {
             assert!(evidence_weight(status, Low) <= evidence_weight(status, High), "{status:?}");
@@ -131,7 +136,8 @@ mod tests {
     #[test]
     fn statuses_parse_and_unknown_ones_are_rejected() {
         assert_eq!(LontaraStatus::parse("resolved_by_latin"), Some(LontaraStatus::ResolvedByLatin));
-        assert_eq!(LontaraStatus::parse("missing"), None);
+        assert_eq!(LontaraStatus::parse("missing"), Some(LontaraStatus::Missing));
+        assert_eq!(LontaraStatus::parse("invented"), None);
         assert_eq!(LatinConfidence::parse("high"), Some(LatinConfidence::High));
         assert_eq!(LatinConfidence::parse("medium"), None);
     }

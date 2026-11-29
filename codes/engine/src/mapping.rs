@@ -301,6 +301,11 @@ impl MappingTable {
         self.rule_count
     }
 
+    /// The text of the embedded table. A caller can hash it to know whether stored derived columns are stale.
+    pub fn embedded_source() -> &'static str {
+        EMBEDDED
+    }
+
     /// Rules for a folded run at a position, best first. None when the table has no rule.
     pub fn cluster_rules(&self, position: Position, run: &str) -> Option<&[ClusterRule]> {
         self.clusters.get(&(position, run.to_string())).map(Vec::as_slice)

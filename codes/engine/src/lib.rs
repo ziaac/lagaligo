@@ -10,6 +10,7 @@ pub mod decode;
 pub mod encode;
 pub mod evidence;
 pub mod letters;
+pub mod lexicon;
 pub mod lontara;
 pub mod mapping;
 mod segment;
@@ -24,6 +25,7 @@ pub use encode::{MAX_WORD_CHARS, encode, encode_all, encode_with};
 pub use evidence::{
     EvidenceReading, EvidenceRef, LatinConfidence, LontaraStatus, SkipReason, SkippedEvidence, evidence_weight,
 };
+pub use lexicon::{DerivedReading, MAX_OUTCOMES, derive_reading};
 pub use lontara::{LontaraSyllable, MAX_SYLLABLES, parse_word, split_words};
 pub use mapping::{MappingTable, Position, RuleStatus};
 pub use types::{
