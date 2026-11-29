@@ -98,6 +98,14 @@ services:
     volumes:
       - ./docs:/docs-out
     command: ["cargo", "run", "--locked", "--release", "-p", "lagaligo-engine", "--example", "measure_report"]
+  # Validates resources/manuscript/ and prints every problem. See scripts/validate-manuscript.ps1.
+  manuscript-validate:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: codes/backend/Dockerfile
+      target: test
+    command: ["cargo", "run", "--locked", "--quiet", "--bin", "validate_manuscript", "--", "resources/manuscript"]
   frontend-test:
     profiles: ["tools"]
     build:

@@ -3,6 +3,7 @@
 pub mod api;
 pub mod import;
 pub mod lexicon;
+pub mod manuscript;
 
 use axum::{
     Json, Router,

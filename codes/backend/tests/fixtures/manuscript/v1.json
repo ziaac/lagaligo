@@ -1,0 +1,46 @@
+{
+  "format_version": 1,
+  "page_id": "fake-v1",
+  "source": {
+    "manuscript": "FAKE manuscript for tests",
+    "holder": "Nobody (invented data)",
+    "folio": "fake folio 1",
+    "url": "https://example.invalid/fake",
+    "rights": "invented test data, no rights",
+    "retrieved_on": "2026-01-01"
+  },
+  "image": {
+    "file": "fake.png",
+    "width": 1000,
+    "height": 1500,
+    "alt": { "en": "Fake test image", "id": "Gambar uji palsu" }
+  },
+  "transcription": {
+    "status": "model_draft",
+    "produced_by": "invented test data",
+    "produced_on": "2026-01-02",
+    "reviewed_by": null,
+    "reviewed_on": null
+  },
+  "lines": [
+    {
+      "id": "a1",
+      "number": 1,
+      "box": [100, 100, 800, 100],
+      "words": [
+        { "id": "a1w1", "lontara": "\u1A00\u1A17", "box": [100, 100, 200, 100], "legibility": "clear" },
+        { "id": "a1w2", "lontara": "\u1A01\u1A18", "box": [320, 100, 200, 100], "legibility": "uncertain", "note": "second sign is faded" },
+        { "id": "a1w3", "lontara": null, "box": [540, 100, 200, 100], "legibility": "unreadable" },
+        { "id": "a1m1", "kind": "mark", "lontara": "\u1A1E", "box": [760, 100, 40, 100], "legibility": "clear" }
+      ]
+    },
+    {
+      "id": "a2",
+      "number": 2,
+      "box": [100, 250, 800, 100],
+      "words": [
+        { "id": "a2w1", "lontara": "\u1A02", "box": [100, 250, 200, 100], "legibility": "clear" }
+      ]
+    }
+  ]
+}

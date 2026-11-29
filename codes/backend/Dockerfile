@@ -23,6 +23,8 @@ COPY codes/backend codes/backend
 # Data files that the engine tests read (letters.csv equality test, lexicon measurement).
 COPY resources/lontara-letters/letters.csv resources/lontara-letters/letters.csv
 COPY resources/lexicon/lexicon.jsonl resources/lexicon/lexicon.jsonl
+# The demo page (supplied by the owner): the validator tests read the real Page file and image.
+COPY resources/manuscript resources/manuscript
 CMD ["cargo", "test", "--locked", "-p", "lagaligo-backend"]
 
 FROM chef AS builder

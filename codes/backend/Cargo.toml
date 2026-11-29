@@ -22,6 +22,8 @@ tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "net", "
 sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "postgres", "migrate", "macros"] }
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = "=1.0.154"
+# Reads the pixel size from the header of the Page image (crates.io, checked 2026-12-01).
+imagesize = "=0.15.0"
 # SHA-256 of the lexicon file (crates.io, checked 2026-11-29).
 sha2 = "=0.11.2"
 tracing = "=0.1.44"

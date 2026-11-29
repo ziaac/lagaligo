@@ -1,0 +1,61 @@
+{
+  "format_version": 2,
+  "page_id": "fake-v2",
+  "source": {
+    "manuscript": "FAKE manuscript for tests",
+    "holder": "Nobody (invented data)",
+    "folio": "fake folio 2",
+    "url": "https://example.invalid/fake",
+    "rights": "invented test data, no rights",
+    "retrieved_on": "2026-01-01"
+  },
+  "image": {
+    "file": "fake.png",
+    "width": 1000,
+    "height": 1500,
+    "alt": { "en": "Fake test image", "id": "Gambar uji palsu" }
+  },
+  "transcription": {
+    "status": "edition_aligned",
+    "produced_by": "invented test data",
+    "produced_on": "2026-01-02",
+    "reviewed_by": null,
+    "reviewed_on": null,
+    "method": "invented words cut into lines for tests"
+  },
+  "text_source": {
+    "citation": "Invented edition, for tests only",
+    "url": "https://example.invalid/edition",
+    "licence": "none, invented"
+  },
+  "lines": [
+    {
+      "id": "b1",
+      "number": 1,
+      "box": [100, 100, 800, 100],
+      "words": [
+        { "id": "b1w1", "lontara": "\u1A00\u1A17", "box": [100, 100, 200, 100], "legibility": "clear", "edition_latin": "ki", "box_approximate": true },
+        { "id": "b1m1", "kind": "mark", "lontara": "\u1A1E", "box": [320, 100, 40, 100], "legibility": "clear" },
+        { "id": "b1w2", "lontara": "\u1A01\u1A01", "box": [380, 100, 200, 100], "legibility": "uncertain", "edition_latin": "gaga", "split": "start", "box_approximate": true, "note": "word split across lines; boundary estimated" }
+      ]
+    },
+    {
+      "id": "b2",
+      "number": 2,
+      "box": [100, 250, 800, 100],
+      "words": [
+        { "id": "b2w1", "lontara": "\u1A02\u1A18", "box": [100, 250, 100, 100], "legibility": "uncertain", "edition_latin": "gaga", "split": "end", "box_approximate": true },
+        { "id": "b2w2", "lontara": "\u1A03", "box": [220, 250, 200, 100], "legibility": "clear", "edition_latin": "mpa", "box_approximate": true },
+        { "id": "b2w3", "lontara": null, "box": [440, 250, 200, 100], "legibility": "unreadable", "edition_latin": "zz" }
+      ]
+    },
+    {
+      "id": "b3",
+      "number": 3,
+      "box": [100, 400, 800, 100],
+      "words": [
+        { "id": "b3w1", "lontara": "\u1A04\u1A19", "box": [100, 400, 200, 100], "legibility": "clear", "edition_latin": "pe" }
+      ]
+    }
+  ]
+}

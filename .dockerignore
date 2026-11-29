@@ -36,3 +36,7 @@ resources/lexicon/*
 !resources/lontara-letters
 resources/lontara-letters/*
 !resources/lontara-letters/letters.csv
+!resources/manuscript
+resources/manuscript/*
+!resources/manuscript/page-001.json
+!resources/manuscript/page-001.jpg
