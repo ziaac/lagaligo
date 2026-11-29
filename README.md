@@ -85,4 +85,7 @@ Sources: the Matthes dictionary (1874) and the Leiden manuscript NBG-Boeg 188, p
 
 ## License
 
-MIT
+The MIT license covers the code only.
+
+- Text of the demo page (`resources/manuscript/page-001.json`, the fields `edition_latin` and the Lontara derived from it): CC BY-NC 4.0 as stated by oxis.org. Edition: *La Galigo menurut naskah NBG 188*, jilid 1, ed. 2. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre. Jakarta: Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017, pp. 62-64.
+- Manuscript image: public domain as stated by Leiden University Libraries.
