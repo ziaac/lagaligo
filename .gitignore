@@ -18,3 +18,7 @@ __pycache__/
 .DS_Store
 
 # NOT ignored on purpose: .kiro/ (required by the hackathon at the repo root)
+# owner working notes, not part of the public repo
+KIROWEEN.txt
+project-global-rule.md
+read_folder.md
