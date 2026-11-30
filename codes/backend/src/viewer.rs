@@ -47,6 +47,10 @@ pub async fn index_handler(State(state): State<AppState>) -> Response {
         "line_count": page.lines.len(),
         "word_count": page.word_count(),
         "mark_count": page.mark_count(),
+        // Where the page comes from, as the Page file states it. Read by the Disclaimer page.
+        "source": page.source,
+        "transcription": page.transcription,
+        "text_source": page.text_source,
     }] }))
     .into_response()
 }

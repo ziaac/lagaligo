@@ -73,7 +73,17 @@ async fn index_lists_the_page_with_its_counts() {
     let addr = db.serve_with_manuscript(&dir.0).await;
     let (status, body) = get(&addr, "/api/manuscript").await;
     assert_eq!(status, 200);
-    assert_eq!(body["pages"], json!([{ "page_id": "fake-v2", "line_count": 3, "word_count": 7, "mark_count": 1 }]));
+    let entry = &body["pages"][0];
+    assert_eq!(body["pages"].as_array().unwrap().len(), 1);
+    assert_eq!(
+        (&entry["page_id"], &entry["line_count"], &entry["word_count"], &entry["mark_count"]),
+        (&json!("fake-v2"), &json!(3), &json!(7), &json!(1))
+    );
+    // The provenance is returned as the Page file states it.
+    let file = fixture("v2.json");
+    assert_eq!(entry["source"], file["source"]);
+    assert_eq!(entry["transcription"], file["transcription"]);
+    assert_eq!(entry["text_source"], file["text_source"]);
     let (status, body) = get(&addr, "/api/manuscript/pages/other").await;
     assert_eq!((status, &body["error"]["code"]), (404, &json!("page_not_found")));
     assert_eq!(body["error"]["message_key"], "error.api.page_not_found");
