@@ -24,8 +24,8 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 3.3 Tests against a throwaway database: valid entry stored and read back (each kind, including `line_reading` with the context of a real split word); each validation code; unknown context id and word of another line; honeypot stores nothing and answers like a success; the sixth attempt in an hour gets 429; bad requests also count; two parallel requests cannot pass the limit together; the tables hold no raw address and no user agent; attempts older than 24 hours are purged. Delete the test data. _Requirements: 7.4 to 7.13, 12.2_
 
 - [ ] 4. Frontend proxy
-  - [ ] 4.1 Forward `x-client-addr` (last `X-Forwarded-For` entry, overwritten, never taken from the client), allow `etag` and `cache-control` for the image path, do not force `accept` there. Unit tests for each. _Requirements: 11.3_
-  - [ ] 4.2 Add `TRUST_CLIENT_ADDR` and `FEEDBACK_HASH_SECRET` handling to the Backend config, `.env.example` (names only), compose, and the Dokploy notes in `docs/` for the owner. _Requirements: 11.1_
+  - [x] 4.1 Forward `x-client-addr` (last `X-Forwarded-For` entry, overwritten, never taken from the client), allow `etag` and `cache-control` for the image path, do not force `accept` there. Unit tests for each. _Requirements: 11.3_
+  - [x] 4.2 Add `TRUST_CLIENT_ADDR` and `FEEDBACK_HASH_SECRET` handling to the Backend config, `.env.example` (names only), compose, and the Dokploy notes in `docs/` for the owner. _Requirements: 11.1_
 
 - [ ] 5. Frontend shell: footer, Disclaimer page, Privacy page, translator change
   - [ ] 5.1 `SiteFooter` in `lang-layout` with three links, wrapping at 390 px. Tests: present on home, translator, viewer, Disclaimer, Privacy, feedback. _Requirements: 6_

@@ -31,6 +31,10 @@ services:
       PORT: "8080"
       RUST_LOG: info
       LEXICON_AUTO_IMPORT: ${LEXICON_AUTO_IMPORT:-true}
+      # Feedback rate limit. The backend is reachable only from the frontend on this network, so the client
+      # address header set by the frontend proxy can be trusted.
+      FEEDBACK_HASH_SECRET: ${FEEDBACK_HASH_SECRET:-}
+      TRUST_CLIENT_ADDR: "true"
     depends_on:
       db:
         condition: service_healthy

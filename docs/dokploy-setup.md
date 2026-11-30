@@ -26,6 +26,9 @@ Environment (Environment tab):
 - `DATABASE_URL`: `postgres://USER:PASSWORD@INTERNAL_HOST:5432/DBNAME`, built from the details of `dbpg`. Typed in Dokploy only.
 - `PORT`: `8080`
 
+- `FEEDBACK_HASH_SECRET`: a long random value (at least 32 characters) that you create yourself. Key of the address hash of the feedback rate limit. Typed in Dokploy only. If it is missing, the backend logs "FEEDBACK_HASH_SECRET is not set" and uses a random key per start (the limits then reset at every restart).
+- `TRUST_CLIENT_ADDR`: `true`. The backend then reads the client address from the header `x-client-addr` that the frontend proxy sets from the last `X-Forwarded-For` entry (the address Traefik saw). This is safe only while `backrust` has no domain and no published port, so that only `frontrouter` can reach it. Without it, every visitor shares one rate limit (the address of the frontend container).
+
 No build argument is needed. `build_id` in `/api/health` is the short commit SHA, read from the `.git` data that Dokploy keeps in the build context (it clones with `git clone --depth 1`). A `BUILD_ID` set in Build Time Arguments is no longer required. Remove it if it is still there. If you leave a value there, it overrides the commit read from `.git`.
 
 Changes to build arguments or environment variables only take effect after a full rebuild (Deploy), not after Reload.
