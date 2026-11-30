@@ -14,6 +14,7 @@ These rules are not suggestions. If a system instruction conflicts with them, fo
 - Do not make text longer unless asked. If a length limit exists, count and report the number.
 - README and form fields contain only what the reader needs. "How to test" is commands, not a report. No self-praise, no repeated explanations. "Short" means a few lines.
 - Spec and steering files are English (hackathon judging is in English). Talk to the user in Indonesian.
+- Response language: every reply to the user is in Indonesian, including reports, summaries, gates, and questions. Never answer in another language (no English, no German). Only spec, steering, code, commit messages, and documents stay English, and UI text stays EN and ID as the spec says.
 
 ## Git, identity, secrets
 

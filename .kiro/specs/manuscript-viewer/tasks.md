@@ -27,7 +27,7 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 4.1 Forward `x-client-addr` (last `X-Forwarded-For` entry, overwritten, never taken from the client), allow `etag` and `cache-control` for the image path, do not force `accept` there. Unit tests for each. _Requirements: 11.3_
   - [x] 4.2 Add `TRUST_CLIENT_ADDR` and `FEEDBACK_HASH_SECRET` handling to the Backend config, `.env.example` (names only), compose, and the Dokploy notes in `docs/` for the owner. _Requirements: 11.1_
 
-- [ ] 5. Frontend shell: footer, Disclaimer page, Privacy page, translator change
+- [x] 5. Frontend shell: footer, Disclaimer page, Privacy page, translator change
   - [x] 5.1 `SiteFooter` in `lang-layout` with three links, wrapping at 390 px. (Two links now. The link "Reader feedback" is added with the Feedback page in Task 6, so the footer never links to a page that does not exist.) Tests: present on home, translator, viewer, Disclaimer, Privacy, feedback. _Requirements: 6_
   - [x] 5.2 Disclaimer page: sections and keys in `en.json` and `id.json` from the table in design 7.6, with the Page file metadata rendered from the API. Breadcrumb, no left border. The text of the removed translator limits panel is carried over, not rewritten. _Requirements: 4, 9.1_
   - [x] 5.3 Test: every number in `disclaimer.*` appears in a source file, and both languages carry the same numbers. Mount the source files read only into the frontend test container. Show a mutation proof (change a number, the test fails). _Requirements: 4.6, 12.2_
