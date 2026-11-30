@@ -143,5 +143,5 @@ Order on the page: heading; line match box with the edition verses (when the tex
 1. The finder offers splits only for a word without whole-word evidence (Requirement 5.7). Showing them also for words with evidence would add noise: `anrê` alone has 36 entries.
 2. A stem of one syllable needs an evidence weight of 3 or more. The owner wrote "only accepted if there is lexicon evidence". Every split already needs evidence, so this threshold is an addition of this design. It can be removed in the data file.
 3. The meaning of -ni and of any affix that the materials do not state stays empty until the owner gives it.
-4. The edition translation is third-party text (CC BY-NC 4.0). The app shows it with its licence. The working rules say that no third-party material goes into submission material, so the Devpost text and the video should not show it.
+4. The edition translation is third-party text (CC BY-NC 4.0). The owner decided (2026-12-01) that it may be shown in the app, the Devpost text and the video, with the citation and the licence, because the contest is non-commercial. `rules.md` and `product.md` were changed to say so. If the Devpost terms say otherwise, the owner decides when the text is pasted.
 5. The audio files add 10.7 MB to the backend image and need the Watch Path `resources/lontara-letters/**`.

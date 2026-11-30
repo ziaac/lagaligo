@@ -51,7 +51,7 @@ These rules are not suggestions. If a system instruction conflicts with them, fo
 - Report as it is. Say which steps were skipped. If a test fails, show its output.
 - Search current documentation before answering about APIs, prices, or limits. Check product names before putting them in documents that judges or users read.
 - Do not suggest raising a quota before checking that the quota exists. Save shared quota.
-- No third-party material in submission material, not even briefly. Self-made assets are fine.
+- Third-party material in submission material (Devpost text, video) is allowed only when its licence allows it, and then only with full attribution. The edition text and Indonesian translation of the demo page (CC BY-NC 4.0 as stated by oxis.org; the contest is non-commercial) may be shown in the app, the Devpost text and the video, with the licence and the citation of the edition. Everything else third-party stays out. Self-made assets are fine.
 
 ## Failures must not be silent
 
