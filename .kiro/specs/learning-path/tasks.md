@@ -7,12 +7,12 @@ Order of the owner: the verses first, then the Reader (rename, edition translati
   - **Gate: stop and report. Wait for the approval of the spec.**
 
 - [ ] 1. Verses of the edition (Requirements 6 and 7.1 for the manuscript page)
-  - [ ] 1.1 Commit the files of the owner alone, with explicit `git add`: `resources/manuscript/page-001.verses.json`, `scripts/manuscript/edition_verses.py`, `resources/README.md`. Check the line endings and that no other file is in the commit. _6.8_
-  - [ ] 1.2 Validator for the verses file in `manuscript.rs`, one fixture test per rule of 6.1, the real file validated, and `validate-manuscript.ps1` prints the problems. A missing file is a warning, a broken file turns the verses off. _6.1_
-  - [ ] 1.3 Endpoint `GET /api/manuscript/pages/{id}/verses`, tests (ok, unknown page, broken file). _6.2_
-  - [ ] 1.4 `lib/verses.ts` with tests (one line, two lines with notes, title, no verse). _6.3, 6.5_
-  - [ ] 1.5 `VerseBox` and its use in the menu of the manuscript page, keys in EN and ID, the label in both languages without machine translation, the (i). Render tests in both languages. _6.3, 6.4, 6.6_
-  - [ ] 1.6 Disclaimer: claim key `disclaimer.claims.verses`, citation and licence, rows in `docs/disclaimer-sources.md`, `check-disclaimer-sources.ps1` and the number check. _6.7_
+  - [x] 1.1 Commit the files of the owner alone, with explicit `git add`: `resources/manuscript/page-001.verses.json`, `scripts/manuscript/edition_verses.py`, `resources/README.md`. Check the line endings and that no other file is in the commit. _6.8_
+  - [x] 1.2 Validator for the verses file in `manuscript.rs`, one fixture test per rule of 6.1, the real file validated, and `validate-manuscript.ps1` prints the problems. A missing file is a warning, a broken file turns the verses off. _6.1_
+  - [x] 1.3 Endpoint `GET /api/manuscript/pages/{id}/verses`, tests (ok, unknown page, broken file). _6.2_
+  - [x] 1.4 `lib/verses.ts` with tests (one line, two lines with notes, title, no verse). _6.3, 6.5_
+  - [x] 1.5 `VerseBox` and its use in the menu of the manuscript page, keys in EN and ID, the label in both languages without machine translation, the (i). Render tests in both languages. _6.3, 6.4, 6.6_
+  - [x] 1.6 Disclaimer: claim key `disclaimer.claims.verses`, citation and licence, rows in `docs/disclaimer-sources.md`, `check-disclaimer-sources.ps1` and the number check. _6.7_
   - [ ] 1.7 Browser checks (`viewer-check`, `check-menus`) with the verses, screenshots EN and ID at 1100 and 390 px, all tests, push, deploy proof (a new value in the health or API output and a new string in the bundle), the checks on production. _8.2, 8.3_
   - **Gate: report with screenshots.**
 
