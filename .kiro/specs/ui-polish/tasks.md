@@ -2,11 +2,11 @@
 
 Order matters. Screenshots "before" are taken first, from production, before any change. Test, then build, then deploy. One change, one commit, no em dash, explicit `git add`.
 
-- [ ] 1. Before state and sources
-  - [ ] 1.1 Add `SHOTS_TAG` to `scripts/shots/shoot.ps1` and take the "before" screenshots from production (home, translator decode and encode, both languages, 1100 and 390 px). _Requirements: 7.4_
-  - [ ] 1.2 Count the (i) icons and tier badges on one decoded word with evidence, from the current code, and record the numbers. _Requirements: 6.3_
-  - [ ] 1.3 Read the UNESCO page again, copy the exact passage, URL and date into `docs/disclaimer-sources.md`. _Requirements: 2.1_
-  - [ ] 1.4 Write the contrast test (tokens parsed from `app.css`) and run it on the current colors. Report the lowest pairs. _Requirements: 7.3_
+- [x] 1. Before state and sources
+  - [x] 1.1 Add `scripts/shots/polish-shots.ps1` (value `TAG` in the file names) and take the "before" screenshots from production (home, translator decode and encode, both languages, 1100 and 390 px). _Requirements: 7.4_
+  - [x] 1.2 Count the (i) icons and tier badges on one decoded word with evidence, from the current code, and record the numbers. _Requirements: 6.3_
+  - [x] 1.3 Read the UNESCO page again, copy the exact passage, URL and date into `docs/disclaimer-sources.md`. _Requirements: 2.1_
+  - [x] 1.4 Write the contrast test (tokens parsed from `app.css`) and run it on the current colors. Report the lowest pairs. _Requirements: 7.3_
 
 - [ ] 2. Romanization note (bug)
   - [ ] 2.1 Engine: `roman` and `roman_unconfirmed` in the letter data, test over all 145 rows; `roman_draft` and the CSV equality test unchanged. _Requirements: 8.3_
