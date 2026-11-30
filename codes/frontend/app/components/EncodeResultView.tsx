@@ -2,9 +2,10 @@ import { InfoTip } from "~/components/InfoTip";
 import { LontaraText } from "~/components/LontaraText";
 import { OmittedList } from "~/components/OmittedList";
 import { OutOfScopeNotice } from "~/components/OutOfScopeNotice";
-import { TierBadge } from "~/components/TierBadge";
+import { TierIcon } from "~/components/TierIcon";
 import { useT } from "~/i18n/context";
 import type { EncodeWord } from "~/lib/api";
+import { inheritedTier } from "~/lib/reasons";
 import { percent } from "~/lib/translate";
 
 /**
@@ -16,11 +17,11 @@ export function EncodeResultView({ word, index }: { word: EncodeWord; index: num
   return (
     <article className="result-card">
       <header className="result-head">
-        <span className="muted">{t("translate.word.number", { n: index + 1 })}</span>
-        <span className="latin-chip latin-large" lang="und">
+        <span className="t-label">{t("translate.word.number", { n: index + 1 })}</span>
+        <span className="t-latin latin-large" lang="und">
           {word.input}
         </span>
-        <TierBadge tier={word.tier} />
+        <TierIcon tier={word.tier} />
       </header>
 
       {word.reason || word.lontara === null ? (
@@ -29,12 +30,12 @@ export function EncodeResultView({ word, index }: { word: EncodeWord; index: num
       ) : (
         <>
           <section className="block">
-            <h4 className="block-title">{t("encode.lontara")}</h4>
+            <h4 className="block-title t-label">{t("encode.lontara")}</h4>
             <LontaraText text={word.lontara} large />
           </section>
 
           <section className="block">
-            <h4 className="block-title">
+            <h4 className="block-title t-label">
               {t("encode.syllables.title")} <InfoTip text={t("encode.syllables.tip")} />
             </h4>
             <table className="syllable-table">
@@ -43,14 +44,16 @@ export function EncodeResultView({ word, index }: { word: EncodeWord; index: num
                   <th scope="col">{t("encode.syllable.latin")}</th>
                   <th scope="col">{t("encode.syllable.letter")}</th>
                   <th scope="col">{t("encode.syllable.lontara")}</th>
-                  <th scope="col">{t("tier.label")}</th>
+                  <th scope="col">
+                    <span className="visually-hidden">{t("tier.label")}</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {word.syllables.map((s) => (
                   <tr key={s.index}>
                     <td>
-                      <span className="latin-chip">
+                      <span className="t-latin">
                         {s.run}
                         {s.nucleus}
                       </span>
@@ -62,9 +65,7 @@ export function EncodeResultView({ word, index }: { word: EncodeWord; index: num
                     <td>
                       <LontaraText text={s.lontara} large />
                     </td>
-                    <td>
-                      <TierBadge tier={s.letter_tier} />
-                    </td>
+                    <td>{inheritedTier(word.tier, s.letter_tier) ? <TierIcon tier={s.letter_tier} /> : null}</td>
                   </tr>
                 ))}
               </tbody>
@@ -75,15 +76,15 @@ export function EncodeResultView({ word, index }: { word: EncodeWord; index: num
 
           {word.alternatives.length > 0 ? (
             <section className="block">
-              <h4 className="block-title">
+              <h4 className="block-title t-label">
                 {t("encode.alternatives.title")} <InfoTip text={t("encode.alternatives.tip")} />
               </h4>
               <ul className="plain-list">
                 {word.alternatives.map((a) => (
                   <li key={a.rule_id + a.lontara}>
                     <LontaraText text={a.lontara} large />
-                    <span className="muted">{a.source === "run" ? t("encode.alternative.run", { n: a.syllable + 1 }) : t("encode.alternative.vowel", { n: a.syllable + 1 })}</span>
-                    <span className="chip chip-note">
+                    <span className="t-detail">{a.source === "run" ? t("encode.alternative.run", { n: a.syllable + 1 }) : t("encode.alternative.vowel", { n: a.syllable + 1 })}</span>
+                    <span className="t-detail">
                       {t("encode.alternative.support", { support: a.support, total: a.total, percent: percent(a.share) })}
                     </span>
                   </li>

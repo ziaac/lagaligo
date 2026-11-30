@@ -1,47 +1,49 @@
 import { GlossView } from "~/components/GlossView";
-import { InfoTip } from "~/components/InfoTip";
 import { LontaraText } from "~/components/LontaraText";
-import { TierBadge } from "~/components/TierBadge";
+import { TierIcon } from "~/components/TierIcon";
 import { useT } from "~/i18n/context";
-import type { EntryInfo, Evidence } from "~/lib/api";
-import { latinConfidenceKey, lontaraStatusKey } from "~/lib/reasons";
+import type { EntryInfo, Evidence, Tier } from "~/lib/api";
+import { inheritedTier, latinConfidenceKey, lontaraStatusKey } from "~/lib/reasons";
 
 /**
  * One lexicon reading that supports a candidate: the Dutch headword with its page, the gloss, the reading as the
- * dictionary has it, and how that reading was obtained. It is always flagged, and it says that no person audited it.
+ * dictionary has it, and how that reading was obtained. It is always flagged; its level is shown only when it differs
+ * from the candidate's (`cardTier`). That no person audited it is said in the (i) of "Possible readings".
  * The one component that shows lexicon evidence.
  */
-export function EvidenceCard({ evidence, entry }: { evidence: Evidence; entry: EntryInfo | undefined }) {
+export function EvidenceCard({ evidence, entry, cardTier }: { evidence: Evidence; entry: EntryInfo | undefined; cardTier?: Tier }) {
   const t = useT();
   const statusKey = evidence.lontara_status ? lontaraStatusKey(evidence.lontara_status) : null;
   const confidenceKey = evidence.latin_confidence ? latinConfidenceKey(evidence.latin_confidence) : null;
+  const own = cardTier ? inheritedTier(cardTier, evidence.tier) : evidence.tier;
   return (
     <article className="evidence-card">
       <header className="evidence-head">
-        <span className="field-label">{t("evidence.headword")}</span>
-        <strong lang="nl">{entry?.headword_nl ?? evidence.entry_id}</strong>
-        {entry ? <span className="muted">{t("evidence.page", { page: entry.printed_page })}</span> : null}
-        <TierBadge tier={evidence.tier} />
+        <span className="t-label">{t("evidence.latin")}</span>
+        <span className="t-latin">{evidence.latin_raw ?? evidence.entry_id}</span>
+        {own ? <TierIcon tier={own} /> : null}
       </header>
       {entry ? <GlossView entry={entry} /> : null}
+      <p className="evidence-line t-detail">
+        <span className="t-label">{t("evidence.headword")}</span>
+        <span lang="nl">{entry?.headword_nl ?? evidence.entry_id}</span>
+        {entry ? <span>{t("evidence.page", { page: entry.printed_page })}</span> : null}
+      </p>
       {entry?.note ? (
-        <p className="evidence-line">
-          <span className="field-label">{t("evidence.note")}</span> <span lang="nl">{entry.note}</span>
+        <p className="evidence-line t-detail">
+          <span className="t-label">{t("evidence.note")}</span>
+          <span lang="nl">{entry.note}</span>
         </p>
       ) : null}
-      <p className="evidence-line">
-        <span className="field-label">{t("evidence.latin")}</span> <span className="latin-chip">{evidence.latin_raw ?? evidence.entry_id}</span>
-        {confidenceKey ? <span className="chip">{t(confidenceKey)}</span> : null}
+      <p className="evidence-line t-detail">
+        <span className="t-label">{t("evidence.stored")}</span>
+        {evidence.stored_lontara ? <LontaraText text={evidence.stored_lontara} /> : <span>{t("evidence.stored.none")}</span>}
       </p>
-      <p className="evidence-line">
-        <span className="field-label">{t("evidence.stored")}</span>{" "}
-        {evidence.stored_lontara ? <LontaraText text={evidence.stored_lontara} /> : <span className="muted">{t("evidence.stored.none")}</span>}
-      </p>
-      <p className="evidence-line">
-        <span className="field-label">{t("evidence.status")}</span>{" "}
-        <span className="chip">{statusKey ? t(statusKey) : evidence.lontara_status}</span>
-        <span className="chip chip-note">{t("evidence.weight", { weight: evidence.weight })}</span>
-        <InfoTip text={t("evidence.audit")} />
+      <p className="evidence-line t-detail">
+        <span className="t-label">{t("evidence.status")}</span>
+        <span>{statusKey ? t(statusKey) : evidence.lontara_status}</span>
+        {confidenceKey ? <span>{t(confidenceKey)}</span> : null}
+        <span>{t("evidence.weight", { weight: evidence.weight })}</span>
       </p>
     </article>
   );

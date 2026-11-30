@@ -15,6 +15,8 @@
   --warn: #f2c14e;
   --bad: #ff7a7a;
   --line: #3a3248;
+  /* A 1 px separator close to the backgrounds: a line, not text, so its contrast is low on purpose. */
+  --hairline: #2a2335;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -48,7 +50,7 @@ a { color: var(--accent); }
 .link-button { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
 .text-input { display: block; width: 100%; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 0.4rem; padding: 0.7rem 0.85rem; font: 1.1rem system-ui, sans-serif; resize: vertical; }
 .text-input.lontara { font-size: 1.6rem; line-height: 1.6; }
-.translator-form { display: grid; gap: 0.75rem; background: var(--panel); border-top: 3px solid var(--accent); border-radius: 0 0 0.5rem 0.5rem; padding: 1rem 1.25rem; }
+.translator-form { display: grid; gap: 0.75rem; background: var(--panel); border: 1px solid var(--hairline); border-radius: 0.5rem; padding: 1rem 1.25rem; }
 .form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .example-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; }
 .example-button { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 0.4rem; padding: 0.25rem 0.6rem; cursor: pointer; font-size: 1rem; }
@@ -67,28 +69,27 @@ a { color: var(--accent); }
 
 /* Results */
 .results { display: grid; gap: 1rem; }
-.result-card { background: var(--panel); border-top: 3px solid var(--line); border-radius: 0 0 0.5rem 0.5rem; padding: 1rem 1.25rem; display: grid; gap: 1rem; }
+.result-card { background: var(--panel); border: 1px solid var(--hairline); border-radius: 0.5rem; padding: 1rem 1.25rem; display: grid; gap: 1.1rem; }
 .result-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .block { display: grid; gap: 0.5rem; }
-.block-title { margin: 0; font-size: 0.95rem; color: var(--ink); display: flex; align-items: center; gap: 0.4rem; }
+.block-title { margin: 0; display: flex; align-items: center; gap: 0.4rem; }
 .muted { color: var(--muted); }
 .plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
 .plain-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .syllable-strip { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; padding: 0; }
 .syllable-cell { background: var(--panel-2); border-radius: 0.4rem; padding: 0.5rem 0.75rem; display: grid; gap: 0.35rem; justify-items: start; }
 .syllable-table { width: 100%; border-collapse: collapse; }
-.syllable-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: 0.85rem; padding: 0.25rem 0.5rem; border-bottom: 1px solid var(--line); }
-.syllable-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.syllable-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.25rem 0.5rem; border-bottom: 1px solid var(--hairline); }
+.syllable-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--hairline); vertical-align: middle; }
 .candidate-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
-.candidate { background: var(--panel-2); border-top: 3px solid var(--line); border-radius: 0 0 0.4rem 0.4rem; padding: 0.75rem 1rem; display: grid; gap: 0.6rem; }
-.candidate-evidence { border-top-color: var(--ok); }
+.candidate { background: var(--panel-2); border-radius: 0.4rem; padding: 0.75rem 1rem; display: grid; gap: 0.6rem; }
 .candidate-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .candidate-rank { color: var(--muted); font-size: 0.85rem; min-width: 3rem; }
-.candidate-latin { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 1.3rem; font-weight: 600; }
+.candidate-latin { font-size: 1.3rem; }
 .evidence-list { display: grid; gap: 0.6rem; }
-.evidence-card { background: var(--panel); border-radius: 0.4rem; padding: 0.6rem 0.85rem; display: grid; gap: 0.35rem; border-top: 2px solid var(--warn); }
+.evidence-card { background: var(--panel); border-radius: 0.4rem; padding: 0.6rem 0.85rem; display: grid; gap: 0.35rem; }
 .evidence-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
-.evidence-line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.evidence-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; }
 .gloss { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .gloss-text { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .gloss-none { color: var(--muted); font-style: italic; }
@@ -108,14 +109,35 @@ a { color: var(--accent); }
 .tier-out_of_scope .tier-mark { background: transparent; border: 2px solid currentColor; border-radius: 2px; transform: rotate(45deg); }
 
 /* Notices use a ribbon on top, never a border on the left. */
-.notice { background: var(--panel-2); border-top: 3px solid var(--line); border-radius: 0 0 0.4rem 0.4rem; padding: 0.7rem 1rem; margin: 0; }
+/* A notice is a quiet box. Its kind shows as a small dot before the text, the text itself says it. */
+.notice { background: var(--panel-2); border-radius: 0.4rem; padding: 0.6rem 0.9rem 0.6rem 1.6rem; margin: 0; position: relative; }
+.notice::before { content: ""; position: absolute; left: 0.75rem; top: 1.05em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--line); }
 .notice-text { margin: 0; }
 .sign-part { color: var(--muted); }
 .sign-part::before { content: " + "; white-space: pre; }
-.notice-fixed { border-top-color: var(--warn); }
-.notice-evidence { border-top-color: var(--ok); }
-.notice-warn { border-top-color: var(--warn); }
-.notice-oos { border-top-color: var(--bad); display: grid; gap: 0.25rem; }
+.notice-fixed::before, .notice-warn::before { background: var(--warn); }
+.notice-evidence::before { background: var(--ok); }
+.notice-oos { display: grid; gap: 0.25rem; }
+.notice-oos::before { background: var(--bad); }
+
+/* Type: one style per kind of text, used everywhere on the translator page. */
+.t-lontara { font-family: "Noto Sans Buginese", "Noto Serif", serif; font-size: 2rem; line-height: 1.4; }
+.t-latin { font-weight: 650; overflow-wrap: anywhere; }
+.t-gloss { font-style: italic; }
+.t-detail { font-size: 0.85rem; color: var(--muted); }
+.t-label { font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* The order reason of a candidate: a small dot in the color of the reason, then the text. */
+.reason-dot { display: inline-flex; align-items: center; gap: 0.35rem; }
+.reason-dot::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--muted); }
+.reason-evidence::before { background: var(--ok); }
+/* The tier as an icon: the shape of the tier, its meaning on hover, focus and tap. */
+.tier-icon { position: relative; display: inline-flex; }
+.tier-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: help; }
+.tier-icon-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tier-icon-button .tier-mark { width: 0.75rem; height: 0.75rem; }
+/* Shown only by the state of the component (hover of a mouse, keyboard focus, a tap), so a tap and Escape can close it. */
+.tier-icon.is-open .tier-icon-body { display: block; }
 /* Disclaimer and Privacy pages. Boxes use a top line, never a left border. */
 .doc-section { background: var(--panel); border-top: 3px solid var(--line); border-radius: 0 0 0.5rem 0.5rem; padding: 1rem 1.25rem; margin-top: 1.25rem; }
 .doc-section h2 { margin-top: 0; font-size: 1.15rem; }
@@ -197,6 +219,18 @@ a { color: var(--accent); }
 .word-result { display: grid; gap: 0.5rem; }
 .split-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; }
 .menu-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; border-top: 1px solid var(--line); padding-top: 0.7rem; }
+/* Home page: the logo in the centre, one sentence, two ways in. */
+.home { min-height: calc(100vh - 14rem); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.75rem; padding: 2rem 0; }
+.home-logo { margin: 0; width: 100%; display: flex; justify-content: center; }
+.home-logo img { display: block; width: min(30rem, 100%); height: auto; }
+.home-claim { max-width: 36rem; margin: 0.5rem 0 0; font-size: 1.1rem; line-height: 1.55; }
+.home-source { margin: 0; }
+.home-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1rem; }
+/* Status dialog, opened from the footer. */
+.status-dialog { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(28rem, calc(100vw - 2rem)); max-height: 85vh; overflow: auto; display: grid; gap: 0.75rem; background: var(--panel); border: 1px solid var(--hairline); border-radius: 0.5rem; padding: 1rem 1.1rem; box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.5); }
+.status-dialog h2 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; }
+.footer-button { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.footer-button:hover, .footer-button:focus-visible { color: var(--ink); }
 /* The one footer of the site. */
 .site-footer { border-top: 1px solid var(--line); margin-top: 2.5rem; padding: 1rem 0 1.5rem; }
 /* Same width and inner padding as .page, so the links line up with the content. */
@@ -228,6 +262,7 @@ a { color: var(--accent); }
 @media (max-width: 40rem) {
   .page { padding: 1rem; }
   .footer-links { padding: 0 1rem; }
+  .status-dialog { top: auto; bottom: 0; left: 0; transform: none; width: 100vw; border-radius: 0.6rem 0.6rem 0 0; }
   /* The menu is a sheet at the bottom of the screen. */
   .reading-menu { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 82vh; border-radius: 0.6rem 0.6rem 0 0; }
   .word-tip { display: none !important; }

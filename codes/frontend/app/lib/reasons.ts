@@ -57,6 +57,15 @@ export function tierKey(tier: Tier): "tier.proven" | "tier.flagged" | "tier.out_
   return `tier.${tier}` as const;
 }
 
+/**
+ * The tier that an item inside a card shows: none when it has the tier of its card (the card shows it once), its own
+ * tier otherwise. With a note (such as an unconfirmed romanization) the item always shows its tier, so the note has a
+ * place. The tier is never changed, only whether it is shown again.
+ */
+export function inheritedTier(cardTier: Tier, itemTier: Tier, hasNote = false): Tier | undefined {
+  return itemTier === cardTier && !hasNote ? undefined : itemTier;
+}
+
 export function tierTipKey(tier: Tier): "tier.proven.tip" | "tier.flagged.tip" | "tier.out_of_scope.tip" {
   return `tier.${tier}.tip` as const;
 }

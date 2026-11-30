@@ -94,6 +94,10 @@ export interface LontaraSyllable {
   sign: string;
   key: string;
   roman_draft: string;
+  /** The romanization without the note of letters.csv, for display. */
+  roman: string;
+  /** letters.csv marks the romanization as not confirmed by a reader of Lontara. */
+  roman_unconfirmed: boolean;
   tier: Tier;
 }
 
