@@ -1,6 +1,15 @@
 const MAX_BODY_BYTES = 8 * 1024;
 const TIMEOUT_MS = 10_000;
 
+/** The header the backend reads as the client address (only when it is told to trust it). */
+export const CLIENT_ADDR_HEADER = "x-client-addr";
+
+/** The only path whose answer is not JSON: the image of a manuscript page. */
+const IMAGE_PATH = /^\/api\/manuscript\/pages\/[a-z0-9-]{1,40}\/image$/;
+
+const IPV4 = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
+const IPV6 = /^[0-9a-f:.]{2,45}$/i;
+
 function json(status: number, code: string): Response {
   return new Response(JSON.stringify({ error: { code } }), {
     status,
@@ -9,9 +18,31 @@ function json(status: number, code: string): Response {
 }
 
 /**
+ * The client address as the reverse proxy in front of this server saw it.
+ * The reverse proxy appends the address it saw to X-Forwarded-For, so the last entry is the only one that the
+ * client cannot choose. Earlier entries are ignored. A value that is not an address gives undefined.
+ */
+export function clientAddress(headers: Headers): string | undefined {
+  const forwarded = headers.get("x-forwarded-for");
+  if (!forwarded) {
+    return undefined;
+  }
+  const last = forwarded.split(",").map((part) => part.trim()).filter((part) => part.length > 0).pop();
+  if (!last) {
+    return undefined;
+  }
+  return IPV4.test(last) || (last.includes(":") && IPV6.test(last)) ? last : undefined;
+}
+
+export function isImagePath(pathname: string): boolean {
+  return IMAGE_PATH.test(pathname);
+}
+
+/**
  * Forwards /api/* to the backend over the internal network.
- * Only the method, path, query and a small JSON body are forwarded.
- * Cookies and authorization headers are never forwarded.
+ * Only the method, path, query, a small JSON body, and the client address (from X-Forwarded-For, see
+ * clientAddress) are forwarded. Cookies, authorization headers, and any client value of x-client-addr are never
+ * forwarded. The image path also forwards If-None-Match and returns the cache headers of the backend.
  */
 export async function forwardToBackend(request: Request): Promise<Response> {
   const base = process.env.BACKEND_URL;
@@ -25,6 +56,7 @@ export async function forwardToBackend(request: Request): Promise<Response> {
 
   const incoming = new URL(request.url);
   const target = new URL(incoming.pathname + incoming.search, base);
+  const image = request.method === "GET" && isImagePath(incoming.pathname);
 
   let body: string | undefined;
   if (request.method === "POST") {
@@ -34,17 +66,44 @@ export async function forwardToBackend(request: Request): Promise<Response> {
     }
   }
 
+  const headers: Record<string, string> = { accept: image ? "image/jpeg, image/png" : "application/json" };
+  if (body !== undefined) {
+    headers["content-type"] = "application/json";
+  }
+  const address = clientAddress(request.headers);
+  if (address) {
+    headers[CLIENT_ADDR_HEADER] = address;
+  }
+  if (image) {
+    const etag = request.headers.get("if-none-match");
+    if (etag) {
+      headers["if-none-match"] = etag;
+    }
+  }
+
   try {
     const upstream = await fetch(target, {
       method: request.method,
-      headers: { accept: "application/json", ...(body !== undefined ? { "content-type": "application/json" } : {}) },
+      headers,
       body,
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    return new Response(upstream.body, {
-      status: upstream.status,
-      headers: { "content-type": upstream.headers.get("content-type") ?? "application/json", "cache-control": "no-store" },
-    });
+    const out = new Headers({ "cache-control": "no-store" });
+    const type = upstream.headers.get("content-type");
+    out.set("content-type", type ?? "application/json");
+    if (image) {
+      for (const name of ["cache-control", "etag"]) {
+        const value = upstream.headers.get(name);
+        if (value) {
+          out.set(name, value);
+        }
+      }
+      if (upstream.status === 304) {
+        out.delete("content-type");
+        return new Response(null, { status: 304, headers: out });
+      }
+    }
+    return new Response(upstream.body, { status: upstream.status, headers: out });
   } catch (error) {
     console.error("proxy: backend request failed", { path: incoming.pathname, error: String(error) });
     return json(502, "backend_unreachable");
