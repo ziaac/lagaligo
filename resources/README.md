@@ -14,7 +14,7 @@ These materials were prepared before the app was built, outside the app tooling.
 | `lontara-letters/audio_manifest.csv` | One row per clip with timing and review fields | Generated. |
 | `fonts/noto-sans-buginese/` | Font and licence (SIL OFL 1.1) | Google Noto project. |
 | `manuscript/page-001.jpg` | Scan of the first page of NBG-Boeg 188, volume 1 (scan 10, pencil page number 1), 2717 x 4441 px | Leiden University Libraries, unchanged master JPEG. |
-| `manuscript/page-001.json` | 22 lines (title and 21 text lines), 218 words, format version 2 | Text: the published Latin edition of manuscript page [1] (see below), cut into lines in proportion to the ink width of each line. Lontara is derived from that Latin by rule (one letter per syllable, final consonants and gemination not written, é = sign E, e = sign AE). Word boxes are shares of the line, not measured. Line boundaries can be off by a few syllables. Not checked by a reader of Lontara. Made by `scripts/manuscript/edition_page.py` and `build_page_json.py`. |
+| `manuscript/page-001.json` | 22 lines (title and 21 text lines), 218 words, format version 2 | Text: the published Latin edition of manuscript page [1] (see below), cut into lines in proportion to the ink width of each line. Lontara is derived from that Latin by rule (one letter per syllable, final consonants and gemination not written, é = sign E, e = sign AE). Line box edges are fitted to the black ink of each line (Matthes's red and purple marks excluded). Word boxes are shares of the line, not measured. Line boundaries can be off by a few syllables. Not checked by a reader of Lontara. Made by `scripts/manuscript/edition_page.py` and `build_page_json.py`. |
 
 ## Lexicon status (read this before using it)
 

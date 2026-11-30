@@ -27,10 +27,35 @@ ROOT = Path(__file__).resolve().parents[2]
 PROC = Path(r"E:\pre-project\lagaligo-processed")
 
 
+def black_cols(img: Image.Image, box: list[int], min_px: int = 3) -> np.ndarray:
+    """Columns (absolute x) holding the scribe's black ink. Matthes's red and purple marks and pencil
+    notes are excluded: black ink is dark and has little colour."""
+    a = np.asarray(img.crop(tuple(box)).convert("RGB"), dtype=np.int16)
+    mx, mn = a.max(axis=2), a.min(axis=2)
+    black = (mx < 120) & ((mx - mn) < 45)
+    return box[0] + np.where(black.sum(axis=0) >= min_px)[0]
+
+
 def ink_x(img: Image.Image, box: list[int]) -> tuple[int, int]:
-    a = np.asarray(img.crop(tuple(box)).convert("L"), dtype=np.uint8)
-    cols = np.where((a < 110).sum(axis=0) >= 2)[0]
-    return (box[0] + int(cols[0]), box[0] + int(cols[-1])) if len(cols) else (box[0], box[2])
+    cols = black_cols(img, box)
+    return (int(cols[0]), int(cols[-1])) if len(cols) else (box[0], box[2])
+
+
+def fit_line(img: Image.Image, box: list[int], max_gap: int = 45, pad: int = 6) -> list[int]:
+    """Move the left and right edges of a line box to the black ink of that line. The segmenter cut
+    the first letters off every line; ink is followed outward while gaps stay under max_gap px."""
+    x0, y0, x1, y1 = box
+    # shrink the band a little so the neighbouring lines do not pull the edges
+    h = y1 - y0
+    band = [0, y0 + h // 6, img.width, y1 - h // 6]
+    cols = set(black_cols(img, band).tolist())
+    inside = sorted(c for c in cols if x0 <= c <= x1)
+    if not inside:
+        return box
+    left, right = inside[0], inside[-1]
+    while any(c in cols for c in range(left - max_gap, left)):
+        left = max(c for c in range(left - max_gap, left) if c in cols)
+    return [max(0, left - pad), y0, min(img.width, right + pad), y1]
 
 
 def main() -> int:
@@ -52,7 +77,7 @@ def main() -> int:
     lines = []
     for row in al["rows"]:
         n = row["line"]
-        x0, y0, x1, y1 = boxes[n]
+        x0, y0, x1, y1 = fit_line(img, boxes[n])
         ix0, ix1 = ink_x(img, [x0, y0, x1, y1])
         pieces = row["pieces"]
         total = sum(p["syllables"] for p in pieces) or 1
