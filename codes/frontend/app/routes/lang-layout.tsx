@@ -1,5 +1,6 @@
 import { Link, Outlet, data, useLocation } from "react-router";
 import { LanguageSwitch } from "~/components/LanguageSwitch";
+import { SiteFooter } from "~/components/SiteFooter";
 import { LangProvider, useT } from "~/i18n/context";
 import { isLang, langCookie } from "~/i18n";
 import type { Route } from "./+types/lang-layout";
@@ -33,6 +34,7 @@ export default function LangLayout({ loaderData }: Route.ComponentProps) {
       <main className="page">
         <Outlet />
       </main>
+      <SiteFooter lang={lang} />
     </LangProvider>
   );
 }

@@ -1,9 +1,8 @@
 import { useCallback } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { DecodeResultView } from "~/components/DecodeResultView";
 import { EncodeResultView } from "~/components/EncodeResultView";
-import { LimitsPanel } from "~/components/LimitsPanel";
 import { SkeletonResult } from "~/components/Skeleton";
 import { TranslatorForm } from "~/components/TranslatorForm";
 import { useLang, useT } from "~/i18n/context";
@@ -32,7 +31,12 @@ export default function Translate() {
   return (
     <>
       <Breadcrumbs items={[{ label: t("nav.home"), to: `/${lang}` }, { label: t("nav.translator") }]} />
-      <h1>{t("translate.title")}</h1>
+      <div className="page-title-row">
+        <h1>{t("translate.title")}</h1>
+        <Link className="link-button" to={`/${lang}/disclaimer`}>
+          {t("nav.disclaimer")}
+        </Link>
+      </div>
       <TranslatorForm query={query} onSubmit={onSubmit} />
 
       <section className="results" aria-live="polite" aria-labelledby="result-title">
@@ -49,7 +53,6 @@ export default function Translate() {
         {state.kind === "decoded" ? state.words.map((word, i) => <DecodeResultView key={`${i}-${word.input}`} word={word} index={i} />) : null}
       </section>
 
-      <LimitsPanel />
     </>
   );
 }

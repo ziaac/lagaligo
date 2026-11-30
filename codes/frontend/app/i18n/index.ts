@@ -29,8 +29,11 @@ export function resolveLanguage(cookieHeader: string | null | undefined): Lang {
   return isLang(value) ? value : DEFAULT_LANG;
 }
 
+/** How long the language choice is remembered, in seconds (365 days). The Privacy page states this value. */
+export const LANG_COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
+
 export function langCookie(lang: Lang): string {
-  return `lang=${lang}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  return `lang=${lang}; Path=/; Max-Age=${LANG_COOKIE_MAX_AGE}; SameSite=Lax`;
 }
 
 /** Same page in another language. Keeps the rest of the path, the query string and the hash. */

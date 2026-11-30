@@ -116,9 +116,23 @@ a { color: var(--accent); }
 .notice-evidence { border-top-color: var(--ok); }
 .notice-warn { border-top-color: var(--warn); }
 .notice-oos { border-top-color: var(--bad); display: grid; gap: 0.25rem; }
-.limits { background: var(--panel); border-top: 3px solid var(--warn); border-radius: 0 0 0.5rem 0.5rem; padding: 1rem 1.25rem; margin-top: 2rem; }
-.limits h2 { margin-top: 0; }
-.limits-list { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+/* Disclaimer and Privacy pages. Boxes use a top line, never a left border. */
+.doc-section { background: var(--panel); border-top: 3px solid var(--line); border-radius: 0 0 0.5rem 0.5rem; padding: 1rem 1.25rem; margin-top: 1.25rem; }
+.doc-section h2 { margin-top: 0; font-size: 1.15rem; }
+.doc-section p { margin: 0; overflow-wrap: anywhere; }
+.doc-list { gap: 0.6rem; }
+.doc-list li { display: block; overflow-wrap: anywhere; }
+.doc-list + .doc-list { margin-top: 0.6rem; }
+.doc-link { margin-left: 0.4rem; }
+.doc-citation { display: grid; gap: 0.2rem; margin-top: 0.35rem; color: var(--muted); }
+.doc-label { font-weight: 600; color: var(--ink); }
+.page-title-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; }
+/* The one footer of the site. */
+.site-footer { border-top: 1px solid var(--line); margin-top: 2.5rem; padding: 1rem 0 1.5rem; }
+/* Same width and inner padding as .page, so the links line up with the content. */
+.footer-links { list-style: none; margin: 0 auto; padding: 0 1.5rem; max-width: 62rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.footer-links a { color: var(--muted); }
+.footer-links a:hover, .footer-links a:focus-visible { color: var(--ink); }
 
 /* Tooltip (i). The text wraps and the width is limited, so it cannot run out of its box. */
 .info-tip { position: relative; display: inline-flex; }
@@ -143,6 +157,7 @@ a { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .skeleton-bar { animation: none; } }
 @media (max-width: 40rem) {
   .page { padding: 1rem; }
+  .footer-links { padding: 0 1rem; }
   .skeleton-row { grid-template-columns: 5rem 1fr; }
   .syllable-table th:nth-child(4), .syllable-table td:nth-child(4) { display: none; }
   /* On a narrow screen the explanation is a sheet at the bottom of the screen, so it always fits. */

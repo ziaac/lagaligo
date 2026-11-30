@@ -1,0 +1,64 @@
+import { useEffect, useState } from "react";
+
+/** Provenance of the demo page, as the Page file states it (GET /api/manuscript). */
+export type PageSource = {
+  manuscript: string;
+  holder: string;
+  folio: string;
+  url: string;
+  rights: string;
+  retrieved_on: string;
+};
+
+export type Transcription = {
+  status: "model_draft" | "edition_aligned" | "reader_reviewed";
+  produced_by: string;
+  produced_on: string;
+  reviewed_by: string | null;
+  reviewed_on: string | null;
+  method?: string;
+};
+
+export type TextSource = { citation: string; url: string; licence: string };
+
+export type PageSummary = {
+  page_id: string;
+  line_count: number;
+  word_count: number;
+  mark_count: number;
+  source: PageSource;
+  transcription: Transcription;
+  text_source?: TextSource;
+};
+
+export type IndexState = { kind: "loading" } | { kind: "ok"; page: PageSummary } | { kind: "unavailable"; code: string };
+
+function isPageSummary(value: unknown): value is PageSummary {
+  const page = value as PageSummary | undefined;
+  return typeof page?.page_id === "string" && typeof page.source?.holder === "string" && typeof page.transcription?.status === "string";
+}
+
+/** Reads the demo page summary. The page is unavailable when the backend says so or answers something else. */
+export function useManuscriptIndex(): IndexState {
+  const [state, setState] = useState<IndexState>({ kind: "loading" });
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/manuscript", { signal: controller.signal, headers: { accept: "application/json" } })
+      .then(async (response) => {
+        const body = (await response.json()) as { pages?: unknown[]; error?: { code?: string } };
+        const page = body.pages?.[0];
+        if (response.ok && isPageSummary(page)) {
+          setState({ kind: "ok", page });
+        } else {
+          setState({ kind: "unavailable", code: body.error?.code ?? `http_${response.status}` });
+        }
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        console.error("manuscript index could not be read", error);
+        setState({ kind: "unavailable", code: "backend_unreachable" });
+      });
+    return () => controller.abort();
+  }, []);
+  return state;
+}

@@ -116,6 +116,17 @@ services:
       context: .
       dockerfile: codes/frontend/Dockerfile
       target: test
+    # Sources that the Disclaimer and Privacy tests compare the pages with. Read only.
+    environment:
+      SOURCES_DIR: /sources
+    volumes:
+      - ./docs:/sources/docs:ro
+      - ./resources/README.md:/sources/resources/README.md:ro
+      - ./resources/manuscript/page-001.json:/sources/resources/manuscript/page-001.json:ro
+      - ./.kiro/steering/product.md:/sources/.kiro/steering/product.md:ro
+      - ./README.md:/sources/README.md:ro
+      - ./codes/backend/migrations:/sources/codes/backend/migrations:ro
+      - ./codes/backend/src/feedback.rs:/sources/codes/backend/src/feedback.rs:ro
 
 volumes:
   dbdata18:

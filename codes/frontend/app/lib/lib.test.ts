@@ -156,12 +156,12 @@ describe("messages for the answers of the backend", () => {
 
   it("states the honesty notes in both languages", () => {
     for (const lang of LANGS) {
-      const text = [t(lang, "limits.lexicon"), t(lang, "limits.gloss"), t(lang, "gloss.tip"), t(lang, "limits.final")].join(" ");
+      const text = [t(lang, "disclaimer.data.lexicon"), t(lang, "disclaimer.claims.gloss"), t(lang, "gloss.tip"), t(lang, "disclaimer.claims.final")].join(" ");
       expect(text.length).toBeGreaterThan(200);
     }
     expect(t("en", "gloss.tip")).toContain("machine translation of the Dutch headword");
     expect(t("id", "gloss.tip")).toContain("Terjemahan mesin dari lema Belanda");
-    expect(t("en", "limits.final")).toContain("glottal");
-    expect(t("id", "limits.final")).toContain("hentian glotal");
+    expect(t("en", "disclaimer.claims.final")).toContain("glottal");
+    expect(t("id", "disclaimer.claims.final")).toContain("hentian glotal");
   });
 });
