@@ -33,6 +33,17 @@ No build argument is needed. `build_id` in `/api/health` is the short commit SHA
 
 Changes to build arguments or environment variables only take effect after a full rebuild (Deploy), not after Reload.
 
+Watch Paths (Provider tab, trigger On Push). The runtime image of `backrust` contains more than `codes/`, so the watch paths must list every file that `codes/backend/Dockerfile` copies into it:
+
+- `codes/backend/**`
+- `codes/engine/**`
+- `Cargo.toml`
+- `Cargo.lock`
+- `resources/lexicon/**`
+- `resources/manuscript/**`
+
+With only the first two, a commit that changes only the page file or the lexicon is not deployed (seen on 2026-11-30: commit `9162191` changed only `resources/` and production kept the old boxes until a manual Deploy). `resources/lontara-letters/letters.csv` is copied only into the test stage, so it is not needed here. For `frontrouter` the Dockerfile copies only `codes/frontend/`, so `codes/frontend/**` is enough.
+
 Then deploy. The container runs migrations on start, then listens on 8080.
 
 ## 3. frontrouter (frontend)
