@@ -13,6 +13,7 @@ pub mod letters;
 pub mod lexicon;
 pub mod lontara;
 pub mod mapping;
+pub mod modern;
 mod segment;
 pub mod types;
 
@@ -28,6 +29,7 @@ pub use evidence::{
 pub use lexicon::{DerivedReading, MAX_OUTCOMES, derive_reading};
 pub use lontara::{LontaraSyllable, MAX_SYLLABLES, parse_word, split_words};
 pub use mapping::{MappingTable, Position, RuleStatus};
+pub use modern::{Modern, ModernError, ModernRule, ModernStep, ModernTable, to_modern};
 pub use types::{
     Alternative, AlternativeSource, EncodeResult, Omitted, OmittedKind, OutOfScopeReason, SymbolKind, SyllableOut, Tier,
 };
