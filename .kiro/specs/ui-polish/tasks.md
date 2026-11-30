@@ -8,25 +8,25 @@ Order matters. Screenshots "before" are taken first, from production, before any
   - [x] 1.3 Read the UNESCO page again, copy the exact passage, URL and date into `docs/disclaimer-sources.md`. _Requirements: 2.1_
   - [x] 1.4 Write the contrast test (tokens parsed from `app.css`) and run it on the current colors. Report the lowest pairs. _Requirements: 7.3_
 
-- [ ] 2. Romanization note (bug)
-  - [ ] 2.1 Engine: `roman` and `roman_unconfirmed` in the letter data, test over all 145 rows; `roman_draft` and the CSV equality test unchanged. _Requirements: 8.3_
-  - [ ] 2.2 Backend API: the two fields in each syllable, test that no `roman` contains "(". _Requirements: 8.4_
-  - [ ] 2.3 Frontend: show `roman`, the unconfirmed sentence in the tier explanation (EN and ID), test with a `ke (to confirm)` fixture in both languages. _Requirements: 8.1, 8.2, 8.5_
+- [x] 2. Romanization note (bug)
+  - [x] 2.1 Engine: `roman` and `roman_unconfirmed` in the letter data, test over all 145 rows; `roman_draft` and the CSV equality test unchanged. _Requirements: 8.3_
+  - [x] 2.2 Backend API: the two fields in each syllable, test that no `roman` contains "(". _Requirements: 8.4_
+  - [x] 2.3 Frontend: show `roman`, the unconfirmed sentence in the tier explanation (EN and ID), test with a `ke (to confirm)` fixture in both languages. _Requirements: 8.1, 8.2, 8.5_
 
-- [ ] 3. Home page and status dialog
-  - [ ] 3.1 Copy the logo to `codes/frontend/public/logo/`, hash test against `assets/logo`. _Requirements: 1.2, 1.6_
-  - [ ] 3.2 Home layout, bare header on the home page only, claim and source line, two buttons, keys in EN and ID, number test over the home keys. _Requirements: 1, 2.2, 2.3_
-  - [ ] 3.3 `StatusDialog` with `HealthPanel`, footer button "Status", focus trap, Escape, close button, focus back. Tests. _Requirements: 3_
+- [x] 3. Home page and status dialog
+  - [x] 3.1 Copy the logo to `codes/frontend/public/logo/`, hash test against `assets/logo`. _Requirements: 1.2, 1.6_
+  - [x] 3.2 Home layout, bare header on the home page only, claim and source line, two buttons, keys in EN and ID, number test over the home keys. _Requirements: 1, 2.2, 2.3_
+  - [x] 3.3 `StatusDialog` with `HealthPanel`, footer button "Status", focus trap, Escape, close button, focus back. Tests. _Requirements: 3_
 
-- [ ] 4. Translator page
-  - [ ] 4.1 Tokens `--hairline`, remove the thick lines, notice dot. _Requirements: 4_
-  - [ ] 4.2 `TierIcon` (hover, focus, tap, aria-label), `inheritedTier`, once per card, exhaustive test of the combinations. _Requirements: 5_
-  - [ ] 4.3 Merge the (i) icons per the plan of design 6, test that every removed text has a place. _Requirements: 6_
-  - [ ] 4.4 Type classes of design 7 and the components switched to them. _Requirements: 7.1, 7.2_
-  - [ ] 4.5 Contrast test passes for every pair. _Requirements: 7.3_
+- [x] 4. Translator page
+  - [x] 4.1 Tokens `--hairline`, remove the thick lines, notice dot. _Requirements: 4_
+  - [x] 4.2 `TierIcon` (hover, focus, tap, aria-label), `inheritedTier`, once per card, exhaustive test of the combinations. _Requirements: 5_
+  - [x] 4.3 Merge the (i) icons per the plan of design 6, test that every removed text has a place. _Requirements: 6_
+  - [x] 4.4 Type classes of design 7 and the components switched to them. _Requirements: 7.1, 7.2_
+  - [x] 4.5 Contrast test passes for every pair. _Requirements: 7.3_
 
 - [ ] 5. Checks and release
-  - [ ] 5.1 All tests in Docker. List every changed old test and why. _Requirements: 9.3_
-  - [ ] 5.2 Real-browser checks locally, "after" screenshots, look at them. _Requirements: 7.4, 9.2_
+  - [x] 5.1 All tests in Docker. List every changed old test and why. _Requirements: 9.3_
+  - [x] 5.2 Real-browser checks locally, "after" screenshots, look at them. _Requirements: 7.4, 9.2_
   - [ ] 5.3 Em dash scan, push, deploy proof (new string in the bundle), the checks again on production, "after" screenshots from production. _Requirements: 9.2, 9.5_
   - **Gate: stop and report with the before and after screenshots.**

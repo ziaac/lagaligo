@@ -19,7 +19,10 @@ function foreignMessages(pageLang, text) {
   const other = pageLang === "en" ? id : en;
   const hits = [];
   for (const [key, template] of Object.entries(other)) {
-    if (template.length < 12 || own[key] === template) continue;
+    // A template with little fixed text (such as "{count} of {max}") matches ordinary words and names ("Memory of the
+    // World" is the same in both languages), so only templates with at least 8 fixed characters are compared.
+    const fixed = template.replace(/\{\w+\}/g, "").trim().length;
+    if (template.length < 12 || fixed < 8 || own[key] === template) continue;
     const pattern = new RegExp(escape(template).replace(/\\\{\w+\\\}/g, ".+?"));
     if (pattern.test(text)) hits.push(key);
   }
@@ -33,7 +36,8 @@ const shots = [
   { name: "id-decode", url: `/id/translate?mode=lontara&text=${encodeURIComponent(LONTARA_AAL)}`, wait: ".candidate-list" },
   { name: "en-encode", url: `/en/translate?mode=latin&text=${encodeURIComponent("l\u00ea\u00f1ro\u00f1g g\u00e2m\u0303p\u00e5 fa")}`, wait: ".result-card" },
   { name: "id-fixed", url: `/id/translate?mode=lontara&text=${encodeURIComponent("\u1a00\u1a17\u1a08\u1a17 \u1a0b\u1a1a")}`, wait: ".result-card" },
-  { name: "en-home", url: "/en", wait: ".facts" },
+  { name: "en-home", url: "/en", wait: ".home-actions" },
+  { name: "id-home", url: "/id", wait: ".home-actions" },
   { name: "en-disclaimer", url: "/en/disclaimer", wait: ".doc-citation" },
   { name: "id-disclaimer", url: "/id/disclaimer", wait: ".doc-citation" },
   { name: "en-privacy", url: "/en/privacy", wait: ".doc-section" },
@@ -73,11 +77,11 @@ for (const { name, url, wait } of shots) {
   const page = await browser.newPage({ viewport: { width: 1100, height: 700 } });
   await page.goto(`${BASE}/en/translate?mode=lontara&text=${encodeURIComponent(LONTARA_AAL)}`, { waitUntil: "networkidle" });
   await page.waitForSelector(".candidate-list");
-  await page.locator(".tier .info-tip-button").first().hover();
+  await page.locator(".tier-icon-button").first().hover();
   await page.screenshot({ path: `${OUT}/en-tooltip.png` });
   console.log("shot en-tooltip");
   // does the tooltip stay inside the page?
-  const box = await page.locator(".tier .info-tip-body").first().boundingBox();
+  const box = await page.locator(".tier-icon-body").first().boundingBox();
   console.log("tooltip box", JSON.stringify(box));
   await page.close();
 }
