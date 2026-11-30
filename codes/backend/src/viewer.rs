@@ -75,6 +75,17 @@ pub async fn text_handler(State(state): State<AppState>, Path(page_id): Path<Str
     }
 }
 
+/// The verses of the edition as stored. Nothing is translated or changed. When the file is absent or broken the answer
+/// is 503 `verses_unavailable`, never half of the verses.
+pub async fn verses_handler(State(state): State<AppState>, Path(page_id): Path<String>) -> Response {
+    match find(&state, &page_id) {
+        Ok(loaded) => match &loaded.verses {
+            crate::verses::VersesState::Valid(verses) => Json(json!({ "verses": verses.as_ref() })).into_response(),
+            _ => error_with_status(StatusCode::SERVICE_UNAVAILABLE, "verses_unavailable"),
+        },
+        Err(response) => response,
+    }
+}
 pub async fn image_handler(State(state): State<AppState>, Path(page_id): Path<String>, request_headers: HeaderMap) -> Response {
     let loaded = match find(&state, &page_id) {
         Ok(page) => page,

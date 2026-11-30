@@ -5,6 +5,7 @@ use std::path::Path;
 use std::process::ExitCode;
 
 use lagaligo_backend::manuscript::{self, LoadResult, WordKind};
+use lagaligo_backend::verses::VersesState;
 
 fn main() -> ExitCode {
     let Some(folder) = std::env::args().nth(1) else {
@@ -44,7 +45,23 @@ fn main() -> ExitCode {
             for warning in &loaded.warnings {
                 println!("  {warning}");
             }
-            ExitCode::SUCCESS
+            match &loaded.verses {
+                VersesState::Valid(v) => {
+                    println!("OK: verses of {}: {} verses, title on line {}", v.page_id, v.verses.len(), v.title.line);
+                    ExitCode::SUCCESS
+                }
+                VersesState::Absent => {
+                    println!("WARNING: no verses file next to the Page file");
+                    ExitCode::SUCCESS
+                }
+                VersesState::Invalid(problems) => {
+                    println!("INVALID verses file: {} problem(s)", problems.len());
+                    for problem in problems {
+                        println!("  {problem}");
+                    }
+                    ExitCode::from(1)
+                }
+            }
         }
     }
 }

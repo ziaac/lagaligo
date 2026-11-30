@@ -54,7 +54,7 @@ COPY --from=buildid /build_id_out /app/build_id
 # The lexicon (prepared material, read only). The import is safe to run again, so it runs at every start.
 COPY resources/lexicon/lexicon.jsonl /app/data/lexicon.jsonl
 # The demo page and its image (supplied by the owner). The backend validates them at start.
-COPY resources/manuscript/page-001.json resources/manuscript/page-001.jpg /app/data/manuscript/
+COPY resources/manuscript/page-001.json resources/manuscript/page-001.verses.json resources/manuscript/page-001.jpg /app/data/manuscript/
 # Optional override. Normally empty: the backend then reads /app/build_id (written above).
 ARG BUILD_ID=
 ENV BUILD_ID=${BUILD_ID} PORT=8080 LEXICON_AUTO_IMPORT=true MANUSCRIPT_DIR=/app/data/manuscript

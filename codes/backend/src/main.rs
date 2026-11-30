@@ -160,6 +160,16 @@ fn log_manuscript(result: &LoadResult) {
             for warning in &loaded.warnings {
                 tracing::warn!(problem = %warning, "manuscript page warning");
             }
+            match &loaded.verses {
+                lagaligo_backend::verses::VersesState::Valid(v) => tracing::info!(verses = v.verses.len(), "verses of the edition loaded"),
+                lagaligo_backend::verses::VersesState::Absent => tracing::warn!("no verses file, the manuscript page shows no edition translation"),
+                lagaligo_backend::verses::VersesState::Invalid(problems) => {
+                    for problem in problems {
+                        tracing::error!(problem = %problem, "verses file is invalid");
+                    }
+                    tracing::error!(count = problems.len(), "verses file is invalid, the verses are off");
+                }
+            }
         }
         LoadResult::Absent { reason } => tracing::warn!(reason = %reason, "no manuscript page, the viewer is unavailable"),
         LoadResult::Invalid(problems) => {

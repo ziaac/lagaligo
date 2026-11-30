@@ -6,6 +6,7 @@ pub mod import;
 pub mod lexicon;
 pub mod manuscript;
 pub mod marker;
+pub mod verses;
 pub mod viewer;
 
 use axum::{
@@ -108,6 +109,7 @@ pub fn router(state: AppState) -> Router {
         .route("/api/manuscript/pages/{page_id}", get(viewer::page_handler))
         .route("/api/manuscript/pages/{page_id}/image", get(viewer::image_handler))
         .route("/api/manuscript/pages/{page_id}/text", get(viewer::text_handler))
+        .route("/api/manuscript/pages/{page_id}/verses", get(viewer::verses_handler))
         .with_state(state)
 }
 

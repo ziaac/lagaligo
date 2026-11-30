@@ -852,6 +852,8 @@ pub struct LoadedPage {
     pub image_bytes: Vec<u8>,
     pub image_sha256: String,
     pub warnings: Vec<Problem>,
+    /// The verses of the edition next to the page. Their problems never stop the page.
+    pub verses: crate::verses::VersesState,
 }
 
 impl LoadedPage {
@@ -927,6 +929,8 @@ pub fn load(dir: &Path) -> LoadResult {
         .filter_map(Result::ok)
         .map(|entry| entry.path())
         .filter(|path| path.extension().is_some_and(|ext| ext == "json"))
+        // The verses file lies next to the Page file and is not a Page file.
+        .filter(|path| !path.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.ends_with(crate::verses::SUFFIX)))
         .collect();
     files.sort();
     let file = match files.as_slice() {
@@ -952,5 +956,6 @@ pub fn load(dir: &Path) -> LoadResult {
         Err(error) => return LoadResult::Invalid(vec![fatal("image.file", "unreadable_file", format!("{}: {error}", image_path.display()))]),
     };
     let image_sha256 = Sha256::digest(&image_bytes).iter().map(|byte| format!("{byte:02x}")).collect();
-    LoadResult::Valid(Box::new(LoadedPage { page, image_path, image_bytes, image_sha256, warnings: problems }))
+    let verses = crate::verses::load(dir, &file, &page);
+    LoadResult::Valid(Box::new(LoadedPage { page, image_path, image_bytes, image_sha256, warnings: problems, verses }))
 }

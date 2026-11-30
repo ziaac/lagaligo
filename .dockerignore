@@ -40,3 +40,4 @@ resources/lontara-letters/*
 resources/manuscript/*
 !resources/manuscript/page-001.json
 !resources/manuscript/page-001.jpg
+!resources/manuscript/page-001.verses.json
