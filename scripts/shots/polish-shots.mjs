@@ -7,9 +7,12 @@ const BASE = process.env.BASE ?? "http://host.docker.internal:3000";
 const TAG = process.env.TAG ?? "after";
 const DECODE = encodeURIComponent("\u1a12\u1a19\u1a0b\u1a1a");
 const ENCODE = encodeURIComponent("l\u00ea\u00f1ro\u00f1g");
+// The example of the owner for the second revision: LA+E, NA+AE, RA+O.
+const USER = encodeURIComponent("\u1a12\u1a19\u1a0a\u1a1b\u1a11\u1a1a");
 const pages = [
   { name: "home", path: "", wait: "main" },
   { name: "decode", path: `/translate?mode=lontara&text=${DECODE}`, wait: ".candidate-list" },
+  { name: "decode-user", path: `/translate?mode=lontara&text=${USER}`, wait: ".result-card" },
   { name: "encode", path: `/translate?mode=latin&text=${ENCODE}`, wait: ".result-card" },
 ];
 const browser = await chromium.launch();
@@ -25,6 +28,9 @@ for (const width of [1100, 390]) {
       const info = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
         infoTips: document.querySelectorAll(".result-card .info-tip-button").length,
+        readings: document.querySelectorAll(".result-card .candidate, .result-card .reading").length,
+        cards: document.querySelectorAll(".result-card, .candidate, .evidence-card").length,
+        uppercase: [...document.querySelectorAll(".result-card *")].filter((e) => getComputedStyle(e).textTransform === "uppercase").length,
         tierNames: document.querySelectorAll(".result-card .tier-name").length,
         tierMarks: document.querySelectorAll(".result-card [data-tier]").length,
         toConfirm: document.body.innerText.includes("(to confirm)"),

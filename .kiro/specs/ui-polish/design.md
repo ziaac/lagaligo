@@ -76,7 +76,7 @@ A test renders one decoded word with evidence (fixture from the API tests) and c
 | `.t-latin` | Latin reading | 600 weight, monospace kept for candidate readings so diacritics align |
 | `.t-gloss` | gloss | italic |
 | `.t-detail` | headword, page, strength, how read | 0.85 rem, `--muted` |
-| `.t-label` | section label | 0.75 rem, `--muted`, uppercase with 0.06 em letter spacing (small caps are not in the system font stack on every platform) |
+| `.t-label` | section label | 0.8 rem, `--muted`, sentence case (revised 2026-11-30: no uppercase, no letter spacing) |
 
 Components switch to these classes. The old classes (`.lontara-large`, `.candidate-latin`, `.latin-chip`, `.field-label`, `.block-title`) are kept only where another page still uses them, and their rules point to the same values, so there is one source per kind.
 
@@ -98,4 +98,38 @@ Contrast test: a small function computes the WCAG relative luminance contrast fo
 
 1. The sentence follows UNESCO ("may be considered the most voluminous"), not "one of the longest". Is that wording acceptable, and is UNESCO the source you want, or do you have another one?
 2. The logo with the name (`la-galigo-logo.svg`) or the mark only (`la-galigo-mark.svg`) in the centre?
-3. Section labels in uppercase with letter spacing (proposed, because small caps are not available in every system font), or real small caps?
+3. Section labels: the owner first chose uppercase with letter spacing. On 2026-11-30 the owner revised this: sentence case, small and muted (see section 12).
+
+## 12. Revision of 2026-11-30: readings as dictionary entries
+
+Layout of one decoded word (EN, the example ᨒᨙᨋᨚ):
+
+```
+ Word 1   ᨒᨙᨋᨚ  (icon)
+ Letter by letter (i)
+   ᨒᨙ le (icon) · ᨋᨚ nro
+ Possible readings (i)
+ ─────────────────────────────────────────────
+ 1. lênrông (icon)  eel; kinds of fish
+    final ng not written · lexicon evidence 5
+    Matthes 1874: Aal, p. 914 · Soorten van visch, p. 1094
+ ─────────────────────────────────────────────
+ 2. lônrông (icon)  young
+    The Lontara you entered is one of several outcomes of this spelling, not the best-supported one.
+    final ng not written · lexicon evidence 4
+    Matthes 1874: Jong, p. 983
+ ─────────────────────────────────────────────
+ 3. lênrô (icon)
+    fixed rule, no evidence
+```
+
+- One card per word (`.result-card`). A reading is a list item (`li.reading`) with a 1 px `--hairline` top line and no background. `EvidenceCard` is no longer shown. The component file stays only if the viewer needs it; otherwise it is deleted.
+- Glosses: from the entries of the evidence, in the selected language (`pickGloss`), distinct, joined by "; ". A gloss in the other language gets its label in brackets, an uncertain gloss gets "(uncertain)". When no entry has a gloss, the muted italic text "No gloss in the lexicon" stays, so that nothing looks missing. The note that a gloss is a machine translation of the Dutch headword is in the (i) of "Possible readings" and on the Disclaimer page.
+- Line 2: `omitted` of the candidate as text with a new key per kind ("final {text} not written", "doubled {text} not written", "nasal {text} not written", "{text} not written", with "before syllable {n}" appended when the omission has a place), then the strength ("lexicon evidence {n}" or "fixed rule, no evidence"). Segments are joined by " · ".
+- Reference line: `Matthes 1874:` then, for each evidence entry, "headword, p. page". When the spelling of the lexicon (`latin_raw`) differs from the reading, it follows the headword in brackets. When the stored Lontara differs from the text of the user, it follows after a comma. A Dutch note of the entry follows in brackets.
+- Tooltip of the tier icon of a reading: the tier name and explanation, then one sentence per group of entries with the same status, confidence and weight ("2 entries: two models agreed, Latin confidence high, weight 4."), then "Read by models from the scan. Not audited by a person."
+- The tooltip of the (i) on "Possible readings": the order paragraph (fixed rule or evidence first), the explanation of the readings, the note on glosses, the explanation of strength, and the note on omitted consonants.
+- "Letter by letter": `ul.letters-line` of inline items, each `LontaraText` plus a `.t-detail` Latin, separated by " · ", with `TierIcon` only when `inheritedTier` gives a tier or the romanization is unconfirmed.
+- Tooltips: `.info-tip-body` and `.tier-icon-body` get `max-width: min(24rem, 80vw)`, normal case, normal letter spacing. On a narrow screen they stay the bottom sheet.
+- CSS: the rules `.candidate`, `.candidate-head`, `.candidate-rank`, `.evidence-*`, `.gloss*` and `.reason-dot` are removed and replaced by `.reading*`. A test reads `app.css` and fails when it has `text-transform` or `letter-spacing`.
+- The viewer menu uses the same `CandidateRow`, so it gets the same entries.

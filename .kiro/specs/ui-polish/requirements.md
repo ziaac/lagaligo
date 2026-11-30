@@ -46,7 +46,7 @@ Out of scope here, on purpose: syllable audio (no audio in the app yet) and the 
 
 1. ON the translator page, THE tier SHALL be shown with the tier icon instead of a badge with its name.
 2. THE icon SHALL show the tier name and its explanation on hover, on keyboard focus, and on a tap on a touch screen. THE icon SHALL have an accessible name with the tier name and its explanation in the selected language.
-3. WHEN every item inside a card has the same tier as the card, THE tier SHALL be shown once, on the card head. WHEN an item has another tier, THAT item SHALL show its own icon. A test SHALL prove that no item with a different tier loses its icon.
+3. WHEN every letter of a word has the same tier as the word, THE tier SHALL be shown once, on the card head. WHEN a letter has another tier (or a note, such as an unconfirmed romanization), THAT letter SHALL show its own icon. A test SHALL prove that no letter with a different tier loses its icon. (Revised by Requirement 10: every reading shows its icon, because the icon carries how its evidence was read.)
 4. THE tier shown SHALL be the tier received from the API. THE frontend SHALL NOT compute or raise a tier.
 5. THE manuscript page SHALL keep its current markers (out of scope for this spec), and THE same icon component SHALL be used on both pages.
 
@@ -63,7 +63,7 @@ Out of scope here, on purpose: syllable audio (no audio in the app yet) and the 
    - Latin reading: bold;
    - gloss: italic;
    - details (Dutch headword, printed page, evidence strength, how it was read): small and muted;
-   - section labels: small, muted, small caps or letter spaced.
+   - section labels and small headings: small, muted, in sentence case. No uppercase and no letter spacing, anywhere in the CSS (revision of 2026-11-30, see Requirement 10).
 2. THE styles SHALL be defined once in CSS as named classes and reused. No component SHALL set its own font size for these kinds.
 3. TEXT contrast SHALL meet WCAG 2.2 AA (4.5:1 for normal text, 3:1 for large text) against its background, also for muted text. Lines MAY have low contrast, text SHALL NOT. A test SHALL compute the contrast of every text color token against every background token it is used on.
 4. Screenshots before and after SHALL be taken of the same pages in both languages, at 1100 px and 390 px, and shown to the owner.
@@ -83,3 +83,22 @@ Out of scope here, on purpose: syllable audio (no audio in the app yet) and the 
 3. ALL existing tests SHALL stay green. Tests that check removed elements SHALL be changed only to check the new form of the same information, and each such change SHALL be named in the report.
 4. No em dash. No literal UI text in components (lint rule). No browser-native dialog.
 5. THE deploy SHALL be proven as before: a new string in the served bundle, the real pages checked on production.
+
+## Requirement 10: Readings as dictionary entries (revision of 2026-11-30)
+
+The owner found uppercase letter spacing unattractive (the error was in the approval of the earlier decision, not in the work). This requirement replaces the label decision of Requirement 7.1 and reshapes the readings.
+
+1. NO rule in `app.css` SHALL use `text-transform: uppercase` or `letter-spacing`. Labels, small headings and tooltips SHALL be written in sentence case. Labels SHALL be small and muted. A test SHALL read the CSS and fail on either property.
+2. EACH reading SHALL be written like a dictionary entry, on as few lines as possible, with labels and values told apart by style and not by separate lines:
+   - Line 1: the number and the reading in bold ("1. lênrông"), the tier icon, then the glosses in italics, separated by semicolons when there is more than one ("eel; kinds of fish"). A gloss in the other language keeps its label, and an uncertain gloss keeps its mark.
+   - Line 2, small and muted: the letters that Lontara does not write ("final ng not written") and the strength of the evidence ("lexicon evidence 5"), separated by a middle dot. A reading without evidence says "fixed rule, no evidence" there.
+   - The sentence "The Lontara you entered is one of several outcomes of this spelling, not the best-supported one." stays, on one line, small, italic and muted, when it applies.
+   - Last line, small and muted, in the style of a reference: "Matthes 1874: Aal, p. 914 · Soorten van visch, p. 1094". The Dutch headword and the printed page SHALL appear only here.
+   - The spelling of the lexicon (for example lêñroñg) SHALL appear only when it differs from the reading, and then only in the reference line. The Lontara of the lexicon SHALL appear only when it differs from the text that the user typed, and then only in the reference line.
+   - How the Lontara of each entry was read, the Latin confidence and the weight SHALL move to the tooltip of the tier icon of the reading, in plain sentences. Nothing of this information SHALL be lost.
+3. A WORD SHALL be one card. Its readings SHALL be a list separated by a 1 px hairline of low contrast, with no card inside the card (no background and no border on a reading, no card for an evidence entry).
+4. "Letter by letter" SHALL be one compact line: the Lontara of each letter followed by its Latin in small type, for example "ᨒᨙ le · ᨋᨚ nro", with the tier icon of a letter only when its tier differs from the word (or it has a note).
+5. THE paragraph that explains the order of the readings SHALL move into the tooltip of the (i) on the heading "Possible readings". THE line "All N readings are shown." SHALL be removed. WHEN the list was cut by the cap, a short line "Showing N of M readings" SHALL stay, because a cut must never be silent. Each reading in a fixed-rule order says "fixed rule, no evidence" on its line 2, so the fact stays visible at the reading.
+6. TOOLTIPS SHALL be plain sentences, with no spaced capitals, and with a maximum width of 24 rem (it wraps and stays inside the screen at 390 px).
+7. `cap_tier` stays the only place that decides a marker tier. The tier of every reading, letter and word is shown as received. No information is lost, it only moves.
+8. ALL texts in EN and ID, no sideways scroll at 390 px, all tests green, and screenshots before and after for the example ᨒᨙᨊᨛᨑᨚ (mode Lontara) in both languages.

@@ -30,3 +30,12 @@ Order matters. Screenshots "before" are taken first, from production, before any
   - [x] 5.2 Real-browser checks locally, "after" screenshots, look at them. _Requirements: 7.4, 9.2_
   - [ ] 5.3 Em dash scan, push, deploy proof (new string in the bundle), the checks again on production, "after" screenshots from production. _Requirements: 9.2, 9.5_
   - **Gate: stop and report with the before and after screenshots.**
+
+- [ ] 6. Revision of 2026-11-30: readings as dictionary entries (Requirement 10)
+  - [ ] 6.1 "Before" screenshots of the example ᨒᨙᨊᨛᨑᨚ and ᨒᨙᨋᨚ (tag `rev-before`, EN and ID, 1100 and 390 px). _Requirements: 10.8_
+  - [ ] 6.2 Remove `text-transform` and `letter-spacing` from `app.css`; test that fails on either. _Requirements: 10.1_
+  - [ ] 6.3 `CandidateRow` as a dictionary entry (lines 1, 2, via-alternative sentence, reference line), the keys in EN and ID, tooltip sentences of the tier icon. Tests for each rule of 10.2. _Requirements: 10.2, 10.7_
+  - [ ] 6.4 One card per word, readings with hairlines, no `EvidenceCard`; the compact "Letter by letter" line; the order paragraph into the (i); remove "All N readings are shown". _Requirements: 10.3, 10.4, 10.5_
+  - [ ] 6.5 Tooltip width and case; real-browser checks changed to the new structure; "after" screenshots (tag `rev-after`). _Requirements: 10.6, 10.8_
+  - [ ] 6.6 All tests, list of changed old tests, push, deploy proof, the checks on production. _Requirements: 10.8_
+  - **Gate: stop and report with the before and after screenshots.**
