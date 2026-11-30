@@ -107,6 +107,7 @@ pub fn router(state: AppState) -> Router {
         .route("/api/manuscript", get(viewer::index_handler))
         .route("/api/manuscript/pages/{page_id}", get(viewer::page_handler))
         .route("/api/manuscript/pages/{page_id}/image", get(viewer::image_handler))
+        .route("/api/manuscript/pages/{page_id}/text", get(viewer::text_handler))
         .with_state(state)
 }
 

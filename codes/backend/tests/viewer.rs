@@ -310,6 +310,22 @@ async fn the_marker_reason_follows_the_status_of_the_page() {
     db.cleanup().await;
 }
 
+#[tokio::test]
+async fn the_text_endpoint_returns_the_stored_page_without_readings() {
+    let db = TestDb::with_fixture().await;
+    let dir = folder_with(&fixture("v2.json"));
+    let addr = db.serve_with_manuscript(&dir.0).await;
+    let (status, body) = get(&addr, "/api/manuscript/pages/fake-v2/text").await;
+    assert_eq!(status, 200);
+    let file = fixture("v2.json");
+    assert_eq!(body["page"]["lines"].as_array().unwrap().len(), file["lines"].as_array().unwrap().len());
+    assert!(!body.to_string().contains("\"reading\""), "no Engine reading in the text answer");
+    assert_eq!(body["page"]["lines"][0]["words"][2]["edition_latin"], "gaga");
+    let (status, body) = get(&addr, "/api/manuscript/pages/other/text").await;
+    assert_eq!((status, &body["error"]["code"]), (404, &json!("page_not_found")));
+    db.cleanup().await;
+}
+
 // ---------------------------------------------------------------- the image
 
 #[tokio::test]

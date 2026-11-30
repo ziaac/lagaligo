@@ -66,6 +66,15 @@ pub async fn page_handler(State(state): State<AppState>, Path(page_id): Path<Str
     Json(body).into_response()
 }
 
+/// The page as stored in the Page file, without any Engine reading. Cheap: nothing is decoded.
+/// The feedback form uses it to show the place that an entry refers to.
+pub async fn text_handler(State(state): State<AppState>, Path(page_id): Path<String>) -> Response {
+    match find(&state, &page_id) {
+        Ok(loaded) => Json(json!({ "page": loaded.page })).into_response(),
+        Err(response) => response,
+    }
+}
+
 pub async fn image_handler(State(state): State<AppState>, Path(page_id): Path<String>, request_headers: HeaderMap) -> Response {
     let loaded = match find(&state, &page_id) {
         Ok(page) => page,

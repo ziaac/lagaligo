@@ -142,6 +142,7 @@ At start, `manuscript::load(dir)` reads and validates the file, computes the SHA
 |---|---|
 | `/api/manuscript` | `{ "pages": [{ "page_id", "line_count", "word_count", "mark_count" }] }` or 503 `manuscript_absent` / `manuscript_invalid`. |
 | `/api/manuscript/pages/{page_id}` | The page as stored (metadata, `text_source`, lines, words) plus a `reading` summary on every word of kind `word` (3.3). 404 `page_not_found`. |
+| `/api/manuscript/pages/{page_id}/text` | The page as stored, without readings (nothing is decoded). Used by the feedback form to show the place an entry refers to. Added in Task 6. |
 | `/api/manuscript/pages/{page_id}/image` | The image bytes with the right `content-type`, `etag` (the SHA-256), and `cache-control: public, max-age=86400`. The Frontend uses `?v=<first 12 hex of the hash>`. |
 
 ### 3.3 Word reading summary and marker
