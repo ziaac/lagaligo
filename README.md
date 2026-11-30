@@ -4,15 +4,17 @@ Learn to read Lontara (the Bugis script) with the help of a deterministic orthog
 
 Live: https://lagaligo.zia.ac (English at `/en`, Indonesian at `/id`)
 
-Status: the orthography engine, the lexicon import, the API and the translator page are built and deployed. The manuscript viewer for one page of the Leiden manuscript NBG-Boeg 188 is the second spec and is not built yet.
+Status: both specs are built and deployed: the orthography engine with the translator, and the manuscript viewer for one page of the Leiden manuscript NBG-Boeg 188.
 
 ## What it does
 
 - Latin to Lontara: one Latin word (Matthes spelling) gives one Lontara string, the consonants that Lontara does not write, and the other outcomes that the data shows.
 - Lontara to Latin: one Lontara word gives several possible readings, because Lontara does not write final consonants or doubled consonants. Every reading is checked by the code. Readings supported by the Matthes lexicon come first, with the Dutch headword, the page and a gloss in English or Indonesian.
+- Manuscript viewer: one real page of NBG-Boeg 188. Each word carries a small marker of its level. A click (or Enter, or a tap) on a word, a phrase or a line shows the Lontara derived from the 2017 edition, the Latin of the edition as printed, and the readings of the engine. The derived text on the image is hidden at first, so the original hand is seen.
+- Reader feedback: a form without name or email, with the place on the page filled in when it comes from the viewer. Only a keyed hash of the address is kept, for 24 hours, for the rate limit.
 - Every result has a level: **proven**, **flagged** or **out of scope**. A word that the method cannot read is shown with its reason. Nothing is guessed, and no model decides a reading. Only the code does.
 
-![Architecture: browser, frontrouter, backrust with the engine, dbpg, and the lexicon file](assets/architecture.png)
+![Architecture: the browser calls frontrouter, which forwards the API to backrust; backrust holds the engine, decides the marker of each word in one function, reads the lexicon from dbpg and writes feedback there; the lexicon file is imported and the demo page file is validated at start](assets/architecture.png)
 
 ## What it does not claim
 
@@ -24,8 +26,10 @@ Status: the orthography engine, the lexicon import, the API and the translator p
 - Glosses are machine translations of the Dutch headword, not definitions of the Bugis word.
 - Without lexicon evidence the order of readings is a fixed rule, not a likelihood.
 - The tool reads words. It does not split unspaced text or read sentences.
+- The text of the demo page is the Latin of the 2017 edition, cut into lines by rule. Its Lontara is derived from that Latin by rule, and the word boxes are estimated shares of the line. No reader of Lontara has checked the text, the line cut or the boxes, so no word on the page is marked above flagged.
+- Three vision models were tested on reading this page and did not agree with each other, so no model reading is used.
 
-The same notes are shown on the translator page, in both languages. Known limits of the engine are in `docs/engine-known-limits.md`.
+The same notes, with their sources, are on the Disclaimer page (`/en/disclaimer`, `/id/disclaimer`), linked from the footer of every page. Known limits of the engine are in `docs/engine-known-limits.md`.
 
 ## Run locally
 
@@ -50,7 +54,8 @@ Longer property-based search: `docker compose --profile tools run --rm -e LAGALI
 
 Measurement report against the lexicon: `powershell -File scripts/measure.ps1` (writes `docs/engine-measurements.md`).
 
-Screenshots and a check for mixed languages in a real browser: `powershell -File scripts/shots/shoot.ps1`.
+Real-browser checks (Playwright in Docker, the stack running): `powershell -File scripts/shots/shoot.ps1` (screenshots, mixed languages, footer, 390 px), `scripts/shots/viewer-check.ps1` (keyboard, touch, menus, text switch), `scripts/shots/check-menus.ps1` (the menu of every word), `scripts/shots/privacy-check.ps1` (the Privacy page against what the form sends). Set `BASE=https://lagaligo.zia.ac` to check production. Only `shoot.ps1` with `SUBMIT_FEEDBACK=1` stores an entry.
+Page file: `powershell -File scripts/validate-manuscript.ps1`. Overlay of the word boxes on the page image: `powershell -File scripts/shots/overlay-boxes.ps1`.
 
 ## Results
 
@@ -60,15 +65,16 @@ Measured on the 13,994 readings with Lontara status agree and Latin confidence h
 - Lontara to Latin, the stored Latin at rank 1: 54.1 percent without lexicon evidence, 68.5 percent with evidence from other entries (leave-one-out). A word that may find itself gives 75.9 percent. That number is inflated and is not a result.
 
 These numbers use the same readings from which the mapping table was derived. They show consistency with the data, not accuracy on unseen words. The stored Lontara is the agreement of two models.
+- Demo page (`docs/viewer-measurements.md`): 218 words, 212 flagged and 6 out of scope, 0 proven. The order of the first reading rests on lexicon evidence for 117 words and on the fixed rule for 95. This is how the code classifies the words, not accuracy.
 
 ## Layout
 
 | Path | What |
 |---|---|
 | `codes/engine` | Pure Rust library: letters, mapping table, `encode`, `decode`, evidence ranking, property-based tests |
-| `codes/backend` | Rust service `backrust`: API, PostgreSQL schema, lexicon import |
-| `codes/frontend` | React Router app `frontrouter`: translator, two languages |
-| `resources/` | Prepared materials, read only (lexicon, letter table, audio, glyphs, font) |
+| `codes/backend` | Rust service `backrust`: API, PostgreSQL schema, lexicon import, page validator, markers, feedback |
+| `codes/frontend` | React Router app `frontrouter`: viewer, translator, disclaimer, privacy and feedback pages, two languages |
+| `resources/` | Prepared materials, read only (lexicon, letter table, audio, glyphs, font, demo page and its image) |
 | `scripts/` | Test, measurement and screenshot scripts, and the scripts that prepared the data |
 | `docs/` | Mapping study, measurements, known limits, versions, deploy proof, data documents |
 | `.kiro/` | Steering and the specs |
@@ -77,7 +83,7 @@ Deployment: Dokploy project `lagaligo`, one Dockerfile per service (`docs/dokplo
 
 ## Data and disclosure
 
-The materials in `resources/` (the lexicon, the letter table, the syllable audio and the glyph images) were prepared before the app was built, outside Kiro, with another coding assistant. They are used as they are and are not changed by the app. How they were made is in `docs/data/`.
+The materials in `resources/` (the lexicon, the letter table, the syllable audio, the glyph images, and the demo page file with its image) were prepared outside Kiro, with another coding assistant. They are used as they are and are not changed by the app. How they were made is in `docs/data/`.
 
 A Code Assistant was used for development acceleration and debugging.
 
