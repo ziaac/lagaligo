@@ -18,9 +18,14 @@ function Header({ lang }: { lang: "en" | "id" }) {
   const { pathname, search, hash } = useLocation();
   return (
     <header className="site-header">
-      <Link to={`/${lang}`} className="site-name">
-        {t("site.name")}
-      </Link>
+      {/* The home page shows the logo in its centre, so its header has no name. */}
+      {pathname.replace(/\/$/, "") === `/${lang}` ? (
+        <span />
+      ) : (
+        <Link to={`/${lang}`} className="site-name">
+          {t("site.name")}
+        </Link>
+      )}
       <LanguageSwitch current={lang} pathname={pathname} search={search} hash={hash} />
     </header>
   );

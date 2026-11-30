@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { InfoTip } from "~/components/InfoTip";
 import { SkeletonRows } from "~/components/Skeleton";
 import { useT } from "~/i18n/context";
 
@@ -11,6 +10,7 @@ type Health = {
   schema_version: string | null;
   db: string;
   lexicon?: { entries: number; readings: number } | null;
+  manuscript?: { status: string; page_id: string | null };
 };
 
 type State = { kind: "loading" } | { kind: "done"; health: Health } | { kind: "error" };
@@ -37,10 +37,7 @@ export function HealthPanel() {
   }, []);
 
   return (
-    <section className="panel" aria-live="polite">
-      <h2>
-        {t("status.title")} <InfoTip text={t("status.tip")} />
-      </h2>
+    <div className="health" aria-live="polite">
       {state.kind === "loading" && <SkeletonRows rows={5} />}
       {state.kind === "error" && <p className="status status-bad">{t("status.error")}</p>}
       {state.kind === "done" && (
@@ -65,9 +62,15 @@ export function HealthPanel() {
             </dd>
             <dt>{t("status.field.database")}</dt>
             <dd>{state.health.db === "ok" ? t("status.value.db_ok") : t("status.value.db_down")}</dd>
+            <dt>{t("status.field.manuscript")}</dt>
+            <dd>
+              {state.health.manuscript?.status === "ok"
+                ? t("status.value.manuscript_ok", { page: state.health.manuscript.page_id ?? "" })
+                : t("status.value.manuscript_down", { status: state.health.manuscript?.status ?? t("status.value.none") })}
+            </dd>
           </dl>
         </>
       )}
-    </section>
+    </div>
   );
 }
