@@ -167,7 +167,7 @@
   "disclaimer.data.lexicon": "Leksikon: 8.598 entri dan 18.760 bacaan dari pindaian kamus B. F. Matthes tahun 1874, dibaca oleh model visi. Dua model membaca teks Latin tiap entri dan model ketiga menyelesaikan ketidaksepakatan. Lontara dibaca oleh dua model dalam putaran terpisah.",
   "disclaimer.data.letters": "Tabel huruf: 145 baris yang disusun dari blok Unicode U+1A00 sampai U+1A1F. Gambar huruf adalah bentuk fon, bukan bentuk tulisan asli.",
   "disclaimer.data.audio": "Audio suku kata: direkam oleh penulis proyek.",
-  "disclaimer.data.prepared": "Bahan-bahan ini disiapkan sebelum aplikasi dibuat, di luar Kiro, dengan asisten pemrograman lain.",
+  "disclaimer.data.prepared": "Bahan-bahan ini disiapkan di luar Kiro, dengan asisten pemrograman lain.",
   "disclaimer.unvalidated.title": "Yang belum divalidasi",
   "disclaimer.unvalidated.audit": "Belum ada manusia yang mengaudit data mana pun. Kesepakatan antar model bukanlah akurasi: dua model bisa salah di tempat yang sama.",
   "disclaimer.unvalidated.page": "Teks halaman, pemotongan baris, dan Lontara turunan belum diperiksa pembaca Lontara.",

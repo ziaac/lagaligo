@@ -167,7 +167,7 @@
   "disclaimer.data.lexicon": "Lexicon: 8,598 entries and 18,760 readings from the scanned 1874 dictionary of B. F. Matthes, read by vision models. Two models read the Latin of each entry and a third settled disagreements. The Lontara was read by two models in a separate pass.",
   "disclaimer.data.letters": "Letter table: 145 rows built from the Unicode block U+1A00 to U+1A1F. The letter images are font shapes, not the shapes of the original hand.",
   "disclaimer.data.audio": "Syllable audio: recorded by the project author.",
-  "disclaimer.data.prepared": "These materials were prepared before the app was built, outside Kiro, with another coding assistant.",
+  "disclaimer.data.prepared": "These materials were prepared outside Kiro, with another coding assistant.",
   "disclaimer.unvalidated.title": "What is not validated",
   "disclaimer.unvalidated.audit": "No person has audited any of the data. Agreement between models is not accuracy: two models can be wrong in the same place.",
   "disclaimer.unvalidated.page": "The page text, the cut into lines, and the derived Lontara have not been checked by a reader of Lontara.",

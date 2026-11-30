@@ -18,7 +18,7 @@ Each statement of `/:lang/disclaimer` (keys `disclaimer.*` in `codes/frontend/ap
 | `disclaimer.data.letters` | `resources/README.md` | Built from the Unicode block U+1A00 to U+1A1F. |
 | `disclaimer.data.letters` | `resources/README.md` | These are font shapes, not the shapes of the printed or handwritten originals. |
 | `disclaimer.data.audio` | `resources/README.md` | Recorded by the project author |
-| `disclaimer.data.prepared` | `README.md` | were prepared before the app was built, outside Kiro, with another coding assistant. |
+| `disclaimer.data.prepared` | `README.md` | were prepared outside Kiro, with another coding assistant. |
 | `disclaimer.unvalidated.audit` | `resources/README.md` | Agreement between models is not accuracy. Two models can be wrong in the same place. **No human audit has measured accuracy yet.** |
 | `disclaimer.unvalidated.page` | `resources/README.md` | Not checked by a reader of Lontara. |
 | `disclaimer.unvalidated.letters` | `resources/README.md` | `validated=no` for the e and acute-e vowel signs and for the name "Tappu"; they have not been checked by a reader of Lontara. |
@@ -64,3 +64,14 @@ The statement `disclaimer.unvalidated.thresholds` puts the numbers in through pl
 4. Task 5 of the manuscript viewer spec removed the panel (commit `b5b90e1`). The constant moved unchanged to `codes/frontend/app/lib/limits.ts`, line 2, and the sentence moved unchanged to the key `disclaimer.unvalidated.thresholds`.
 
 If a threshold changes in `derive.py`, the constant in `limits.ts` must change with it. The check script above fails when the two no longer show the same values in the passages of this table.
+
+## External source of the home page sentence
+
+The home page (keys `home.claim` and `home.claim_source`) cites one source outside the repository. The check script above reads only local files, so this source is recorded here with its exact passage.
+
+| Key | Source | Passage |
+|---|---|---|
+| `home.claim` | UNESCO Memory of the World, register entry "La Galigo", https://www.unesco.org/en/memory-world/la-galigo, read on 2026-11-30 | The size of the whole work is enormous (an estimated 6000 folio pages) and may be considered as the most voluminous literary work in the world. |
+
+- The sentence of the app follows this passage: "may be considered", "most voluminous", "an estimated 6000 folio pages". It does not say "the longest", because the source does not.
+- Year of the inscription: 2011, as stated by the owner. The text of the UNESCO page that was read does not show the year, so the app does not show it either.
