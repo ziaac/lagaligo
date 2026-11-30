@@ -67,7 +67,7 @@ These are observations, not accuracy. There are no true word boxes to compare wi
 
 - Overlay of all boxes on the page image: `powershell -File scripts/shots/overlay-boxes.ps1` writes `scripts/shots/out/overlay-boxes.png` (full size) and `overlay-boxes-half.jpg`. Blue: line box. Orange dashed: word box (all 218 are marked approximate). Magenta: the 24 parts of split words.
 - First run (before commit `9162191`), as seen by the agent (not a reader of Lontara): a short stroke of ink stood left of every line box on lines 2 to 22, outside every box, and on several lines (11 to 22 most clearly) the line box reached past the end of the ink on the right. The owner found that the stroke is the first letter of each line.
-- The owner fitted the line boxes to the black ink (red and purple marks of Matthes not counted) in commit `9162191` ("Fit manuscript line boxes to the ink"). The validator gives OK, 22 lines, 218 words, image hash unchanged (`b595b29e...`).
+- The owner fitted the line boxes to the black ink (red and purple marks of Matthes not counted) in commit `9162191` ("Fit manuscript line boxes to the ink"). The validator gives OK, 22 lines, 218 words, image hash unchanged (`b595b29e...`). The commit changed 213 of 218 word boxes and no word text (id, lontara, edition_latin, legibility and split are the same), so the readings and the counts above stay valid.
 - Second run (after `9162191`), as seen by the agent:
   - There are 22 line boxes for the 22 rows of ink. Each line box now starts at the first letter of its row and ends at the last ink on the right.
   - Neighbouring line boxes still overlap a little in height (for example lines 3 and 4, and 8 and 9).
