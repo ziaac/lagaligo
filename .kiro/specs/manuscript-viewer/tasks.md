@@ -28,12 +28,12 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 4.2 Add `TRUST_CLIENT_ADDR` and `FEEDBACK_HASH_SECRET` handling to the Backend config, `.env.example` (names only), compose, and the Dokploy notes in `docs/` for the owner. _Requirements: 11.1_
 
 - [ ] 5. Frontend shell: footer, Disclaimer page, Privacy page, translator change
-  - [ ] 5.1 `SiteFooter` in `lang-layout` with three links, wrapping at 390 px. Tests: present on home, translator, viewer, Disclaimer, Privacy, feedback. _Requirements: 6_
-  - [ ] 5.2 Disclaimer page: sections and keys in `en.json` and `id.json` from the table in design 7.6, with the Page file metadata rendered from the API. Breadcrumb, no left border. The text of the removed translator limits panel is carried over, not rewritten. _Requirements: 4, 9.1_
-  - [ ] 5.3 Test: every number in `disclaimer.*` appears in a source file, and both languages carry the same numbers. Mount the source files read only into the frontend test container. Show a mutation proof (change a number, the test fails). _Requirements: 4.6, 12.2_
-  - [ ] 5.4 Check the page text against the sources line by line. Write the result as a table in `docs/disclaimer-sources.md`. The tested models are not named. _Requirements: 4.6_
-  - [ ] 5.5 Privacy page with the statements of design 7.7 and the test that compares the `feedback` columns with the page. _Requirements: 5_
-  - [ ] 5.6 Translator: remove `LimitsPanel` and its keys, add the toolbar link, keep badges, reasons, and the fixed-rule statement. Existing tests stay green. Amend Engine spec requirements 4.10 and 6 and record the reason in `docs/engine-known-limits.md`. _Requirements: 9_
+  - [x] 5.1 `SiteFooter` in `lang-layout` with three links, wrapping at 390 px. (Two links now. The link "Reader feedback" is added with the Feedback page in Task 6, so the footer never links to a page that does not exist.) Tests: present on home, translator, viewer, Disclaimer, Privacy, feedback. _Requirements: 6_
+  - [x] 5.2 Disclaimer page: sections and keys in `en.json` and `id.json` from the table in design 7.6, with the Page file metadata rendered from the API. Breadcrumb, no left border. The text of the removed translator limits panel is carried over, not rewritten. _Requirements: 4, 9.1_
+  - [x] 5.3 Test: every number in `disclaimer.*` appears in a source file, and both languages carry the same numbers. Mount the source files read only into the frontend test container. Show a mutation proof (change a number, the test fails). _Requirements: 4.6, 12.2_
+  - [x] 5.4 Check the page text against the sources line by line. Write the result as a table in `docs/disclaimer-sources.md`. The tested models are not named. _Requirements: 4.6_
+  - [x] 5.5 Privacy page with the statements of design 7.7 and the test that compares the `feedback` columns with the page. _Requirements: 5_
+  - [x] 5.6 Translator: remove `LimitsPanel` and its keys, add the toolbar link, keep badges, reasons, and the fixed-rule statement. Existing tests stay green. Amend Engine spec requirements 4.10 and 6 and record the reason in `docs/engine-known-limits.md`. _Requirements: 9_
 
 - [ ] 6. Frontend: Feedback page
   - [ ] 6.1 `FeedbackForm`, `ContextChip`, `CharCounter`, honeypot field (hidden from sight, keyboard, and screen readers), states for success, 400, 429, 503 (text kept on 429 and 503), kind `line_reading` preselected from `?kind=`. i18n in both languages. _Requirements: 7.1 to 7.5, 7.9 to 7.12_

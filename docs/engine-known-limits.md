@@ -52,3 +52,7 @@ The ranking key is more evidence strength, then fewer inserted consonants, then 
 The number of candidates per word (all readings, before the cap): median 4, 90th percentile 12, maximum 648. 27 of 13,994 words have more than the cap of 50.
 
 These numbers are measured on the readings the table was derived from. They are consistency with the data, not accuracy on unseen words.
+
+## The limits panel moved to the Disclaimer page (2026-11-30)
+
+The owner asked that the translator page stays short and that all long explanations are on one page. The panel "What this tool does not claim" was removed from the translator page. Its statements are on the Disclaimer page (`/:lang/disclaimer`) with the same wording, linked from the footer of every page and from the translator toolbar. Each result on the translator still shows its tier badge, its reasons, and the statement when the order is only the fixed rule. The engine spec requirements 4.10, 6.5 and 6.6 were amended to say so.

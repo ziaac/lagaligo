@@ -32,7 +32,12 @@ const shots = [
   { name: "en-encode", url: `/en/translate?mode=latin&text=${encodeURIComponent("l\u00ea\u00f1ro\u00f1g g\u00e2m\u0303p\u00e5 fa")}`, wait: ".result-card" },
   { name: "id-fixed", url: `/id/translate?mode=lontara&text=${encodeURIComponent("\u1a00\u1a17\u1a08\u1a17 \u1a0b\u1a1a")}`, wait: ".result-card" },
   { name: "en-home", url: "/en", wait: ".facts" },
+  { name: "en-disclaimer", url: "/en/disclaimer", wait: ".doc-citation" },
+  { name: "id-disclaimer", url: "/id/disclaimer", wait: ".doc-citation" },
+  { name: "en-privacy", url: "/en/privacy", wait: ".doc-section" },
+  { name: "id-privacy", url: "/id/privacy", wait: ".doc-section" },
 ];
+let footerProblems = 0;
 
 for (const { name, url, wait } of shots) {
   const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
@@ -45,6 +50,13 @@ for (const { name, url, wait } of shots) {
   const hits = foreignMessages(pageLang, await page.evaluate(() => document.body.innerText));
   if (hits.length) mixed += hits.length;
   console.log("shot", name, "| messages of the other language on the page:", hits.length ? hits.join(", ") : "none");
+  // The footer is on every page and keeps the language of the URL.
+  const footer = await page.locator(".site-footer a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+  const expected = [`/${trueLang}/disclaimer`, `/${trueLang}/privacy`];
+  if (JSON.stringify(footer) !== JSON.stringify(expected)) {
+    footerProblems += 1;
+    console.log("footer of", name, "is", JSON.stringify(footer), "expected", JSON.stringify(expected));
+  }
   await page.close();
 }
 
@@ -62,16 +74,26 @@ for (const { name, url, wait } of shots) {
   await page.close();
 }
 
-// a narrow screen
-{
+// narrow screens: no page may scroll sideways at 390 px
+let overflows = 0;
+for (const { name, url, wait } of [
+  { name: "en-narrow", url: `/en/translate?mode=lontara&text=${encodeURIComponent(LONTARA_AAL)}`, wait: ".candidate-list" },
+  { name: "en-disclaimer-narrow", url: "/en/disclaimer", wait: ".doc-citation" },
+  { name: "id-disclaimer-narrow", url: "/id/disclaimer", wait: ".doc-citation" },
+  { name: "en-privacy-narrow", url: "/en/privacy", wait: ".doc-section" },
+  { name: "id-privacy-narrow", url: "/id/privacy", wait: ".doc-section" },
+]) {
   const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
-  await page.goto(`${BASE}/en/translate?mode=lontara&text=${encodeURIComponent(LONTARA_AAL)}`, { waitUntil: "networkidle" });
-  await page.waitForSelector(".candidate-list");
-  await page.screenshot({ path: `${OUT}/en-narrow.png`, fullPage: true });
+  await page.goto(BASE + url, { waitUntil: "networkidle" });
+  await page.waitForSelector(wait, { timeout: 15000 });
+  await page.screenshot({ path: `${OUT}/${name}.png`, fullPage: true });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
-  console.log("narrow page overflows horizontally:", overflow);
+  if (overflow) overflows += 1;
+  console.log("narrow", name, "overflows horizontally:", overflow);
   await page.close();
 }
 await browser.close();
 console.log("mixed-language messages found:", mixed);
+console.log("pages with a wrong footer:", footerProblems, "| narrow pages that overflow:", overflows);
 if (mixed > 0) process.exit(2);
+if (footerProblems > 0 || overflows > 0) process.exit(3);
