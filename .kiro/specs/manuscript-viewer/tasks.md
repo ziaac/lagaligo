@@ -12,18 +12,18 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 1.5 `scripts/validate-manuscript.ps1`: runs the validator in Docker on `resources/manuscript/` and prints every problem and warning. _Requirements: 1.4_
   - **Gate: report the validator result on the real file before Task 2.**
 
-- [ ] 2. Backend: manuscript endpoints and markers
+- [x] 2. Backend: manuscript endpoints and markers
   - [x] 2.1 `cap_tier` pure function and an exhaustive test of all its inputs (216 combinations, so a full proof and not a sample: never above the Engine tier, never `proven` for `model_draft` or `edition_aligned`, `uncertain` and split never above `flagged`, the reason follows the table of design 3.3). _Requirements: 2.4 to 2.7_
   - [x] 2.2 Refactor the decode handler so the page code and `/api/decode` share one function. Run the existing API tests before and after to prove the answers did not change. _Requirements: 8.2_
   - [x] 2.3 Endpoints `/api/manuscript`, `/pages/{id}`, `/pages/{id}/image` with the answers and codes of design 3.2. Health shows `manuscript`. Tests: valid, absent, invalid (503 and codes), unknown page, image headers and hash, `edition_latin` and `split` returned as stored, the Edition Latin never sent to the Engine (a test with an edition word that differs from the Lontara). One test for split words: both fragments of a pair return the same candidates as `/api/decode` of the joined Lontara, the same Engine tier, `decoded_text` and `joined_with` set, and a marker at most `flagged`. Run it also on a real pair of the real page. _Requirements: 1.1, 1.5, 3.4_
   - [x] 2.4 Run the real page against the local lexicon. Count Words per marker tier and per reason (these counts are measured), record the numbers and the time to build the page in `docs/viewer-measurements.md` (written by `scripts/measure-viewer.ps1`). _Requirements: design 3.4_
 
-- [ ] 3. Backend: feedback
+- [x] 3. Backend: feedback
   - [x] 3.1 Migration `0003_feedback.sql` (idempotent, kind list includes `line_reading`). Try it on a copy of the local database that holds the lexicon first. _Requirements: 7.7_ Done on 2026-11-30, in the wrong order: the old health test migrated the main local database before the copy was tried (no data changed, the feedback tables were empty, lexicon 8,598 / 18,760). The copy was then put back to the state before 0003 and migrated (versions 1,2 to 1,2,3, lexicon checksum unchanged, a second start changed nothing). The health test now uses a throwaway database.
   - [x] 3.2 Handler `POST /api/feedback` with the steps of design 4.2: body limit, address hash (HMAC, IPv6 cut to 64 bits), advisory lock, rate limits, honeypot, validation, insert, read back, answer. Missing secret: random per-process secret and a warning. _Requirements: 7, 11_
   - [x] 3.3 Tests against a throwaway database: valid entry stored and read back (each kind, including `line_reading` with the context of a real split word); each validation code; unknown context id and word of another line; honeypot stores nothing and answers like a success; the sixth attempt in an hour gets 429; bad requests also count; two parallel requests cannot pass the limit together; the tables hold no raw address and no user agent; attempts older than 24 hours are purged. Delete the test data. _Requirements: 7.4 to 7.13, 12.2_
 
-- [ ] 4. Frontend proxy
+- [x] 4. Frontend proxy
   - [x] 4.1 Forward `x-client-addr` (last `X-Forwarded-For` entry, overwritten, never taken from the client), allow `etag` and `cache-control` for the image path, do not force `accept` there. Unit tests for each. _Requirements: 11.3_
   - [x] 4.2 Add `TRUST_CLIENT_ADDR` and `FEEDBACK_HASH_SECRET` handling to the Backend config, `.env.example` (names only), compose, and the Dokploy notes in `docs/` for the owner. _Requirements: 11.1_
 
@@ -39,7 +39,7 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 6.1 `FeedbackForm`, `ContextChip`, `CharCounter`, honeypot field (hidden from sight, keyboard, and screen readers), states for success, 400, 429, 503 (text kept on 429 and 503), kind `line_reading` preselected from `?kind=`. i18n in both languages. _Requirements: 7.1 to 7.5, 7.9 to 7.12_
   - [x] 6.2 Tests: the form builds the right request; context from the URL; honeypot not focusable; messages for each state exist in both languages; no personal data in the URL. _Requirements: 7.5, 10.1_
 
-- [ ] 7. Frontend: viewer, markers, menu
+- [x] 7. Frontend: viewer, markers, menu
   - [x] 7.1 `WordMarker` (shape and color, short tooltip, accessible name), reusing the shape styles of `TierBadge`; search class names first. _Requirements: 2.1, 2.2, 2.8_
   - [x] 7.2 `PageViewer`, `WordButton` (dashed outline for approximate boxes), zoom, hide and show text, the legend with counts and the dashed-box key, and the link to the Disclaimer page. No sentence near the text. Default to `ListView` below 600 px. _Requirements: 1.9 to 1.11, 2.3_
   - [x] 7.3 `ReadingMenu`, `EdLatin`, `SelectionResult`, extend-selection controls, line control, `ListView`, and the actions "Open in translator", "Send feedback", "Report a wrong boundary or reading". Reuse `CandidateRow`, `OutOfScopeNotice`, and `DecodeResultView` parts. Skeleton while loading. No comparison of the Edition Latin with candidates. _Requirements: 3, 8_
@@ -52,7 +52,7 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 8.1a Add `scripts/shots/overlay-boxes.ps1`: one image of the page with every line box and word box drawn over the Page image (word ids small, split pairs in a second color, approximate boxes dashed), written to `scripts/shots/out/`. The owner checks it by eye. Accuracy cannot be measured, because no true word boxes exist. Report what the image shows as it is, without an accuracy number. _Requirements: 1.9_
   - [x] 8.2 Check that every Word's menu shows Lontara, Edition Latin, and candidates, and that split words show the candidates of the whole word with the note. _Requirements: 3_
 
-- [ ] 9. Real-browser checks
+- [x] 9. Real-browser checks
   - [x] 9.1 Extend `scripts/shots` with: keyboard path (Tab, Enter, arrows, Escape, focus return), a tap on a small screen, selection of a phrase and a line, the menu of an in-scope word, an out-of-scope word, and a split word, and the report action opening the form with context. _Requirements: 8.9, 8.10, 12.3_
   - [x] 9.2 No horizontal overflow at 390 px on the viewer, menu, feedback, Disclaimer, and Privacy pages in both languages. Mixed-language check on all new pages. Look at the screenshots: text inside boxes, contrast enough. _Requirements: 8.11, 10.4, 12.3_
 
