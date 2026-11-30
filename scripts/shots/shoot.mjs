@@ -41,6 +41,9 @@ const shots = [
   { name: "en-feedback", url: "/en/feedback", wait: ".feedback-form" },
   { name: "id-feedback-context", url: `/id/feedback?${FEEDBACK_CONTEXT}`, wait: ".context-chip" },
   { name: "en-feedback-missing", url: "/en/feedback?page=nbg188-part1-p001&line=l99", wait: ".notice-warn" },
+  { name: "en-viewer", url: "/en/manuscript", wait: ".ms-canvas:not(.is-loading)" },
+  { name: "id-viewer-menu-split", url: "/id/manuscript?sel=l05w08", wait: ".reading-menu .word-result" },
+  { name: "en-viewer-menu-line", url: "/en/manuscript?sel=l01w01,l01w02,l01w03,l01w04,l01w05", wait: ".reading-menu .word-result" },
 ];
 let footerProblems = 0;
 
@@ -89,6 +92,8 @@ for (const { name, url, wait } of [
   { name: "id-privacy-narrow", url: "/id/privacy", wait: ".doc-section" },
   { name: "en-feedback-narrow", url: `/en/feedback?${FEEDBACK_CONTEXT}`, wait: ".context-chip" },
   { name: "id-feedback-narrow", url: `/id/feedback?${FEEDBACK_CONTEXT}`, wait: ".context-chip" },
+  { name: "en-viewer-narrow", url: "/en/manuscript", wait: ".ms-list" },
+  { name: "id-viewer-menu-narrow", url: "/id/manuscript?sel=l05w08", wait: ".reading-menu .word-result" },
 ]) {
   const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
   await page.goto(BASE + url, { waitUntil: "networkidle" });
