@@ -100,36 +100,33 @@ Contrast test: a small function computes the WCAG relative luminance contrast fo
 2. The logo with the name (`la-galigo-logo.svg`) or the mark only (`la-galigo-mark.svg`) in the centre?
 3. Section labels: the owner first chose uppercase with letter spacing. On 2026-11-30 the owner revised this: sentence case, small and muted (see section 12).
 
-## 12. Revision of 2026-11-30: readings as dictionary entries
-
-Layout of one decoded word (EN, the example ᨒᨙᨋᨚ):
-
+## 12. Revision 2 of 2026-11-30: line summary and readings per word
+Layout of the example line (EN):
 ```
- Word 1   ᨒᨙᨋᨚ  (icon)
- Letter by letter (i)
-   ᨒᨙ le (icon) · ᨋᨚ nro
- Possible readings (i)
- ─────────────────────────────────────────────
- 1. lênrông (icon)  eel; kinds of fish
-    final ng not written · lexicon evidence 5
-    Matthes 1874: Aal, p. 914 · Soorten van visch, p. 1094
- ─────────────────────────────────────────────
- 2. lônrông (icon)  young
-    The Lontara you entered is one of several outcomes of this spelling, not the best-supported one.
-    final ng not written · lexicon evidence 4
-    Matthes 1874: Jong, p. 983
- ─────────────────────────────────────────────
- 3. lênrô (icon)
-    fixed rule, no evidence
+ Possible readings (i)            <- one heading, the order paragraph is in this (i)
+ [ line summary card ]
+   ᨕᨗᨕ        ᨊᨕᨙ         ᨄᨆᨘᨒᨊ     ᨔᨘᨑᨛ         ᨁᨒᨗᨁᨚᨕᨙ
+   îa         naê         pamoelana   soera         galîgôë
+   -          but; near   -           ...           -
+   Meanings per word from the Matthes 1874 lexicon, not a translation of the line.
+ [ line match box ]  This line is in manuscript NBG 188, page 1, line 1. Edition 2017: IA NAÉ ... [Show on the page]
+ [ word card ]  ᨄᨆᨘᨒᨊ (icon)
+   ᨄ pa · ᨆᨘ mu · ᨒ la · ᨊ na
+   1. pamoelana (icon)
+   doubled m, before syllable 2
+   15 other spellings (button)
+   meaning; meaning; ... see all (7)
+   Matthes 1874: Doorn, p. 950 · Hoofdstuk, p. 977
 ```
-
-- One card per word (`.result-card`). A reading is a list item (`li.reading`) with a 1 px `--hairline` top line and no background. `EvidenceCard` is no longer shown. The component file stays only if the viewer needs it; otherwise it is deleted.
-- Glosses: from the entries of the evidence, in the selected language (`pickGloss`), distinct, joined by "; ". A gloss in the other language gets its label in brackets, an uncertain gloss gets "(uncertain)". When no entry has a gloss, the muted italic text "No gloss in the lexicon" stays, so that nothing looks missing. The note that a gloss is a machine translation of the Dutch headword is in the (i) of "Possible readings" and on the Disclaimer page.
-- Line 2: `omitted` of the candidate as text with a new key per kind ("final {text} not written", "doubled {text} not written", "nasal {text} not written", "{text} not written", with "before syllable {n}" appended when the omission has a place), then the strength ("lexicon evidence {n}" or "fixed rule, no evidence"). Segments are joined by " · ".
-- Reference line: `Matthes 1874:` then, for each evidence entry, "headword, p. page". When the spelling of the lexicon (`latin_raw`) differs from the reading, it follows the headword in brackets. When the stored Lontara differs from the text of the user, it follows after a comma. A Dutch note of the entry follows in brackets.
-- Tooltip of the tier icon of a reading: the tier name and explanation, then one sentence per group of entries with the same status, confidence and weight ("2 entries: two models agreed, Latin confidence high, weight 4."), then "Read by models from the scan. Not audited by a person."
-- The tooltip of the (i) on "Possible readings": the order paragraph (fixed rule or evidence first), the explanation of the readings, the note on glosses, the explanation of strength, and the note on omitted consonants.
-- "Letter by letter": `ul.letters-line` of inline items, each `LontaraText` plus a `.t-detail` Latin, separated by " · ", with `TierIcon` only when `inheritedTier` gives a tier or the romanization is unconfirmed.
-- Tooltips: `.info-tip-body` and `.tier-icon-body` get `max-width: min(24rem, 80vw)`, normal case, normal letter spacing. On a narrow screen they stay the bottom sheet.
-- CSS: the rules `.candidate`, `.candidate-head`, `.candidate-rank`, `.evidence-*`, `.gloss*` and `.reason-dot` are removed and replaced by `.reading*`. A test reads `app.css` and fails when it has `text-transform` or `letter-spacing`.
-- The viewer menu uses the same `CandidateRow`, so it gets the same entries.
+- `LineSummary` (new): input is the decoded words and the language. Column = `Lontara`, top reading in bold, up to 2 meanings in italics from `pickGloss` over the evidence of `candidates[0]`, distinct, strongest first (entry weight, then entry id for a stable order). No evidence or `reason`: a dash. The shared tier icon uses `inheritedTier`. Shown only when there is more than one word. Flex with wrap.
+- `LineMatch` (new, `lib/lineMatch.ts` for the pure part): `matchLine(words, page)` compares the token sequence. Lontara mode compares each word's `lontara` to the typed words. Latin mode compares `edition_latin` after NFC and lower case. A page word with `split` is part of a word, so a line is compared by its word list as stored, never by joined pieces. The data comes from `GET /api/manuscript/pages/{id}/text` through `usePageText` (no decode). The page number is read from `source.folio` with `/page number (\d+)/`. When it does not match, the folio text is shown as stored. The link is `/{lang}/manuscript?sel=<word ids of the line>`.
+- `WordCard`: replaces the per-candidate rows. `CandidateRow` stays as the one reading line used by the viewer menu and the word card. `readingsToShow(word)`: evidence candidates (strength > 0) in order, first 3; if none, the first candidate. The rest are `others`. `OtherSpellings` is a button with `aria-expanded` that shows `others` as `latin` joined by ", ", plus the cut note.
+- Meanings: `glossTexts(word, candidate)` gives distinct texts with labels, in order of weight. `MeaningLine` shows the first 5 joined by "; " and a toggle "see all (N)" that shows the rest and the complete reference list. References: `Matthes 1874: headword, p. page` joined by " · ", from the entries of the top reading, deduplicated.
+- Letters line: `p.letters-line` with `aria-label`, items "Lontara roman" joined by " · ". The tier icon only by `inheritedTier(cardTier, itemTier, hasNote)`.
+- Omitted line: `notWrittenPhrases(candidate)` ("doubled m", "final ng") plus "before syllable n" when the omission has a place, joined by ", ".
+- Tier icon tooltip of a reading: tier explanation, one sentence of strength ("Supported by 2 lexicon entries, strength 8."), the via-alternative sentence when it applies, one sentence per group of entries with the same status, confidence and weight, and the audit note. This is where the removed lines went.
+- Tooltip of the (i) on "Possible readings": the order paragraph (fixed rule or evidence first, without "not a likelihood"), the candidates tip, the omitted tip, the gloss notes, the evidence tip, the audit note and the letters tip.
+- Modern spelling (Requirement 10.8): `CandidateRow` takes an optional `matthes` prop. Without it only the reading is shown. Nothing in the UI reads the draft table before the owner approves it.
+- CSS: remove every `text-transform` and `letter-spacing`. Tooltip bodies get `max-width: min(24rem, 80vw)`. Remove the dead rules `.candidate*`, `.evidence-*`, `.gloss*`, `.reason-dot`. Add `.line-summary*`, `.line-match`, `.word-card`, `.reading*`, `.meaning-line`, `.ref-line`.
+- `EvidenceCard` and `GlossView` are deleted. The viewer menu uses the same `WordCard`.
+- Real-browser scripts that count `.candidate` change to the new class names. The count of (i) icons on the page is reported.
