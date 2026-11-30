@@ -2,6 +2,9 @@
 //! DATABASE_URL must be set. A missing variable fails the test on purpose, so a skipped
 //! database test never looks like a pass.
 
+mod common;
+
+use common::TestDb;
 use lagaligo_backend::{AppState, migrate, router};
 use sqlx::postgres::PgPoolOptions;
 use tokio::{
@@ -41,11 +44,10 @@ async fn get_health(state: AppState) -> (u16, serde_json::Value) {
 
 #[tokio::test]
 async fn health_reads_schema_version_from_postgres() {
-    let url = std::env::var("DATABASE_URL")
-        .expect("DATABASE_URL must be set for this test (use the compose backend-test service)");
-    let pool = PgPoolOptions::new().connect(&url).await.expect("connect db");
-    migrate(&pool).await.expect("migrate");
-    // Idempotent: running migrations twice must be fine.
+    // A throwaway database, so a test never migrates the database that someone uses.
+    let db = TestDb::create().await;
+    let pool = db.pool.clone();
+    // Idempotent: running migrations again must be fine (create() ran them once).
     migrate(&pool).await.expect("migrate again");
 
     let (status, json) = get_health(AppState::new(pool, "test-build".into()))
@@ -56,6 +58,7 @@ async fn health_reads_schema_version_from_postgres() {
     assert_eq!(json["db"], "ok");
     assert_eq!(json["schema_version"], "1");
     assert_eq!(json["build_id"], "test-build");
+    db.cleanup().await;
 }
 
 #[tokio::test]
