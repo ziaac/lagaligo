@@ -51,3 +51,20 @@ Not yet proven: that the Dokploy build context really contains `.git`. This is e
 - Real-browser check on production: 0 mixed-language messages, no horizontal overflow at 390 px.
 - The translator API on production returned 3 candidates for the input with evidence strength 5 and 4, and one ordered by the fixed rule only.
 - Later docs-only pushes move uild_id without changing the frontend bundle.
+
+## Release of the manuscript viewer (2026-11-30)
+
+Backend (`backrust`, deployed by the owner with Deploy after the page file changed):
+- `GET /api/health`: status ok, `build_id` `c2211e7` (the pushed head at that time), lexicon 8,598 entries and 18,760 readings, manuscript ok with page `nbg188-part1-p001`.
+- The served page equals the repository: 0 of 240 line and word boxes differ from `resources/manuscript/page-001.json` (for example line 2 is `242,521,1991,175`). Before the Deploy the old boxes were served (`338,521,1943,175`) and `build_id` was `93bd095`: Dokploy had not rebuilt the backend for a commit that changed only `resources/`.
+- Marker counts 212 flagged, 6 out of scope, 0 proven. Image hash `b595b29e5066...`, the same as the file.
+
+Frontend (`frontrouter`):
+- The served bundle `i18n-Rly-Lkha.js` contains `"viewer.text.show":"Show text"` and `"Tampilkan teks"` and no longer the old key "Hide text", so the new code runs.
+- Real-browser checks against production, all with 0 problems: `shoot.ps1` (no mixed language, footer right, no sideways scroll at 390 px), `viewer-check.ps1` (text hidden at first, switch, session memory, every shown text fits its box, keyboard, touch, menus, report action), `check-menus.ps1` (218 menus, 212 with readings, 6 out of scope), `privacy-check.ps1` (the form sends exactly the columns of the feedback table).
+
+Feedback on production (release check 10.4):
+- One labelled entry was sent through the real form at 13:54:34 UTC (`line_reading`, `nbg188-part1-p001`, `l05`, `{l05w08}`, `en`, message "TEST 10.4 - hapus"). The answer was 201. The owner read the row in `dbpg`, it matched, and deleted it (`DELETE 1`).
+- Forged header test at 14:01 UTC: 7 invalid requests (nothing stored), each with another forged first `X-Forwarded-For` entry and another forged `x-client-addr`. Requests 1 to 4 got 400, request 5 and later got 429 with `retry_after_seconds` 3213. That is the budget of 5 per hour of one address: the earlier form entry and these requests share one key, and the wait ends one hour after the form entry. The forged values were ignored.
+- `backrust` is not reachable from outside: port 8080 does not answer, and Traefik answers 404 for the internal host name on ports 80 and 443. Only `frontrouter` reaches it, and its proxy overwrites `x-client-addr` with the last `X-Forwarded-For` entry, which Traefik adds. So `TRUST_CLIENT_ADDR=true` is safe on this path.
+- The test left hashed attempts in `feedback_attempts`. They are deleted by the backend after 24 hours. No feedback row is left.

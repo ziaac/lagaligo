@@ -59,7 +59,7 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
 - [ ] 10. Release checks
   - [x] 10.1 Run all tests in Docker. Show the output. _Requirements: 12.1_
   - [x] 10.2 Em dash scan, secret scan, `git ls-files` review (the page files are the owner's, no feedback data), commit identity check. _Requirements: 12.5_
-  - [ ] 10.3 The owner sets `FEEDBACK_HASH_SECRET` and `TRUST_CLIENT_ADDR` in Dokploy (the agent does not ask for the value). Push, deploy both services. Prove: `build_id` equals the commit, a new string in the served bundle, `GET /api/manuscript` ok, image hash right. _Requirements: 12.4_
-  - [ ] 10.4 On production: send one feedback entry, read it back from the database, delete it. Prove the rate limit with a forged `X-Forwarded-For` first entry. Remove the test data. _Requirements: 7.8, 11.3_
+  - [x] 10.3 The owner sets `FEEDBACK_HASH_SECRET` and `TRUST_CLIENT_ADDR` in Dokploy (the agent does not ask for the value). Push, deploy both services. Prove: `build_id` equals the commit, a new string in the served bundle, `GET /api/manuscript` ok, image hash right. _Requirements: 12.4_
+  - [x] 10.4 On production: send one feedback entry, read it back from the database, delete it. Prove the rate limit with a forged `X-Forwarded-For` first entry. Remove the test data. _Requirements: 7.8, 11.3_
   - [x] 10.5 Update README (viewer, the edition licence as the file states it, and that it is not under the project licence if the owner confirms) and the diagram if the data flow changed. Search old names. Record the deploy proof in `docs/deploy-proof.md`. _Requirements: 12.6_
   - **Gate: stop and report to the owner.**
