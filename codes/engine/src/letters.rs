@@ -15,6 +15,21 @@ pub struct LetterRow {
     pub validated: bool,
 }
 
+/// The note that letters.csv puts after a romanization that no reader of Lontara has confirmed.
+pub const UNCONFIRMED_NOTE: &str = " (to confirm)";
+
+impl LetterRow {
+    /// The romanization without a note, for display. `roman_draft` keeps the value of letters.csv as it is.
+    pub fn roman(&self) -> &'static str {
+        self.roman_draft.strip_suffix(UNCONFIRMED_NOTE).unwrap_or(self.roman_draft)
+    }
+
+    /// True when letters.csv marks the romanization of this row as not confirmed.
+    pub fn roman_unconfirmed(&self) -> bool {
+        self.roman_draft.ends_with(UNCONFIRMED_NOTE)
+    }
+}
+
 include!("letters_data.rs");
 
 /// Finds a row by its key, for example `ka_i`.
@@ -74,6 +89,28 @@ mod tests {
         for row in LETTERS.iter().filter(|r| r.kind == "syllable" || r.kind == "vowel_sign") {
             assert!(row.text.chars().all(|c| ('\u{1A00}'..='\u{1A1F}').contains(&c)), "{}", row.key);
         }
+    }
+
+    #[test]
+    fn the_display_romanization_has_no_note_for_any_row() {
+        let mut unconfirmed = 0;
+        for row in LETTERS {
+            let roman = row.roman();
+            assert!(!roman.contains('(') && !roman.contains(')'), "{}: {roman}", row.key);
+            assert!(!roman.contains(' '), "{}: {roman}", row.key);
+            // Marks such as pallawa have no romanization in letters.csv. Every syllable has one.
+            if row.kind == "syllable" {
+                assert!(!roman.is_empty(), "{}", row.key);
+            }
+            assert_eq!(row.roman_unconfirmed(), row.roman_draft.ends_with("(to confirm)"), "{}", row.key);
+            if row.roman_unconfirmed() {
+                unconfirmed += 1;
+                assert_eq!(format!("{roman}{UNCONFIRMED_NOTE}"), row.roman_draft, "{}", row.key);
+            } else {
+                assert_eq!(roman, row.roman_draft, "{}", row.key);
+            }
+        }
+        assert_eq!(unconfirmed, 48, "the rows of the vowel signs e and ae");
     }
 
     #[test]

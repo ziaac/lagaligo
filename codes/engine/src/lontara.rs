@@ -22,8 +22,13 @@ pub struct LontaraSyllable {
     pub sign: String,
     /// Key of the row in letters.csv, for example `ka_i`.
     pub key: String,
-    /// Romanization of letters.csv for this syllable. It is a draft and `validated` is false for every row.
+    /// Romanization of letters.csv for this syllable, as stored (it may end with a note). A draft: `validated` is
+    /// false for every row.
     pub roman_draft: String,
+    /// The same romanization without the note, for display.
+    pub roman: String,
+    /// True when letters.csv marks the romanization as not confirmed by a reader of Lontara.
+    pub roman_unconfirmed: bool,
     /// Tier of the syllable row: `Proven` only if the mapping table proves that row.
     pub tier: Tier,
 }
@@ -86,6 +91,8 @@ pub fn parse_word(table: &MappingTable, input: &str) -> Result<Vec<LontaraSyllab
             sign: sign.to_string(),
             key,
             roman_draft: row.roman_draft.to_string(),
+            roman: row.roman().to_string(),
+            roman_unconfirmed: row.roman_unconfirmed(),
             tier,
         });
     }

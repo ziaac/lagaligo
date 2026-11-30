@@ -139,6 +139,44 @@ async fn decode_says_so_when_the_order_is_only_the_fixed_rule() {
     assert_eq!(w["letter_tier"], "proven", "ki and ti are proven syllable rows");
     assert_eq!(w["tier"], "flagged", "the Latin candidates are derived rules");
     assert_eq!(w["syllables"][0]["roman_draft"], "ki");
+    assert_eq!(w["syllables"][0]["roman"], "ki");
+    assert_eq!(w["syllables"][0]["roman_unconfirmed"], false);
+    db.cleanup().await;
+}
+
+#[tokio::test]
+async fn decode_gives_a_romanization_for_display_without_the_note_of_the_data() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    // lêñroñg: the first syllable is LA + e, whose romanization letters.csv marks "(to confirm)".
+    let (_, body) = post_json(&addr, "/api/decode", &json!({ "text": LENRONG })).await;
+    let first = &word(&body)["syllables"][0];
+    assert_eq!(first["roman_draft"], "le (to confirm)", "the stored value is kept for the API");
+    assert_eq!(first["roman"], "le");
+    assert_eq!(first["roman_unconfirmed"], true);
+    // Every letter row of the table, read as single syllables: no display romanization carries a note.
+    let all: String = lagaligo_engine::letters::LETTERS
+        .iter()
+        .filter(|row| row.kind == "syllable")
+        .map(|row| row.text)
+        .collect::<Vec<_>>()
+        .chunks(30)
+        .map(|chunk| chunk.join(" "))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let mut seen = 0;
+    for batch in all.lines() {
+        let (status, body) = post_json(&addr, "/api/decode", &json!({ "text": batch })).await;
+        assert_eq!(status, 200);
+        for w in body["words"].as_array().unwrap() {
+            for s in w["syllables"].as_array().unwrap() {
+                seen += 1;
+                let roman = s["roman"].as_str().unwrap();
+                assert!(!roman.contains('(') && !roman.contains(' '), "{roman}");
+            }
+        }
+    }
+    assert!(seen >= 100, "most syllable rows were read: {seen}");
     db.cleanup().await;
 }
 

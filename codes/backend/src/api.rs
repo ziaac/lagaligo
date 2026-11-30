@@ -215,7 +215,8 @@ fn decode_json(result: &DecodeResult, rows: &HashMap<(String, i32), ReadingRow>,
         .map(|s| {
             json!({
                 "index": s.index, "text": s.text, "letter": s.letter, "sign": s.sign, "key": s.key,
-                "roman_draft": s.roman_draft, "tier": tier_json(s.tier),
+                "roman_draft": s.roman_draft, "roman": s.roman, "roman_unconfirmed": s.roman_unconfirmed,
+                "tier": tier_json(s.tier),
             })
         })
         .collect();
