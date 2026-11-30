@@ -22,6 +22,10 @@ tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "net", "
 sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "postgres", "migrate", "macros"] }
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = "=1.0.154"
+# Address hash of the feedback rate limit (crates.io, checked 2026-11-30). hmac 0.13.0 uses digest 0.11, as sha2 0.11.2 does.
+hmac = "=0.13.0"
+# Random secret when FEEDBACK_HASH_SECRET is not set (crates.io, checked 2026-11-30).
+getrandom = "=0.4.3"
 # Reads the pixel size from the header of the Page image (crates.io, checked 2026-11-30).
 imagesize = "=0.15.0"
 # SHA-256 of the lexicon file (crates.io, checked 2026-11-29).

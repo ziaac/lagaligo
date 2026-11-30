@@ -703,6 +703,8 @@ name = "lagaligo-backend"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "getrandom",
+ "hmac",
  "imagesize",
  "lagaligo-engine",
  "serde",

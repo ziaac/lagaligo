@@ -1,6 +1,7 @@
 //! backrust: thin HTTP layer over the orthography engine.
 
 pub mod api;
+pub mod feedback;
 pub mod import;
 pub mod lexicon;
 pub mod manuscript;
@@ -24,12 +25,29 @@ pub struct AppState {
     pub build_id: String,
     /// The demo page, loaded and validated at start. It never changes while the service runs.
     pub manuscript: Arc<manuscript::LoadResult>,
+    /// Secret of the address hash of the feedback rate limit.
+    pub feedback_key: feedback::HashKey,
+    /// Read the client address from the header the frontend proxy sets. Only safe when the backend is reachable
+    /// from the proxy alone.
+    pub trust_client_addr: bool,
 }
 
 impl AppState {
     /// A state without a manuscript page (the page endpoints answer 503 `manuscript_absent`).
     pub fn new(pool: PgPool, build_id: String) -> AppState {
-        AppState { pool, build_id, manuscript: Arc::new(manuscript::LoadResult::Absent { reason: "not loaded".to_string() }) }
+        AppState {
+            pool,
+            build_id,
+            manuscript: Arc::new(manuscript::LoadResult::Absent { reason: "not loaded".to_string() }),
+            feedback_key: feedback::HashKey::random(),
+            trust_client_addr: false,
+        }
+    }
+
+    pub fn with_feedback(mut self, key: feedback::HashKey, trust_client_addr: bool) -> AppState {
+        self.feedback_key = key;
+        self.trust_client_addr = trust_client_addr;
+        self
     }
 
     pub fn with_manuscript(mut self, manuscript: manuscript::LoadResult) -> AppState {
@@ -85,6 +103,7 @@ pub fn router(state: AppState) -> Router {
         .route("/api/health", get(health))
         .route("/api/encode", post(api::encode_handler))
         .route("/api/decode", post(api::decode_handler))
+        .route("/api/feedback", post(feedback::feedback_handler))
         .route("/api/manuscript", get(viewer::index_handler))
         .route("/api/manuscript/pages/{page_id}", get(viewer::page_handler))
         .route("/api/manuscript/pages/{page_id}/image", get(viewer::image_handler))

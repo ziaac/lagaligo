@@ -1,6 +1,7 @@
 use std::{env, process::ExitCode, time::Duration};
 
 use lagaligo_backend::import::{ImportError, run_import_file};
+use lagaligo_backend::feedback::HashKey;
 use lagaligo_backend::manuscript::{self, LoadResult};
 use lagaligo_backend::{AppState, BUILD_ID_FILE, migrate, pick_build_id, router};
 use sqlx::postgres::PgPoolOptions;
@@ -80,8 +81,24 @@ async fn main() -> ExitCode {
     };
     tracing::info!(port, build_id = %build_id, "backrust listening");
 
-    let app = router(AppState::new(pool, build_id).with_manuscript(manuscript));
-    if let Err(err) = axum::serve(listener, app)
+    // The secret of the feedback address hash. Only its presence and length are logged, never the value.
+    let feedback_key = match env::var("FEEDBACK_HASH_SECRET").ok().filter(|v| !v.trim().is_empty()) {
+        Some(secret) => {
+            if secret.len() < 32 {
+                tracing::warn!(length = secret.len(), "FEEDBACK_HASH_SECRET is shorter than 32 bytes");
+            }
+            HashKey::new(secret.into_bytes())
+        }
+        None => {
+            tracing::warn!("FEEDBACK_HASH_SECRET is not set, a random secret is used and feedback limits reset at restart");
+            HashKey::random()
+        }
+    };
+    let trust_client_addr = env::var("TRUST_CLIENT_ADDR").map(|v| v == "true").unwrap_or(false);
+    tracing::info!(trust_client_addr, "feedback client address source");
+
+    let app = router(AppState::new(pool, build_id).with_manuscript(manuscript).with_feedback(feedback_key, trust_client_addr));
+    if let Err(err) = axum::serve(listener, app.into_make_service_with_connect_info::<std::net::SocketAddr>())
         .with_graceful_shutdown(shutdown_signal())
         .await
     {

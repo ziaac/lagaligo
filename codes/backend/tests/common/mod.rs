@@ -109,7 +109,7 @@ impl TestDb {
         let addr = listener.local_addr().expect("addr").to_string();
         let app = router(AppState::new(self.pool.clone(), "test-build".into()));
         tokio::spawn(async move {
-            axum::serve(listener, app).await.expect("serve");
+            axum::serve(listener, app.into_make_service_with_connect_info::<std::net::SocketAddr>()).await.expect("serve");
         });
         addr
     }
@@ -119,10 +119,18 @@ impl TestDb {
         let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
         let addr = listener.local_addr().expect("addr").to_string();
         let state = AppState::new(self.pool.clone(), "test-build".into()).with_manuscript(manuscript::load(dir));
-        let app = router(state);
-        tokio::spawn(async move {
-            axum::serve(listener, app).await.expect("serve");
-        });
+        serve_state(listener, state);
+        addr
+    }
+
+    /// Serves with a manuscript page and the feedback settings.
+    pub async fn serve_feedback(&self, dir: &std::path::Path, key: &[u8], trust_client_addr: bool) -> String {
+        let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
+        let addr = listener.local_addr().expect("addr").to_string();
+        let state = AppState::new(self.pool.clone(), "test-build".into())
+            .with_manuscript(manuscript::load(dir))
+            .with_feedback(lagaligo_backend::feedback::HashKey::new(key.to_vec()), trust_client_addr);
+        serve_state(listener, state);
         addr
     }
 }
@@ -191,4 +199,36 @@ pub async fn get_raw(addr: &str, path: &str, extra_headers: &[(&str, &str)]) -> 
         payload = dechunk(&payload);
     }
     (status, header, payload)
+}
+
+fn serve_state(listener: TcpListener, state: AppState) {
+    let app = router(state);
+    tokio::spawn(async move {
+        axum::serve(listener, app.into_make_service_with_connect_info::<std::net::SocketAddr>()).await.expect("serve");
+    });
+}
+
+/// One POST with a JSON body and request headers. Returns the status and the JSON body (Null when empty).
+pub async fn post_with_headers(addr: &str, path: &str, body: &[u8], extra_headers: &[(&str, &str)]) -> (u16, Value) {
+    let mut stream = TcpStream::connect(addr).await.expect("connect");
+    let mut head = format!("POST {path} HTTP/1.1\r\nHost: test\r\nConnection: close\r\nContent-Type: application/json\r\nContent-Length: {}\r\n", body.len());
+    for (name, value) in extra_headers {
+        head.push_str(&format!("{name}: {value}\r\n"));
+    }
+    head.push_str("\r\n");
+    stream.write_all(head.as_bytes()).await.expect("write head");
+    stream.write_all(body).await.expect("write body");
+    let mut raw = Vec::new();
+    stream.read_to_end(&mut raw).await.expect("read");
+    let split = raw.windows(4).position(|w| w == b"\r\n\r\n").expect("header end");
+    let header = String::from_utf8_lossy(&raw[..split]).to_lowercase();
+    let status: u16 = header.split_whitespace().nth(1).and_then(|s| s.parse().ok()).expect("status code");
+    let mut payload = raw[split + 4..].to_vec();
+    if header.contains("transfer-encoding: chunked") {
+        payload = dechunk(&payload);
+    }
+    if payload.is_empty() {
+        return (status, Value::Null);
+    }
+    (status, serde_json::from_slice(&payload).unwrap_or_else(|e| panic!("not JSON ({e}): {}", String::from_utf8_lossy(&payload))))
 }
