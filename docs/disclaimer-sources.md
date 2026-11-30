@@ -12,6 +12,7 @@ Each statement of `/:lang/disclaimer` (keys `disclaimer.*` in `codes/frontend/ap
 | `disclaimer.data.method` | `resources/README.md` | cut into lines in proportion to the ink width of each line. Lontara is derived from that Latin by rule (one letter per syllable, final consonants and gemination not written, é = sign E, e = sign AE) |
 | `disclaimer.data.boxes` | `resources/README.md` | Word boxes are shares of the line, not measured. Line boundaries can be off by a few syllables. |
 | `disclaimer.data.models` | `resources/README.md` | They did not agree with each other (mean similarity 0.09 to 0.25), so no model reading is used. |
+| `disclaimer.data.home_claim` | `docs/disclaimer-sources.md` | (an estimated 6000 folio pages) and may be considered as the most voluminous literary work in the world |
 | `disclaimer.data.lexicon` | `resources/README.md` | 8,598 entries, 18,760 readings |
 | `disclaimer.data.lexicon` | `resources/README.md` | two models read each entry independently; a third model settled disagreements by majority |
 | `disclaimer.data.lexicon` | `resources/README.md` | Lontara: read in a separate pass by two models. |

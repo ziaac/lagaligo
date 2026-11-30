@@ -7,8 +7,6 @@
   "lang.en": "English",
   "lang.id": "Bahasa Indonesia",
   "common.info": "Informasi lebih lanjut",
-  "home.title": "Belajar membaca Lontara",
-  "home.cta": "Buka penerjemah",
   "status.title": "Status layanan",
   "status.tip": "Memeriksa bahwa backend menjawab dan dapat membaca basis data PostgreSQL, dan menunjukkan berapa entri leksikon yang termuat.",
   "status.ok": "Semua layanan menjawab",
@@ -296,5 +294,16 @@
   "viewer.menu.whole_line": "Pilih seluruh baris",
   "viewer.menu.translator": "Buka di penerjemah",
   "viewer.menu.feedback": "Kirim masukan",
-  "viewer.menu.report": "Laporkan batas atau bacaan yang salah"
+  "viewer.menu.report": "Laporkan batas atau bacaan yang salah",
+  "home.logo.alt": "La Galigo Reborn",
+  "home.claim": "Register Memory of the World UNESCO menyebut La Galigo, sekitar 6.000 halaman folio, mungkin karya sastra paling besar di dunia. Aksara dan bahasanya layak dipelajari.",
+  "home.claim_source": "Sumber: UNESCO Memory of the World, entri La Galigo",
+  "home.translate": "Terjemahan",
+  "home.learn": "Belajar dari Naskah",
+  "nav.status": "Status",
+  "status.field.manuscript": "Halaman naskah",
+  "status.value.manuscript_ok": "termuat ({page})",
+  "status.value.manuscript_down": "tidak tersedia ({status})",
+  "decode.roman.unconfirmed": "Romanisasi tanda vokal {sign} belum dikonfirmasi pembaca Lontara.",
+  "disclaimer.data.home_claim": "Kalimat di beranda mengikuti UNESCO Memory of the World (entri La Galigo): sekitar 6.000 halaman folio, mungkin karya sastra paling besar di dunia."
 }

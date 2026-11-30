@@ -7,8 +7,6 @@
   "lang.en": "English",
   "lang.id": "Bahasa Indonesia",
   "common.info": "More information",
-  "home.title": "Learn to read Lontara",
-  "home.cta": "Open the translator",
   "status.title": "Service status",
   "status.tip": "Checks that the backend answers and can read its PostgreSQL database, and shows how many lexicon entries are loaded.",
   "status.ok": "All services respond",
@@ -296,5 +294,16 @@
   "viewer.menu.whole_line": "Select whole line",
   "viewer.menu.translator": "Open in translator",
   "viewer.menu.feedback": "Send feedback",
-  "viewer.menu.report": "Report a wrong boundary or reading"
+  "viewer.menu.report": "Report a wrong boundary or reading",
+  "home.logo.alt": "La Galigo Reborn",
+  "home.claim": "UNESCO's Memory of the World register describes La Galigo, an estimated 6,000 folio pages, as possibly the most voluminous literary work in the world. Its script and its language are worth learning.",
+  "home.claim_source": "Source: UNESCO Memory of the World, entry La Galigo",
+  "home.translate": "Translate",
+  "home.learn": "Learn from the manuscript",
+  "nav.status": "Status",
+  "status.field.manuscript": "Manuscript page",
+  "status.value.manuscript_ok": "loaded ({page})",
+  "status.value.manuscript_down": "not available ({status})",
+  "decode.roman.unconfirmed": "The romanization of the vowel sign {sign} is not confirmed by a reader of Lontara.",
+  "disclaimer.data.home_claim": "The sentence on the home page follows UNESCO Memory of the World (entry La Galigo): an estimated 6,000 folio pages, possibly the most voluminous literary work in the world."
 }

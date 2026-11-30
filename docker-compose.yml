@@ -127,6 +127,7 @@ services:
       - ./README.md:/sources/README.md:ro
       - ./codes/backend/migrations:/sources/codes/backend/migrations:ro
       - ./codes/backend/src/feedback.rs:/sources/codes/backend/src/feedback.rs:ro
+      - ./assets/logo:/sources/assets/logo:ro
 
 volumes:
   dbdata18:

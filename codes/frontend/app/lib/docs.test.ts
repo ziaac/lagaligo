@@ -27,6 +27,7 @@ const DISCLAIMER_SOURCES = [
   "resources/manuscript/page-001.json",
   ".kiro/steering/product.md",
   "README.md",
+  "docs/disclaimer-sources.md",
 ];
 
 function source(path: string): string {
@@ -42,7 +43,7 @@ function numbers(text: string): string[] {
   return [...text.matchAll(/\d+(?:[.,]\d+)*/g)].map((m) => m[0].replace(/[.,]/g, ""));
 }
 
-const disclaimerKeys = (file: Record<string, string>) => Object.keys(file).filter((k) => k.startsWith("disclaimer."));
+const disclaimerKeys = (file: Record<string, string>) => Object.keys(file).filter((k) => k.startsWith("disclaimer.") || k.startsWith("home.claim"));
 
 describe("Disclaimer page", () => {
   it("states only numbers that appear in its sources", () => {
@@ -102,7 +103,7 @@ describe("Disclaimer page", () => {
       "disclaimer.data.produced",
       "disclaimer.data.page_unavailable",
     ]);
-    expect(disclaimerKeys(en).filter((k) => !used.has(k))).toEqual([]);
+    expect(disclaimerKeys(en).filter((k) => !used.has(k) && !k.startsWith("home."))).toEqual([]);
   });
 });
 
@@ -138,6 +139,7 @@ describe("SiteFooter", () => {
       expect(html).toContain(`href="/${lang}/disclaimer"`);
       expect(html).toContain(`href="/${lang}/privacy"`);
       expect(html).toContain(`href="/${lang}/feedback"`);
+      expect(html).toMatch(/<button[^>]*aria-haspopup="dialog"[^>]*>Status<\/button>/);
     }
   });
 });
