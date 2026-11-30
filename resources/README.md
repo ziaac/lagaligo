@@ -16,6 +16,8 @@ These materials were prepared before the app was built, outside the app tooling.
 | `manuscript/page-001.jpg` | Scan of the first page of NBG-Boeg 188, volume 1 (scan 10, pencil page number 1), 2717 x 4441 px | Leiden University Libraries, unchanged master JPEG. |
 | `manuscript/page-001.json` | 22 lines (title and 21 text lines), 218 words, format version 2 | Text: the published Latin edition of manuscript page [1] (see below), cut into lines in proportion to the ink width of each line. Lontara is derived from that Latin by rule (one letter per syllable, final consonants and gemination not written, é = sign E, e = sign AE). Line box edges are fitted to the black ink of each line (Matthes's red and purple marks excluded). Word boxes are shares of the line, not measured. Line boundaries can be off by a few syllables. Not checked by a reader of Lontara. Made by `scripts/manuscript/edition_page.py` and `build_page_json.py`. |
 
+| `manuscript/page-001.verses.json` | The 43 verses of manuscript page [1] in Bugis with the edition's Indonesian translation, plus the title, each verse listed with the manuscript lines it falls on | Text and translation: the 2017 edition (see below), pp. 62 to 65; verse k of the translation pairs with verse k of the Bugis text. Lines per verse come from the same syllable stream as the line text, so a verse at a boundary can sit on two lines. Made by `scripts/manuscript/edition_verses.py`. |
+
 ## Lexicon status (read this before using it)
 
 Each reading carries statuses copied from the extraction pipeline. They describe how the readings were obtained, not whether they are correct.
@@ -31,7 +33,7 @@ Each reading carries statuses copied from the extraction pipeline. They describe
 
 - Other manuscript pages: only the demo page is included.
 - Reading the handwriting with vision models: tested on the demo page with three models (Gemini 4 Hydrogen, Opus 5.5, GPT-6.2 Sol). They did not agree with each other (mean similarity 0.09 to 0.25), so no model reading is used. Details in `docs/data/05-bahan-siap-pakai.md`.
-- The rest of the edition text, its Indonesian translation, and the Said 1977 dictionary are not part of the app data.
+- The edition text and translation of other pages, and the Said 1977 dictionary, are not part of the app data.
 
 ## Provenance and licences
 
