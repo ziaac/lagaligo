@@ -60,3 +60,17 @@ Five requests in a row, in milliseconds: 329, 250, 235, 241, 235. Median 241. No
 - It does not say that a Lontara word is a correct reading of the manuscript. The text is derived from an edition by rule and has not been checked by a reader of Lontara.
 - It does not say that a word box sits on the right word. The boxes are shares of the line.
 - A candidate count is the number of readings that pass the forward check, not a likelihood.
+
+## Checks of the real page in the app (Task 8, 2026-11-30)
+
+These are observations, not accuracy. There are no true word boxes to compare with.
+
+- Overlay of all boxes on the page image: `powershell -File scripts/shots/overlay-boxes.ps1` writes `scripts/shots/out/overlay-boxes.png` (full size) and `overlay-boxes-half.jpg`. Blue: line box. Orange dashed: word box (all 218 are marked approximate). Magenta: the 24 parts of split words.
+- What the overlay shows, as seen by the agent (not a reader of Lontara):
+  - There are 22 line boxes for the 22 rows of ink, and each line box lies on its row. Neighbouring line boxes overlap a little in height (for example lines 3 and 4).
+  - On lines 2 to 22 a short stroke of ink stands left of the line box, at the start of each row. It is outside every box. Whether it belongs to the first word cannot be decided by the agent.
+  - On several lines the line box reaches past the end of the ink on the right (lines 11 to 22 most clearly).
+  - The word boxes are equal shares of the line. The edges of the boxes do not follow visible gaps, because the handwriting has no gaps between words. Whether a box sits on its word can be judged only by a reader of Lontara.
+  - The split parts are at the ends and starts of lines, as the file states.
+- Every menu, checked in a real browser with `powershell -File scripts/shots/check-menus.ps1`: 218 words opened. 212 show Engine readings and 6 an out-of-scope reason. Every word shows the derived Lontara, the edition Latin exactly as stored with the label "Edition 2017", and the Engine block. The 24 split parts show the readings of the whole word and the line indicator. Escape closes each menu and gives the focus back to the word. 0 problems.
+- Zoom at 100 and 200 percent: `scripts/shots/out/viewer-zoom-100.png` and `viewer-zoom-200.png`. The frame scrolls inside itself, the page does not scroll sideways. A derived Lontara text that is wider than its estimated box is cut at the edge of the box.
