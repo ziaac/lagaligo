@@ -130,13 +130,14 @@ describe("Privacy page", () => {
 });
 
 describe("SiteFooter", () => {
-  it("links the Disclaimer and Privacy pages in the language of the URL", () => {
+  it("links the Disclaimer, Privacy and Feedback pages in the language of the URL", () => {
     for (const lang of ["en", "id"] as const) {
       const html = renderToStaticMarkup(
         createElement(MemoryRouter, null, createElement(LangProvider, { value: lang }, createElement(SiteFooter, { lang }))),
       );
       expect(html).toContain(`href="/${lang}/disclaimer"`);
       expect(html).toContain(`href="/${lang}/privacy"`);
+      expect(html).toContain(`href="/${lang}/feedback"`);
     }
   });
 });

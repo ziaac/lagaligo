@@ -6,6 +6,7 @@ import { useT } from "~/i18n/context";
 export const FOOTER_LINKS = [
   { path: "disclaimer", key: "nav.disclaimer" },
   { path: "privacy", key: "nav.privacy" },
+  { path: "feedback", key: "nav.feedback" },
 ] as const;
 
 /** The one footer of the site, used once by the language layout. */

@@ -36,8 +36,8 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 5.6 Translator: remove `LimitsPanel` and its keys, add the toolbar link, keep badges, reasons, and the fixed-rule statement. Existing tests stay green. Amend Engine spec requirements 4.10 and 6 and record the reason in `docs/engine-known-limits.md`. _Requirements: 9_
 
 - [ ] 6. Frontend: Feedback page
-  - [ ] 6.1 `FeedbackForm`, `ContextChip`, `CharCounter`, honeypot field (hidden from sight, keyboard, and screen readers), states for success, 400, 429, 503 (text kept on 429 and 503), kind `line_reading` preselected from `?kind=`. i18n in both languages. _Requirements: 7.1 to 7.5, 7.9 to 7.12_
-  - [ ] 6.2 Tests: the form builds the right request; context from the URL; honeypot not focusable; messages for each state exist in both languages; no personal data in the URL. _Requirements: 7.5, 10.1_
+  - [x] 6.1 `FeedbackForm`, `ContextChip`, `CharCounter`, honeypot field (hidden from sight, keyboard, and screen readers), states for success, 400, 429, 503 (text kept on 429 and 503), kind `line_reading` preselected from `?kind=`. i18n in both languages. _Requirements: 7.1 to 7.5, 7.9 to 7.12_
+  - [x] 6.2 Tests: the form builds the right request; context from the URL; honeypot not focusable; messages for each state exist in both languages; no personal data in the URL. _Requirements: 7.5, 10.1_
 
 - [ ] 7. Frontend: viewer, markers, menu
   - [ ] 7.1 `WordMarker` (shape and color, short tooltip, accessible name), reusing the shape styles of `TierBadge`; search class names first. _Requirements: 2.1, 2.2, 2.8_

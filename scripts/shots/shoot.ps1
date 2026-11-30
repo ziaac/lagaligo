@@ -9,6 +9,7 @@ $version = "1.65.1"
 docker run --rm --add-host=host.docker.internal:host-gateway `
     -e SELF_TEST_WRONG_LANG `
     -e BASE `
+    -e SUBMIT_FEEDBACK `
     -v "${here}:/work" -v "${out}:/out" -v "${here}\..\..\codes\frontend\app\i18n:/i18n:ro" -w /tmp `
     mcr.microsoft.com/playwright:v$version-noble `
     bash -c "npm init -y >/dev/null && npm i playwright@$version >/dev/null 2>&1 && cp /work/shoot.mjs . && node shoot.mjs"

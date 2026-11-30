@@ -127,6 +127,21 @@ a { color: var(--accent); }
 .doc-citation { display: grid; gap: 0.2rem; margin-top: 0.35rem; color: var(--muted); }
 .doc-label { font-weight: 600; color: var(--ink); }
 .page-title-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; }
+/* Feedback form. */
+.feedback-form { display: grid; gap: 1rem; background: var(--panel); border-top: 3px solid var(--accent); border-radius: 0 0 0.5rem 0.5rem; padding: 1rem 1.25rem; }
+.feedback-field { display: grid; gap: 0.4rem; }
+.kind-switch { border-radius: 0.6rem; }
+.char-counter { justify-self: end; color: var(--muted); font-size: 0.85rem; }
+.char-counter.is-outside { color: var(--warn); }
+.text-input[aria-invalid="true"] { border-color: var(--bad); }
+.context-chip { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; background: var(--panel-2); border-top: 2px solid var(--line); border-radius: 0 0 0.4rem 0.4rem; padding: 0.5rem 0.75rem; }
+.context-place { font-weight: 600; }
+.context-word { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.context-word .lontara { font-size: 1.4rem; }
+/* The honeypot is out of view. aria-hidden and tabindex -1 keep it from screen readers and the keyboard. */
+.hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.primary-button .button-skeleton { display: inline-block; width: 7rem; height: 0.9rem; vertical-align: middle; }
+.primary-button:disabled { cursor: default; filter: saturate(0.6); }
 /* The one footer of the site. */
 .site-footer { border-top: 1px solid var(--line); margin-top: 2.5rem; padding: 1rem 0 1.5rem; }
 /* Same width and inner padding as .page, so the links line up with the content. */

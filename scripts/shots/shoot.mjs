@@ -6,6 +6,8 @@ import { chromium } from "playwright";
 const BASE = process.env.BASE ?? "http://host.docker.internal:3000";
 const OUT = process.env.OUT ?? "/out";
 const LONTARA_AAL = "\u1a12\u1a19\u1a0b\u1a1a";
+// A real split word of the demo page (line 5, word 8).
+const FEEDBACK_CONTEXT = "kind=line_reading&page=nbg188-part1-p001&line=l05&word=l05w08";
 
 const en = JSON.parse(fs.readFileSync("/i18n/en.json", "utf8"));
 const id = JSON.parse(fs.readFileSync("/i18n/id.json", "utf8"));
@@ -36,6 +38,9 @@ const shots = [
   { name: "id-disclaimer", url: "/id/disclaimer", wait: ".doc-citation" },
   { name: "en-privacy", url: "/en/privacy", wait: ".doc-section" },
   { name: "id-privacy", url: "/id/privacy", wait: ".doc-section" },
+  { name: "en-feedback", url: "/en/feedback", wait: ".feedback-form" },
+  { name: "id-feedback-context", url: `/id/feedback?${FEEDBACK_CONTEXT}`, wait: ".context-chip" },
+  { name: "en-feedback-missing", url: "/en/feedback?page=nbg188-part1-p001&line=l99", wait: ".notice-warn" },
 ];
 let footerProblems = 0;
 
@@ -52,7 +57,7 @@ for (const { name, url, wait } of shots) {
   console.log("shot", name, "| messages of the other language on the page:", hits.length ? hits.join(", ") : "none");
   // The footer is on every page and keeps the language of the URL.
   const footer = await page.locator(".site-footer a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-  const expected = [`/${trueLang}/disclaimer`, `/${trueLang}/privacy`];
+  const expected = [`/${trueLang}/disclaimer`, `/${trueLang}/privacy`, `/${trueLang}/feedback`];
   if (JSON.stringify(footer) !== JSON.stringify(expected)) {
     footerProblems += 1;
     console.log("footer of", name, "is", JSON.stringify(footer), "expected", JSON.stringify(expected));
@@ -82,6 +87,8 @@ for (const { name, url, wait } of [
   { name: "id-disclaimer-narrow", url: "/id/disclaimer", wait: ".doc-citation" },
   { name: "en-privacy-narrow", url: "/en/privacy", wait: ".doc-section" },
   { name: "id-privacy-narrow", url: "/id/privacy", wait: ".doc-section" },
+  { name: "en-feedback-narrow", url: `/en/feedback?${FEEDBACK_CONTEXT}`, wait: ".context-chip" },
+  { name: "id-feedback-narrow", url: `/id/feedback?${FEEDBACK_CONTEXT}`, wait: ".context-chip" },
 ]) {
   const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
   await page.goto(BASE + url, { waitUntil: "networkidle" });
@@ -92,8 +99,42 @@ for (const { name, url, wait } of [
   console.log("narrow", name, "overflows horizontally:", overflow);
   await page.close();
 }
+// The feedback form, sent for real. Only when SUBMIT_FEEDBACK=1, so a run against production never writes by accident.
+let submitProblems = 0;
+if (process.env.SUBMIT_FEEDBACK === "1") {
+  const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+  await page.goto(`${BASE}/en/feedback?${FEEDBACK_CONTEXT}`, { waitUntil: "networkidle" });
+  await page.waitForSelector(".context-chip");
+  const selected = await page.locator(".kind-switch [aria-checked=true]").innerText();
+  console.log("feedback kind preselected:", selected);
+  if (selected !== en["feedback.kind.line_reading"]) submitProblems += 1;
+  // The honeypot cannot be reached with the keyboard: Tab never lands on it.
+  const focused = [];
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press("Tab");
+    focused.push(await page.evaluate(() => document.activeElement?.getAttribute("name") ?? document.activeElement?.id ?? ""));
+  }
+  if (focused.includes("website")) submitProblems += 1;
+  console.log("honeypot reached by Tab:", focused.includes("website"));
+  await page.locator("textarea").fill("Too short");
+  await page.locator(".feedback-form button[type=submit]").click();
+  const shortError = await page.locator("[role=alert]").innerText();
+  console.log("short text answer:", shortError.replace(/\s+/g, " "));
+  if (!shortError.includes(en["feedback.error.message_too_short"].replace("{min}", "10"))) submitProblems += 1;
+  await page.locator("textarea").fill("Browser check of the feedback form. The boundary of line 5 looks shifted by one syllable.");
+  await page.locator(".feedback-form button[type=submit]").click();
+  await page.waitForSelector("[role=status]", { timeout: 15000 });
+  const done = await page.locator("[role=status]").innerText();
+  console.log("after sending:", done);
+  if (done.trim() !== en["feedback.done.title"]) submitProblems += 1;
+  await page.screenshot({ path: `${OUT}/en-feedback-sent.png`, fullPage: true });
+  await page.close();
+}
+
 await browser.close();
 console.log("mixed-language messages found:", mixed);
+console.log("feedback submit problems:", submitProblems);
+if (submitProblems > 0) process.exit(4);
 console.log("pages with a wrong footer:", footerProblems, "| narrow pages that overflow:", overflows);
 if (mixed > 0) process.exit(2);
 if (footerProblems > 0 || overflows > 0) process.exit(3);

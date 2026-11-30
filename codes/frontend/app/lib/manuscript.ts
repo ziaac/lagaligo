@@ -38,6 +38,37 @@ function isPageSummary(value: unknown): value is PageSummary {
   return typeof page?.page_id === "string" && typeof page.source?.holder === "string" && typeof page.transcription?.status === "string";
 }
 
+export type PageTextState<T> = { kind: "idle" } | { kind: "loading" } | { kind: "ok"; page: T } | { kind: "unavailable"; code: string };
+
+/** Reads the stored text of a page (no Engine reading). Nothing is fetched without a page id. */
+export function usePageText<T extends { page_id: string }>(pageId: string | undefined): PageTextState<T> {
+  const [state, setState] = useState<PageTextState<T>>(pageId ? { kind: "loading" } : { kind: "idle" });
+  useEffect(() => {
+    if (!pageId) {
+      setState({ kind: "idle" });
+      return;
+    }
+    setState({ kind: "loading" });
+    const controller = new AbortController();
+    fetch(`/api/manuscript/pages/${encodeURIComponent(pageId)}/text`, { signal: controller.signal, headers: { accept: "application/json" } })
+      .then(async (response) => {
+        const body = (await response.json()) as { page?: T; error?: { code?: string } };
+        if (response.ok && typeof body.page?.page_id === "string") {
+          setState({ kind: "ok", page: body.page });
+        } else {
+          setState({ kind: "unavailable", code: body.error?.code ?? `http_${response.status}` });
+        }
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        console.error("page text could not be read", error);
+        setState({ kind: "unavailable", code: "backend_unreachable" });
+      });
+    return () => controller.abort();
+  }, [pageId]);
+  return state;
+}
+
 /** Reads the demo page summary. The page is unavailable when the backend says so or answers something else. */
 export function useManuscriptIndex(): IndexState {
   const [state, setState] = useState<IndexState>({ kind: "loading" });
