@@ -47,14 +47,14 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 7.5 Unit tests: the marker comes from the received tier and no tier is computed in the viewer (a test searches the viewer code); counts per tier equal the listed words; translator, feedback, and report links are built right (kind `line_reading` and the ids); marks and unreadable words are not sent; "Edition 2017" matches the citation of the real file. _Requirements: 2.7, 3.2, 8.6 to 8.8_
   - [x] 7.6 Home page link to the viewer. _Requirements: 1_
 
-- [ ] 8. Real page in the app
+- [x] 8. Real page in the app
   - [x] 8.1 Local run with the real page. Look at screenshots at 100 and 200 percent zoom. Do not adjust the owner's file. _Requirements: 1.9_
   - [x] 8.1a Add `scripts/shots/overlay-boxes.ps1`: one image of the page with every line box and word box drawn over the Page image (word ids small, split pairs in a second color, approximate boxes dashed), written to `scripts/shots/out/`. The owner checks it by eye. Accuracy cannot be measured, because no true word boxes exist. Report what the image shows as it is, without an accuracy number. _Requirements: 1.9_
   - [x] 8.2 Check that every Word's menu shows Lontara, Edition Latin, and candidates, and that split words show the candidates of the whole word with the note. _Requirements: 3_
 
 - [ ] 9. Real-browser checks
-  - [ ] 9.1 Extend `scripts/shots` with: keyboard path (Tab, Enter, arrows, Escape, focus return), a tap on a small screen, selection of a phrase and a line, the menu of an in-scope word, an out-of-scope word, and a split word, and the report action opening the form with context. _Requirements: 8.9, 8.10, 12.3_
-  - [ ] 9.2 No horizontal overflow at 390 px on the viewer, menu, feedback, Disclaimer, and Privacy pages in both languages. Mixed-language check on all new pages. Look at the screenshots: text inside boxes, contrast enough. _Requirements: 8.11, 10.4, 12.3_
+  - [x] 9.1 Extend `scripts/shots` with: keyboard path (Tab, Enter, arrows, Escape, focus return), a tap on a small screen, selection of a phrase and a line, the menu of an in-scope word, an out-of-scope word, and a split word, and the report action opening the form with context. _Requirements: 8.9, 8.10, 12.3_
+  - [x] 9.2 No horizontal overflow at 390 px on the viewer, menu, feedback, Disclaimer, and Privacy pages in both languages. Mixed-language check on all new pages. Look at the screenshots: text inside boxes, contrast enough. _Requirements: 8.11, 10.4, 12.3_
 
 - [ ] 10. Release checks
   - [ ] 10.1 Run all tests in Docker. Show the output. _Requirements: 12.1_

@@ -93,6 +93,8 @@ for (const { name, url, wait } of [
   { name: "en-feedback-narrow", url: `/en/feedback?${FEEDBACK_CONTEXT}`, wait: ".context-chip" },
   { name: "id-feedback-narrow", url: `/id/feedback?${FEEDBACK_CONTEXT}`, wait: ".context-chip" },
   { name: "en-viewer-narrow", url: "/en/manuscript", wait: ".ms-list" },
+  { name: "id-viewer-narrow", url: "/id/manuscript", wait: ".ms-list" },
+  { name: "en-viewer-menu-narrow", url: "/en/manuscript?sel=l05w08", wait: ".reading-menu .word-result" },
   { name: "id-viewer-menu-narrow", url: "/id/manuscript?sel=l05w08", wait: ".reading-menu .word-result" },
 ]) {
   const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
