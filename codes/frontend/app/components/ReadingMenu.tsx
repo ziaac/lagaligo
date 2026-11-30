@@ -4,6 +4,7 @@ import { EdLatin } from "~/components/EdLatin";
 import { LontaraText } from "~/components/LontaraText";
 import { SelectionSkeleton, WordResult, useSelectionDecode } from "~/components/SelectionResult";
 import { TierBadge } from "~/components/TierBadge";
+import { VerseBox } from "~/components/VerseBox";
 import { useLang, useT } from "~/i18n/context";
 import {
   extendSelection,
@@ -96,6 +97,7 @@ export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
           </section>
         ) : null}
 
+        {isWholeLine ? <VerseBox pageId={page.page_id} lineNumber={line.number} /> : null}
         {words.map((word) => (
           <section key={word.id} className="menu-word">
             {words.length > 1 ? <h3 className="menu-word-title">{t("viewer.menu.word", { n: line.words.indexOf(word) + 1 })}</h3> : null}

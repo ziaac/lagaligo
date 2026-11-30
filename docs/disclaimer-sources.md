@@ -48,6 +48,9 @@ Each statement of `/:lang/disclaimer` (keys `disclaimer.*` in `codes/frontend/ap
 | `disclaimer.claims.modern` | `docs/modern-spelling.md` | Of the 109 words that have evidence and a whole Lontara word, 53 match exactly (49%) and 67 match when q is ignored (61%). |
 | `disclaimer.claims.modern` | `docs/modern-spelling.md` | The Lontara of the page was derived from the edition's Latin by rule (`transcription.method`). A match is therefore a consistency check of the table against the edition, not an independent proof. |
 | `disclaimer.claims.modern` | `docs/modern-spelling.md` | Every rule is flagged: derived from data and convention, not reviewed by a Lontara reader. |
+| `disclaimer.claims.verses` | `resources/manuscript/page-001.json` | "citation": "La Galigo menurut naskah NBG 188, jilid 1, ed. 2. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre. Jakarta: Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017, pp. 62-64" |
+| `disclaimer.claims.verses` | `resources/manuscript/page-001.json` | "licence": "CC BY-NC 4.0 as stated by oxis.org" |
+| `disclaimer.claims.verses` | `resources/README.md` | Text and translation: the 2017 edition (see below), pp. 62 to 65; verse k of the translation pairs with verse k of the Bugis text. |
 | `disclaimer.markers.proven` | `.kiro/steering/product.md` | Proven: a fact the code checks itself. |
 | `disclaimer.markers.flagged` | `.kiro/steering/product.md` | Flagged: supported by something that has not been audited, or depends on a mapping that is not validated. |
 | `disclaimer.markers.out_of_scope` | `.kiro/steering/product.md` | Out of scope: the method cannot say. |

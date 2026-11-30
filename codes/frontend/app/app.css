@@ -100,6 +100,12 @@ a { color: var(--accent); }
 .summary-reading, .summary-meaning { overflow-wrap: anywhere; }
 .summary-note { margin: 0; }
 .line-match { background: var(--panel-2); border-top: 2px solid var(--accent); border-radius: 0 0 0.4rem 0.4rem; padding: 0.7rem 1rem; display: grid; gap: 0.3rem; justify-items: start; }
+.verse-box { display: grid; gap: 0.75rem; }
+.verse-box h3 { margin: 0; display: flex; align-items: center; gap: 0.4rem; }
+.verse { display: grid; gap: 0.15rem; padding-top: 0.6rem; border-top: 1px solid var(--hairline); }
+.verse p { margin: 0; }
+.verse-bugis { overflow-wrap: anywhere; }
+.verse-id { overflow-wrap: anywhere; }
 .line-match p { margin: 0; }
 .line-match-title { font-weight: 600; }
 .syllable-table { width: 100%; border-collapse: collapse; }

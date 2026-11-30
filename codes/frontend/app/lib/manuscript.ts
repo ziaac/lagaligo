@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { VersesFile } from "./verses";
 
 /** Provenance of the demo page, as the Page file states it (GET /api/manuscript). */
 export type PageSource = {
@@ -91,5 +92,37 @@ export function useManuscriptIndex(): IndexState {
       });
     return () => controller.abort();
   }, []);
+  return state;
+}
+
+export type VersesState = { kind: "idle" } | { kind: "loading" } | { kind: "ok"; page: VersesFile } | { kind: "unavailable"; code: string };
+
+/** Reads the verses of the edition for a page. A failure is logged and reported as `unavailable`, never as no verses. */
+export function useVerses(pageId: string | undefined): VersesState {
+  const [state, setState] = useState<VersesState>(pageId ? { kind: "loading" } : { kind: "idle" });
+  useEffect(() => {
+    if (!pageId) {
+      setState({ kind: "idle" });
+      return;
+    }
+    setState({ kind: "loading" });
+    const controller = new AbortController();
+    fetch(`/api/manuscript/pages/${encodeURIComponent(pageId)}/verses`, { signal: controller.signal, headers: { accept: "application/json" } })
+      .then(async (response) => {
+        const body = (await response.json()) as { verses?: VersesFile; error?: { code?: string } };
+        if (response.ok && Array.isArray(body.verses?.verses)) {
+          setState({ kind: "ok", page: body.verses });
+        } else {
+          console.error("the verses are not available", body.error?.code ?? `http_${response.status}`);
+          setState({ kind: "unavailable", code: body.error?.code ?? `http_${response.status}` });
+        }
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        console.error("the verses could not be read", error);
+        setState({ kind: "unavailable", code: "backend_unreachable" });
+      });
+    return () => controller.abort();
+  }, [pageId]);
   return state;
 }

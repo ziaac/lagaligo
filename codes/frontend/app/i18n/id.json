@@ -314,5 +314,13 @@
   "match.edition": "Edisi 2017:",
   "match.link": "Lihat baris ini di halaman naskah",
   "decode.modern.tip": "Ejaan modern diturunkan dari ejaan Matthes dengan tabel aturan, belum ditinjau pembaca Lontara. Hamzah (q) tidak ditulis Matthes, jadi tidak muncul di sini.",
-  "disclaimer.claims.modern": "Ejaan modern sebuah bacaan diturunkan dari ejaan Matthes dengan tabel aturan yang belum ditinjau pembaca Lontara. Dari 218 kata halaman demo, 53 kata cocok persis dengan ejaan edisi 2017. Dari 109 kata yang punya bukti leksikon dan Lontara utuh, 53 kata (49 persen) cocok persis dan 67 kata (61 persen) cocok bila hamzah q diabaikan. Ini cek konsistensi pada satu halaman yang Lontaranya sendiri diturunkan dari Latin edisi, bukan bukti. Rincian: docs/modern-spelling.md."
+  "disclaimer.claims.modern": "Ejaan modern sebuah bacaan diturunkan dari ejaan Matthes dengan tabel aturan yang belum ditinjau pembaca Lontara. Dari 218 kata halaman demo, 53 kata cocok persis dengan ejaan edisi 2017. Dari 109 kata yang punya bukti leksikon dan Lontara utuh, 53 kata (49 persen) cocok persis dan 67 kata (61 persen) cocok bila hamzah q diabaikan. Ini cek konsistensi pada satu halaman yang Lontaranya sendiri diturunkan dari Latin edisi, bukan bukti. Rincian: docs/modern-spelling.md.",
+  "verse.label": "Terjemahan Indonesia (edisi 2017)",
+  "verse.tip": "Terjemahan ini untuk bait utuh edisi, bukan untuk kata per kata. Teksnya ditampilkan apa adanya dari edisi dan tidak diterjemahkan oleh aplikasi ini. Teks edisi tidak dibandingkan dengan ejaan Matthes atau dengan bacaan aplikasi ini.",
+  "verse.title": "Judul",
+  "verse.n": "Bait {n}",
+  "verse.continues_on": "Bait ini berlanjut di baris {n}.",
+  "verse.continues_from": "Bait ini dimulai di baris {n}.",
+  "verse.unavailable": "Bait edisi tidak dapat dimuat.",
+  "disclaimer.claims.verses": "Teks Bugis dan terjemahan Indonesia bait berasal dari edisi La Galigo menurut naskah NBG 188, jilid 1, ed. 2 (Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017), dipakai dengan lisensi CC BY-NC 4.0 sebagaimana dinyatakan oxis.org. Teks ditampilkan apa adanya. Terjemahan per bait, bukan per kata, dan tidak dibandingkan dengan ejaan Matthes atau dengan bacaan aplikasi ini. Lisensi MIT proyek ini hanya mencakup kode."
 }

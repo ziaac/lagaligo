@@ -123,6 +123,7 @@ services:
       - ./docs:/sources/docs:ro
       - ./resources/README.md:/sources/resources/README.md:ro
       - ./resources/manuscript/page-001.json:/sources/resources/manuscript/page-001.json:ro
+      - ./resources/manuscript/page-001.verses.json:/sources/resources/manuscript/page-001.verses.json:ro
       - ./.kiro/steering/product.md:/sources/.kiro/steering/product.md:ro
       - ./README.md:/sources/README.md:ro
       - ./codes/backend/migrations:/sources/codes/backend/migrations:ro

@@ -314,5 +314,13 @@
   "match.edition": "Edition 2017:",
   "match.link": "Show the line on the manuscript page",
   "decode.modern.tip": "Modern spelling is derived from the Matthes spelling with a table of rules, not yet reviewed by a reader of Lontara. The glottal stop (q) is not written by Matthes, so it does not appear here.",
-  "disclaimer.claims.modern": "The modern spelling of a reading is derived from the Matthes spelling with a table of rules that no reader of Lontara has reviewed. Of the 218 words of the demo page, 53 matched the spelling of the 2017 edition exactly. Of the 109 words that have lexicon evidence and a whole Lontara word, 53 words (49 percent) matched exactly and 67 words (61 percent) matched when the glottal stop q is ignored. This is a consistency check on one page whose Lontara was itself derived from the Latin of the edition, not a proof. Details: docs/modern-spelling.md."
+  "disclaimer.claims.modern": "The modern spelling of a reading is derived from the Matthes spelling with a table of rules that no reader of Lontara has reviewed. Of the 218 words of the demo page, 53 matched the spelling of the 2017 edition exactly. Of the 109 words that have lexicon evidence and a whole Lontara word, 53 words (49 percent) matched exactly and 67 words (61 percent) matched when the glottal stop q is ignored. This is a consistency check on one page whose Lontara was itself derived from the Latin of the edition, not a proof. Details: docs/modern-spelling.md.",
+  "verse.label": "Indonesian translation (2017 edition)",
+  "verse.tip": "The translation is of whole verses of the edition, not of single words. It is shown as printed, in Indonesian, and is not translated by this app. The edition text is not compared with the Matthes spelling or with the readings of this app.",
+  "verse.title": "Title",
+  "verse.n": "Verse {n}",
+  "verse.continues_on": "This verse continues on line {n}.",
+  "verse.continues_from": "This verse begins on line {n}.",
+  "verse.unavailable": "The verses of the edition could not be loaded.",
+  "disclaimer.claims.verses": "The Bugis text and the Indonesian translation of the verses come from the edition La Galigo menurut naskah NBG 188, jilid 1, ed. 2 (Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017), used under CC BY-NC 4.0 as stated by oxis.org. They are shown as printed. The translation is by verse, not by word, and is not compared with the Matthes spelling or with the readings of this app. The MIT licence of this project covers code only."
 }
