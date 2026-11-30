@@ -247,7 +247,6 @@
   "viewer.zoom.out": "Perkecil",
   "viewer.zoom.in": "Perbesar",
   "viewer.zoom.level": "{n} persen",
-  "viewer.text.hide": "Sembunyikan teks",
   "viewer.text.show": "Tampilkan teks",
   "viewer.image.label": "Gambar halaman dengan kata-katanya",
   "viewer.image.failed": "Gambar halaman tidak dapat dimuat. Kata-kata ditampilkan sebagai daftar.",

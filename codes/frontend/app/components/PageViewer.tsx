@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { WordButton } from "~/components/WordButton";
 import { useLang, useT } from "~/i18n/context";
 import { boxStyle, orderedLines, type ViewerLine, type ViewerPage, type ViewerWord } from "~/lib/viewer";
@@ -21,10 +21,34 @@ export function PageViewer({ page, imageUrl, zoom, onImageError, ...view }: View
   const t = useT();
   const lang = useLang();
   const [loaded, setLoaded] = useState(false);
+  const canvas = useRef<HTMLDivElement>(null);
+  // Fit every shown text into its box: measure it once the font is loaded and shrink it where it is wider. The size is
+  // in units of the canvas width, so the same factor holds at every zoom level.
+  useEffect(() => {
+    if (!view.showText || !canvas.current) return;
+    let cancelled = false;
+    const root = canvas.current;
+    const fit = () => {
+      if (cancelled) return;
+      for (const text of root.querySelectorAll<HTMLElement>(".word-box .word-text")) {
+        text.style.setProperty("--fit", "1");
+        const box = text.parentElement;
+        if (!box) continue;
+        const room = box.clientWidth - 2;
+        const width = text.getBoundingClientRect().width;
+        if (width > room && width > 0) text.style.setProperty("--fit", (room / width).toFixed(3));
+      }
+    };
+    const fonts = typeof document !== "undefined" && "fonts" in document ? document.fonts.ready : Promise.resolve();
+    fonts.then(() => requestAnimationFrame(fit)).catch((error: unknown) => console.error("the text could not be fitted", error));
+    return () => {
+      cancelled = true;
+    };
+  }, [view.showText, page]);
   const canvasStyle = { width: `${zoom}%`, aspectRatio: `${page.image.width} / ${page.image.height}` } as CSSProperties;
   return (
     <div className="ms-frame" role="group" aria-label={t("viewer.image.label")}>
-      <div className={loaded ? "ms-canvas" : "ms-canvas is-loading"} style={canvasStyle}>
+      <div ref={canvas} className={["ms-canvas", loaded ? "" : "is-loading", view.showText ? "text-shown" : "text-hidden"].filter(Boolean).join(" ")} style={canvasStyle}>
         <img
           className="ms-image"
           src={imageUrl}
@@ -57,7 +81,7 @@ export function PageViewer({ page, imageUrl, zoom, onImageError, ...view }: View
                 line={line}
                 index={index}
                 variant="box"
-                style={boxStyle(word.box, page) as CSSProperties}
+                style={boxStyle(word.box, page, word.lontara) as CSSProperties}
                 showText={view.showText}
                 focusable={view.activeId === word.id}
                 selected={view.selectedIds.includes(word.id)}

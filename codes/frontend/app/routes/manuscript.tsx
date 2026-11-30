@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { ListView, PageViewer } from "~/components/PageViewer";
 import { ReadingMenu } from "~/components/ReadingMenu";
+import { TextToggle } from "~/components/TextToggle";
 import { ViewerLegend } from "~/components/ViewerLegend";
 import { wordDomId } from "~/components/WordButton";
 import { useLang, useT } from "~/i18n/context";
@@ -13,7 +14,9 @@ import {
   countMarkers,
   neighbour,
   parseSelection,
+  readShowText,
   selectionParam,
+  writeShowText,
   wordsInOrder,
   type PageAnswer,
   type Selection,
@@ -65,13 +68,22 @@ export default function Manuscript() {
   const [params, setParams] = useSearchParams();
   const [view, setView] = useState<"image" | "list">("image");
   const [zoomIndex, setZoomIndex] = useState(0);
-  const [showText, setShowText] = useState(true);
+  // The derived text is hidden at first, so the original hand is seen. The choice is remembered for the session.
+  const [showText, setShowText] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const [activeId, setActiveId] = useState<string | undefined>(undefined);
 
   // On a narrow screen the boxes are smaller than a finger, so the list view is the default there.
   useEffect(() => {
     if (window.matchMedia(NARROW).matches) setView("list");
+    setShowText(readShowText(window.sessionStorage));
+  }, []);
+
+  const toggleText = useCallback(() => {
+    setShowText((shown) => {
+      writeShowText(window.sessionStorage, !shown);
+      return !shown;
+    });
   }, []);
 
   const answer = pageState.kind === "ok" ? pageState.answer : undefined;
@@ -205,9 +217,7 @@ export default function Manuscript() {
               </div>
             ) : null}
             {currentView === "image" ? (
-              <button type="button" className="mode-option toggle-text" aria-pressed={showText} onClick={() => setShowText((s) => !s)}>
-                {t(showText ? "viewer.text.hide" : "viewer.text.show")}
-              </button>
+              <TextToggle shown={showText} onToggle={toggleText} />
             ) : null}
           </div>
           <ViewerLegend counts={counts} />

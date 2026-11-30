@@ -247,7 +247,6 @@
   "viewer.zoom.out": "Zoom out",
   "viewer.zoom.in": "Zoom in",
   "viewer.zoom.level": "{n} percent",
-  "viewer.text.hide": "Hide text",
   "viewer.text.show": "Show text",
   "viewer.image.label": "Page image with its words",
   "viewer.image.failed": "The page image could not be loaded. The words are shown as a list.",

@@ -1,13 +1,22 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { PageViewer } from "~/components/PageViewer";
+import { TextToggle } from "~/components/TextToggle";
+import { LangProvider } from "~/i18n/context";
 import { LANGS, t, type MessageKey } from "~/i18n";
 import type { Tier } from "./api";
 import { parseFeedbackQuery } from "./feedback";
 import { tierKey } from "./reasons";
 import {
+  boxStyle,
   countMarkers,
   decodeTexts,
+  lontaraWidthEm,
+  readShowText,
+  writeShowText,
   extendSelection,
   neighbour,
   parseSelection,
@@ -104,6 +113,7 @@ describe("markers", () => {
       "app/components/SelectionResult.tsx",
       "app/components/ViewerLegend.tsx",
       "app/components/EdLatin.tsx",
+      "app/components/TextToggle.tsx",
     ];
     for (const file of files) {
       const code = readFileSync(file, "utf8");
@@ -165,6 +175,79 @@ describe("links of the menu", () => {
     expect(parseFeedbackQuery(feedback.searchParams)).toEqual({ kind: undefined, context: { page_id: "fake", line_id: "a", word_ids: ["a1", "m1"] } });
     const report = new URL(selectionFeedbackHref("en", page, selection, "line_reading"), "http://x");
     expect(parseFeedbackQuery(report.searchParams).kind).toBe("line_reading");
+  });
+});
+
+describe("the text on the image", () => {
+  const render = (showText: boolean, lang: "en" | "id" = "en") =>
+    renderToStaticMarkup(
+      createElement(
+        LangProvider,
+        { value: lang },
+        createElement(PageViewer, {
+          page,
+          imageUrl: "/x.png",
+          zoom: 100,
+          onImageError: () => {},
+          showText,
+          selectedIds: [],
+          activeId: "a1",
+          onOpen: () => {},
+          onSelectLine: () => {},
+          onKeyDown: () => {},
+        }),
+      ),
+    );
+
+  it("is hidden at first: no text is drawn, every word stays a button", () => {
+    const html = render(false);
+    expect(html).toContain("text-hidden");
+    expect(html).not.toContain("word-text");
+    expect(html.match(/class="word-button/g)?.length).toBe(6);
+  });
+
+  it("is drawn when shown", () => {
+    const html = render(true);
+    expect(html).toContain("text-shown");
+    expect(html.match(/class="word-text/g)?.length).toBe(5);
+  });
+
+  it("is hidden unless it was shown earlier in the session", () => {
+    const store = new Map<string, string>();
+    const storage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) };
+    expect(readShowText(undefined)).toBe(false);
+    expect(readShowText(storage)).toBe(false);
+    writeShowText(storage, true);
+    expect(readShowText(storage)).toBe(true);
+    writeShowText(storage, false);
+    expect(readShowText(storage)).toBe(false);
+    const broken = {
+      getItem: () => {
+        throw new Error("blocked");
+      },
+    };
+    expect(readShowText(broken)).toBe(false);
+  });
+
+  it("has one switch with the same label in both states, its state in aria-pressed", () => {
+    for (const lang of LANGS) {
+      for (const shown of [false, true]) {
+        const html = renderToStaticMarkup(createElement(LangProvider, { value: lang }, createElement(TextToggle, { shown, onToggle: () => {} })));
+        expect(html).toContain(`aria-pressed="${shown}"`);
+        expect(html).toContain(t(lang, "viewer.text.show"));
+      }
+    }
+    expect(t("en", "viewer.text.show")).toBe("Show text");
+    expect(t("id", "viewer.text.show")).toBe("Tampilkan teks");
+  });
+
+  it("gets a size at which its estimated width fits the box", () => {
+    const wide = boxStyle([0, 0, 50, 20], page, "\u1a00\u1a01\u1a02\u1a03\u1a04\u1a05");
+    const size = parseFloat(wide["--word-size"]);
+    // 6 letters of about 0.8 em must fit 50 percent of the width (in cqw).
+    expect(size * lontaraWidthEm("\u1a00\u1a01\u1a02\u1a03\u1a04\u1a05")).toBeLessThanOrEqual(50);
+    const short = boxStyle([0, 0, 50, 10], page, "\u1a00");
+    expect(parseFloat(short["--word-size"])).toBeCloseTo(10 * 0.62, 3);
   });
 });
 

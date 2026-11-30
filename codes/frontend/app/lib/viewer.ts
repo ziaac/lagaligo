@@ -159,18 +159,60 @@ export function neighbour(page: ViewerPage, id: string, key: "ArrowLeft" | "Arro
   return target.words[Math.min(all[at].index, target.words.length - 1)].id;
 }
 
-/** Position of a box in percent of the image, so that it scales with the image without a script. */
-export function boxStyle(box: [number, number, number, number], page: ViewerPage): Record<string, string> {
+/**
+ * Width of a Lontara text in em, estimated from its code points: a letter (U+1A00 to U+1A16) takes about 0.8 em, a
+ * vowel sign written beside the letter (e, o, ae, U+1A19 to U+1A1B) about 0.45 em, and the signs i and u (above and
+ * below the letter) take no width. It is an estimate, used only to choose a text size that fits the box.
+ */
+export function lontaraWidthEm(text: string): number {
+  let em = 0;
+  for (const ch of text) {
+    const code = ch.codePointAt(0) ?? 0;
+    if (code >= 0x1a00 && code <= 0x1a16) em += 0.8;
+    else if (code >= 0x1a19 && code <= 0x1a1b) em += 0.45;
+    else if (code === 0x1a1e || code === 0x1a1f) em += 0.5;
+  }
+  return Math.max(em, 0.8);
+}
+
+/**
+ * Position of a box in percent of the image, so that it scales with the image without a script. The text size is
+ * the smaller of: a share of the box height, and the size at which the estimated width of the text fits the box.
+ * Both are in units of the canvas width (container query units), so the text scales with the zoom.
+ */
+export function boxStyle(box: [number, number, number, number], page: ViewerPage, text?: string | null): Record<string, string> {
   const [x, y, w, h] = box;
   const { width, height } = page.image;
+  const byHeight = (h / width) * 100 * 0.62;
+  const byWidth = text ? ((w / width) * 100 * 0.94) / lontaraWidthEm(text) : byHeight;
   return {
     left: `${(x / width) * 100}%`,
     top: `${(y / height) * 100}%`,
     width: `${(w / width) * 100}%`,
     height: `${(h / height) * 100}%`,
-    // The text size follows the box height, in units of the canvas width (container query units).
-    "--word-size": `${((h / width) * 100 * 0.62).toFixed(3)}cqw`,
+    "--word-size": `${Math.min(byHeight, byWidth).toFixed(3)}cqw`,
   };
+}
+
+/** The key under which the text choice is remembered for the session of the browser. */
+export const SHOW_TEXT_KEY = "lagaligo.viewer.showText";
+
+/** The text on the image is hidden unless it was shown earlier in this session. */
+export function readShowText(storage: Pick<Storage, "getItem"> | undefined): boolean {
+  try {
+    return storage?.getItem(SHOW_TEXT_KEY) === "1";
+  } catch (error) {
+    console.error("the text choice could not be read", error);
+    return false;
+  }
+}
+
+export function writeShowText(storage: Pick<Storage, "setItem"> | undefined, show: boolean): void {
+  try {
+    storage?.setItem(SHOW_TEXT_KEY, show ? "1" : "0");
+  } catch (error) {
+    console.error("the text choice could not be stored", error);
+  }
 }
 
 export const ZOOM_LEVELS = [100, 150, 200, 300] as const;
