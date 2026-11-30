@@ -26,7 +26,11 @@ Each statement of `/:lang/disclaimer` (keys `disclaimer.*` in `codes/frontend/ap
 | `disclaimer.unvalidated.table` | `docs/engine-known-limits.md` | It shows consistency with the data, not accuracy on unseen words. |
 | `disclaimer.unvalidated.table` | `.kiro/steering/product.md` | every Matthes spelling rule derived from data are flagged ("derived from data, not reviewed by a Lontara reader") |
 | `disclaimer.unvalidated.glyphs` | `resources/README.md` | Whether the models read the glyph shapes or derived them from the visible Latin has not been proven. |
-| `disclaimer.unvalidated.thresholds` | `docs/mapping-study.md` | (the values 3, 10 and 90 are the constants of `codes/frontend/app/lib/limits.ts`, approved by the owner as changeable choices, see the engine spec Task 2) |
+| `disclaimer.unvalidated.thresholds` | `docs/mapping-owner-notes.md` | The thresholds are approved as choices that can be changed: at least 3 occurrences for a rule, low support below 10, variable below 90 percent. |
+| `disclaimer.unvalidated.thresholds` | `scripts/mapping/derive.py` | LOW_SUPPORT = 10 |
+| `disclaimer.unvalidated.thresholds` | `scripts/mapping/derive.py` | MIN_TOTAL = 3 |
+| `disclaimer.unvalidated.thresholds` | `scripts/mapping/derive.py` | VARIABLE_SHARE = 0.9 |
+| `disclaimer.unvalidated.thresholds` | `codes/frontend/app/lib/limits.ts` | export const THRESHOLDS = { min: 3, low: 10, share: 90 } as const; |
 | `disclaimer.claims.scope` | `.kiro/steering/product.md` | The app does not claim to read arbitrary manuscripts. |
 | `disclaimer.claims.scope` | `.kiro/steering/product.md` | word segmentation of unspaced text, meaning of whole sentences |
 | `disclaimer.claims.gloss` | `resources/README.md` | Glosses (`gloss_en`, `gloss_id`) are machine translations of the Dutch headword. They are not definitions of the Bugis word. `gloss_unsure` marks 237 uncertain ones. |
@@ -48,4 +52,15 @@ Each statement of `/:lang/disclaimer` (keys `disclaimer.*` in `codes/frontend/ap
 
 ## Check result
 
-Line by line against the sources on 2026-11-30: every passage above is found in its file (see the script). One statement has no document passage: the thresholds 3, 10 and 90 are constants in the code, carried over unchanged from the translator page of the engine spec.
+Line by line against the sources on 2026-11-30: every passage above is found in its file (see the script).
+
+## Where the thresholds 3, 10 and 90 come from
+
+The statement `disclaimer.unvalidated.thresholds` puts the numbers in through placeholders, so the number test of the frontend does not see them. Their history:
+
+1. They were chosen in the mapping study (engine spec Task 2) as the constants `MIN_TOTAL = 3`, `LOW_SUPPORT = 10` and `VARIABLE_SHARE = 0.9` in `scripts/mapping/derive.py`, lines 31 to 33. `docs/mapping-study.md` (section "Thresholds", line 19) explains them.
+2. The owner approved them as changeable choices. This is recorded in `docs/mapping-owner-notes.md`, line 10.
+3. The translator page showed them in the old limits panel: constant `THRESHOLDS` in `codes/frontend/app/components/LimitsPanel.tsx`, line 4, added in commit `0f9801d` (2026-11-30). The sentence was the key `limits.thresholds`.
+4. Task 5 of the manuscript viewer spec removed the panel (commit `b5b90e1`). The constant moved unchanged to `codes/frontend/app/lib/limits.ts`, line 2, and the sentence moved unchanged to the key `disclaimer.unvalidated.thresholds`.
+
+If a threshold changes in `derive.py`, the constant in `limits.ts` must change with it. The check script above fails when the two no longer show the same values in the passages of this table.
