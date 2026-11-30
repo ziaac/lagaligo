@@ -1,15 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { CandidateRow } from "~/components/CandidateRow";
 import { LontaraText } from "~/components/LontaraText";
 import { OutOfScopeNotice } from "~/components/OutOfScopeNotice";
+import { ReadingList } from "~/components/ReadingList";
 import { SkeletonRows } from "~/components/Skeleton";
 import { useLang, useT } from "~/i18n/context";
 import { ApiError, decodeText, type DecodeWord } from "~/lib/api";
 import { decodeTexts, translatorHref, type ViewerWord } from "~/lib/viewer";
 
-/** How many readings the menu shows per word. The full list (capped by the Engine) is in the translator. */
-export const MENU_CANDIDATES = 5;
 
 type State = { kind: "loading" } | { kind: "ok"; words: DecodeWord[] } | { kind: "error"; code: string };
 
@@ -46,7 +44,6 @@ export function WordResult({ word, decoded }: { word: ViewerWord; decoded: Decod
   if (word.kind === "mark") return <p className="muted">{t("viewer.mark.no_reading")}</p>;
   if (!reading?.decoded_text) return <p className="notice notice-oos">{t("viewer.reason.not_transcribed")}</p>;
   if (!decoded) return <p className="notice notice-warn">{t("viewer.result.missing")}</p>;
-  const shown = decoded.candidates.slice(0, MENU_CANDIDATES);
   const href = translatorHref(lang, [word]);
   return (
     <div className="word-result">
@@ -63,15 +60,12 @@ export function WordResult({ word, decoded }: { word: ViewerWord; decoded: Decod
           <p className={decoded.order_is_fixed_rule_only ? "notice notice-fixed" : "notice notice-evidence"} role="note">
             {decoded.order_is_fixed_rule_only ? t("viewer.order.fixed") : t("viewer.order.evidence")}
           </p>
-          <ol className="candidate-list">
-            {shown.map((candidate, i) => (
-              <CandidateRow key={candidate.latin} rank={i + 1} candidate={candidate} entries={decoded.entries} />
-            ))}
-          </ol>
-          <p className="muted">
-            {t("viewer.result.count", { shown: shown.length, total: decoded.total_candidates })}{" "}
-            {href && shown.length < decoded.total_candidates ? <Link to={href}>{t("viewer.result.full")}</Link> : null}
-          </p>
+          <ReadingList word={decoded} />
+          {href ? (
+            <p className="muted">
+              <Link to={href}>{t("viewer.result.full")}</Link>
+            </p>
+          ) : null}
         </>
       )}
     </div>

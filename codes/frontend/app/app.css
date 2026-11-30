@@ -76,23 +76,31 @@ a { color: var(--accent); }
 .muted { color: var(--muted); }
 .plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
 .plain-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
-.syllable-strip { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; padding: 0; }
-.syllable-cell { background: var(--panel-2); border-radius: 0.4rem; padding: 0.5rem 0.75rem; display: grid; gap: 0.35rem; justify-items: start; }
+.readings-heading { margin: 0; display: flex; align-items: center; gap: 0.4rem; font-size: 1.1rem; }
+.word-card { gap: 0.6rem; }
+.letters-line { margin: 0; }
+.letters-line .lontara { font-size: 1.1rem; }
+.reading-block { display: grid; gap: 0.5rem; }
+.reading-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.reading { display: grid; gap: 0.25rem; padding: 0.6rem 0; border-top: 1px solid var(--hairline); }
+.reading:first-child { border-top: 0; padding-top: 0; }
+.reading p { margin: 0; }
+.reading-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.reading-latin { font-size: 1.2rem; }
+.reading-meanings .link-button, .reading-ref .link-button { margin-left: 0.4rem; font-size: 0.85rem; }
+.others { display: grid; gap: 0.35rem; justify-items: start; }
+.others-list { margin: 0; overflow-wrap: anywhere; }
+.line-summary { gap: 0.6rem; }
+.summary-columns { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; }
+.summary-column { display: grid; gap: 0.2rem; align-content: start; justify-items: start; flex: 1 1 8rem; min-width: 0; border-top: 1px solid var(--hairline); padding-top: 0.5rem; }
+.summary-reading, .summary-meaning { overflow-wrap: anywhere; }
+.summary-note { margin: 0; }
+.line-match { background: var(--panel-2); border-top: 2px solid var(--accent); border-radius: 0 0 0.4rem 0.4rem; padding: 0.7rem 1rem; display: grid; gap: 0.3rem; justify-items: start; }
+.line-match p { margin: 0; }
+.line-match-title { font-weight: 600; }
 .syllable-table { width: 100%; border-collapse: collapse; }
-.syllable-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.25rem 0.5rem; border-bottom: 1px solid var(--hairline); }
+.syllable-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: 0.75rem; padding: 0.25rem 0.5rem; border-bottom: 1px solid var(--hairline); }
 .syllable-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--hairline); vertical-align: middle; }
-.candidate-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
-.candidate { background: var(--panel-2); border-radius: 0.4rem; padding: 0.75rem 1rem; display: grid; gap: 0.6rem; }
-.candidate-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
-.candidate-rank { color: var(--muted); font-size: 0.85rem; min-width: 3rem; }
-.candidate-latin { font-size: 1.3rem; }
-.evidence-list { display: grid; gap: 0.6rem; }
-.evidence-card { background: var(--panel); border-radius: 0.4rem; padding: 0.6rem 0.85rem; display: grid; gap: 0.35rem; }
-.evidence-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
-.evidence-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; }
-.gloss { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-.gloss-text { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
-.gloss-none { color: var(--muted); font-style: italic; }
 
 /* Chips and levels */
 .chip { display: inline-flex; align-items: center; gap: 0.3rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.8rem; color: var(--ink); }
@@ -125,11 +133,9 @@ a { color: var(--accent); }
 .t-latin { font-weight: 650; overflow-wrap: anywhere; }
 .t-gloss { font-style: italic; }
 .t-detail { font-size: 0.85rem; color: var(--muted); }
-.t-label { font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.t-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* The order reason of a candidate: a small dot in the color of the reason, then the text. */
-.reason-dot { display: inline-flex; align-items: center; gap: 0.35rem; }
-.reason-dot::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--muted); }
 .reason-evidence::before { background: var(--ok); }
 /* The tier as an icon: the shape of the tier, its meaning on hover, focus and tap. */
 .tier-icon { position: relative; display: inline-flex; }
@@ -241,7 +247,7 @@ a { color: var(--accent); }
 /* Tooltip (i). The text wraps and the width is limited, so it cannot run out of its box. */
 .info-tip { position: relative; display: inline-flex; }
 .info-tip-button { width: 1.2rem; height: 1.2rem; border-radius: 50%; border: 1px solid var(--muted); background: transparent; color: var(--muted); font: italic 700 0.75rem Georgia, serif; cursor: help; padding: 0; line-height: 1; }
-.info-tip-body { position: absolute; z-index: 10; top: 1.6rem; left: 0; width: max-content; max-width: min(20rem, 80vw); padding: 0.5rem 0.75rem; background: #2c2540; border: 1px solid var(--line); border-radius: 0.4rem; font: 400 0.85rem/1.4 system-ui, sans-serif; color: var(--ink); white-space: normal; overflow-wrap: anywhere; display: none; pointer-events: none; }
+.info-tip-body { position: absolute; z-index: 10; top: 1.6rem; left: 0; width: max-content; max-width: min(24rem, 80vw); padding: 0.5rem 0.75rem; background: #2c2540; border: 1px solid var(--line); border-radius: 0.4rem; font: 400 0.85rem/1.4 system-ui, sans-serif; color: var(--ink); white-space: normal; overflow-wrap: anywhere; display: none; pointer-events: none; }
 .info-tip:hover .info-tip-body, .info-tip:focus-within .info-tip-body { display: block; }
 
 /* Skeletons imitate the shape of what is coming. */

@@ -126,7 +126,7 @@ const browser = await chromium.launch();
     return page.locator(".reading-menu");
   };
   let menu = await open(inScope.id);
-  check((await menu.locator(".candidate").count()) > 0, `in-scope word ${inScope.id} shows readings`);
+  check((await menu.locator(".reading").count()) > 0, `in-scope word ${inScope.id} shows readings`);
   await page.getByRole("button", { name: en["viewer.menu.next"] }).click();
   await page.waitForFunction(() => new URL(location.href).searchParams.get("sel")?.includes(","));
   const phrase = new URL(page.url()).searchParams.get("sel");
@@ -136,7 +136,7 @@ const browser = await chromium.launch();
   check(true, `"Select whole line" selects ${inScope.line.words.length} words`);
 
   menu = await open(outOfScope.id);
-  check((await menu.locator(".notice-oos").count()) > 0 && (await menu.locator(".candidate").count()) === 0, `out-of-scope word ${outOfScope.id} shows its reason and no list`);
+  check((await menu.locator(".notice-oos").count()) > 0 && (await menu.locator(".reading").count()) === 0, `out-of-scope word ${outOfScope.id} shows its reason and no list`);
 
   menu = await open(split.id);
   check((await menu.locator(".split-note").count()) === 1, `split word ${split.id} shows the whole word`);

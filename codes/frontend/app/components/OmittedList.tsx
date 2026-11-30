@@ -5,7 +5,7 @@ import { omittedKey } from "~/lib/reasons";
 
 /**
  * The consonants that Latin writes and Lontara does not. Used for both directions. As its own section (encode) it
- * has its (i). Inside a candidate (`withTip` false) the explanation is in the (i) of "Possible readings".
+ * has its (i). With `withTip` false the explanation is elsewhere.
  */
 export function OmittedList({
   items,
@@ -13,7 +13,7 @@ export function OmittedList({
   withTip = true,
 }: {
   items: Omitted[];
-  titleKey: "encode.omitted.title" | "decode.omitted.title";
+  titleKey: "encode.omitted.title";
   withTip?: boolean;
 }) {
   const t = useT();

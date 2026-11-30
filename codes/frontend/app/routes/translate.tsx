@@ -1,8 +1,9 @@
 import { useCallback } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
-import { DecodeResultView } from "~/components/DecodeResultView";
+import { DecodedResults } from "~/components/DecodeResultView";
 import { EncodeResultView } from "~/components/EncodeResultView";
+import { LineMatchBox } from "~/components/LineMatchBox";
 import { SkeletonResult } from "~/components/Skeleton";
 import { TranslatorForm } from "~/components/TranslatorForm";
 import { useLang, useT } from "~/i18n/context";
@@ -49,8 +50,9 @@ export default function Translate() {
             <p className="notice-text">{t(`error.api.${state.code}`, { chars: MAX_CHARS, words: MAX_WORDS })}</p>
           </div>
         ) : null}
+        {state.kind === "encoded" || state.kind === "decoded" ? <LineMatchBox query={query} /> : null}
         {state.kind === "encoded" ? state.words.map((word, i) => <EncodeResultView key={`${i}-${word.input}`} word={word} index={i} />) : null}
-        {state.kind === "decoded" ? state.words.map((word, i) => <DecodeResultView key={`${i}-${word.input}`} word={word} index={i} />) : null}
+        {state.kind === "decoded" ? <DecodedResults words={state.words} /> : null}
       </section>
 
     </>

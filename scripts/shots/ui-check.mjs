@@ -83,7 +83,7 @@ for (const [lang, t] of [["en", en], ["id", id]]) {
 {
   const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
   await page.goto(`${BASE}/en/translate?mode=lontara&text=${DECODE}`, { waitUntil: "networkidle" });
-  await page.waitForSelector(".candidate-list");
+  await page.waitForSelector(".reading-list");
   const icon = page.locator(".result-head .tier-icon-button");
   const body = page.locator(".result-head .tier-icon-body");
   const label = await icon.getAttribute("aria-label");
@@ -106,7 +106,7 @@ for (const [lang, t] of [["en", en], ["id", id]]) {
   const context = await browser.newContext({ ...devices["iPhone 13"], viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto(`${BASE}/en/translate?mode=lontara&text=${DECODE}`, { waitUntil: "networkidle" });
-  await page.waitForSelector(".candidate-list");
+  await page.waitForSelector(".reading-list");
   const icon = page.locator(".result-head .tier-icon-button");
   const body = page.locator(".result-head .tier-icon-body");
   await icon.tap();
@@ -124,7 +124,7 @@ for (const [lang, t] of [["en", en], ["id", id]]) {
   for (const width of [1100, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     await page.goto(`${BASE}/${lang}/translate?mode=lontara&text=${DECODE}`, { waitUntil: "networkidle" });
-    await page.waitForSelector(".candidate-list");
+    await page.waitForSelector(".reading-list");
     const m = await page.evaluate(() => {
       const thick = [];
       for (const el of document.querySelectorAll("main *")) {
@@ -140,10 +140,18 @@ for (const [lang, t] of [["en", en], ["id", id]]) {
         thick: [...new Set(thick)].filter((x) => !/word-box|is-selected|primary-button|mode-option|text-input|example|toggle|footer|site|lang-/.test(x)),
         toConfirm: /\(to confirm\)|to confirm/.test(text),
         overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
-        infoTips: document.querySelectorAll(".result-card .info-tip-button").length,
+        infoTips: document.querySelectorAll(".results .info-tip-button").length,
+        expectedIcons:
+          document.querySelectorAll(".result-head .tier-icon-button").length +
+          document.querySelectorAll(".letters-line .tier-icon-button").length +
+          document.querySelectorAll(".reading .tier-icon-button").length,
+        spaced: [...document.querySelectorAll("body *")].filter((e) => {
+          const s = getComputedStyle(e);
+          return s.textTransform === "uppercase" || s.letterSpacing !== "normal";
+        }).length,
         tierIcons: document.querySelectorAll(".result-card .tier-icon-button").length,
         tierNames: document.querySelectorAll(".result-card .tier-name").length,
-        latin: one(".candidate-latin")?.fontWeight,
+        latin: one(".reading-latin")?.fontWeight,
         gloss: one(".t-gloss")?.fontStyle,
         detail: one(".t-detail")?.fontSize,
         label: one(".t-label")?.textTransform,
@@ -154,12 +162,13 @@ for (const [lang, t] of [["en", en], ["id", id]]) {
     check(m.thick.length === 0, `${lang} ${width}px: no border thicker than 1 px on the translator page${m.thick.length ? " (" + m.thick.slice(0, 4).join("; ") + ")" : ""}`);
     check(!m.toConfirm, `${lang} ${width}px: no "(to confirm)" on the page`);
     check(!m.overflow, `${lang} ${width}px: no sideways scroll`);
-    check(m.tierNames === 0 && m.tierIcons === 2, `${lang} ${width}px: the tier is an icon (${m.tierIcons} icons, ${m.tierNames} names)`);
-    check(m.infoTips <= 2, `${lang} ${width}px: ${m.infoTips} (i) icons on the result (was 23)`);
-    check(Number(m.latin) >= 600 && m.gloss === "italic" && m.label === "uppercase" && parseFloat(m.detail) < 15 && parseFloat(m.labelSize) < 13 && parseFloat(m.lontara) >= 28,
+    check(m.tierNames === 0 && m.tierIcons === m.expectedIcons, `${lang} ${width}px: the tier is an icon (${m.tierIcons} icons, expected ${m.expectedIcons}: head, letters with a note, one per reading; ${m.tierNames} names)`);
+    check(m.infoTips === 1, `${lang} ${width}px: ${m.infoTips} (i) icon on the result (was 23)`);
+    check(m.spaced === 0, `${lang} ${width}px: no uppercase and no letter spacing on any element (${m.spaced} found)`);
+    check(Number(m.latin) >= 600 && m.gloss === "italic" && m.label === "none" && parseFloat(m.detail) < 15 && parseFloat(m.labelSize) < 13 && parseFloat(m.lontara) >= 28,
       `${lang} ${width}px: type styles (Latin ${m.latin}, gloss ${m.gloss}, label ${m.label} ${m.labelSize}, detail ${m.detail}, Lontara ${m.lontara})`);
     if (width === 1100) {
-      const unconfirmed = await page.locator(".syllable-cell .tier-icon-button").first().getAttribute("aria-label");
+      const unconfirmed = await page.locator(".letters-line .tier-icon-button").first().getAttribute("aria-label");
       check(unconfirmed.includes(t["decode.roman.unconfirmed"].replace("{sign}", "e")), `${lang}: the unconfirmed romanization is said in the explanation of the icon`);
     }
     await page.close();

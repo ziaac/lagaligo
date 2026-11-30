@@ -59,7 +59,7 @@ for (const id of ids) {
     if (latin !== word.edition_latin) problems.push(`${id}: edition Latin "${latin}" is not the stored "${word.edition_latin}"`);
     if (!text.includes(en["viewer.edition.label"])) problems.push(`${id}: no edition source label`);
     if (!labels.includes(en["viewer.menu.engine"])) problems.push(`${id}: no engine label`);
-    const candidates = await menu.locator(".candidate").count();
+    const candidates = await menu.locator(".reading").count();
     const oos = await menu.locator(".notice-oos").count();
     if (candidates > 0) tally.withCandidates += 1;
     if (oos > 0) tally.outOfScope += 1;

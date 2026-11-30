@@ -6,7 +6,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
-import { DecodeResultView, READINGS_TIP_KEYS } from "~/components/DecodeResultView";
+import { DecodedResults, DecodeResultView, READINGS_TIP_KEYS } from "~/components/DecodeResultView";
 import { EncodeResultView } from "~/components/EncodeResultView";
 import { StatusDialog } from "~/components/StatusDialog";
 import { LANGS, t, type Lang } from "~/i18n";
@@ -81,11 +81,11 @@ describe("tier once per card", () => {
   it("keeps the icon of every item whose tier differs, in both languages", () => {
     for (const lang of LANGS) {
       const same = render(lang, createElement(DecodeResultView, { word: decodeFixture(), index: 0 }));
-      // Card head 1, the syllable with the unconfirmed note 1; candidates and evidence share the card tier.
-      expect(count(same, /class="tier-icon-button/g), lang).toBe(2);
+      // Card head 1, the syllable with the unconfirmed note 1, and the one reading that has evidence 1.
+      expect(count(same, /class="tier-icon-button/g), lang).toBe(3);
       const different = render(lang, createElement(DecodeResultView, { word: decodeFixture({ candidateTier: "proven", evidenceTier: "flagged" }), index: 0 }));
-      // The proven candidate gets its icon, and its flagged evidence now differs from the candidate and gets one too.
-      expect(count(different, /class="tier-icon-button/g), lang).toBe(4);
+      // The proven reading shows its own tier, as received. The evidence has no icon: it is in the tooltip of the reading.
+      expect(count(different, /class="tier-icon-button/g), lang).toBe(3);
       expect(different).toContain('data-tier="proven"');
     }
   });
@@ -115,35 +115,33 @@ describe("no note of the data in the UI", () => {
       const html = render(lang, createElement(DecodeResultView, { word: decodeFixture(), index: 0 }));
       expect(html, lang).not.toContain("(to confirm)");
       expect(html, lang).not.toContain("to confirm");
-      expect(html, lang).toContain(">le<");
+      expect(html, lang).toContain("</span> le<");
       expect(html, lang).toContain(t(lang, "decode.roman.unconfirmed", { sign: "e" }));
     }
   });
 
   it("renders no bracket from data in the letter strip", () => {
     const html = render("en", createElement(DecodeResultView, { word: decodeFixture(), index: 0 }));
-    const strip = /<ul class="syllable-strip">([\s\S]*?)<\/ul>/.exec(html)?.[1] ?? "";
+    const strip = /<p class="letters-line[^"]*"[^>]*>([\s\S]*?)<\/p>/.exec(html)?.[1] ?? "";
     const visible = strip.replace(/<[^>]+>/g, " ").replace(/aria-label="[^"]*"/g, "");
     expect(visible.replace(t("en", "decode.roman.unconfirmed", { sign: "e" }), "")).not.toMatch(/\(/);
   });
 });
 
 describe("fewer (i)", () => {
-  it("has at most one (i) per section of a decoded word", () => {
-    const html = render("en", createElement(DecodeResultView, { word: decodeFixture(), index: 0 }));
-    const sections = html.split('<section class="block"').slice(1);
-    for (const section of sections) {
-      const own = section.split('<section class="block"')[0];
-      // An inner section (inside a candidate) has no (i) of its own.
-      expect(count(own.split("</h")[0] ?? "", /info-tip-button/g)).toBeLessThanOrEqual(1);
-    }
-    expect(count(html, /class="info-tip-button"/g)).toBe(2);
+  it("has one (i) for all the cards of a decoded text, and none inside a word card", () => {
+    const words = [decodeFixture(), decodeFixture()];
+    const html = render("en", createElement(DecodedResults, { words }));
+    expect(count(html, /class="info-tip-button"/g)).toBe(1);
+    const cards = html.split('<article').slice(1);
+    expect(cards).toHaveLength(2);
+    for (const card of cards) expect(card).not.toContain("info-tip-button");
   });
 
   it("keeps every explanation that was removed from a small heading", () => {
     const removed = ["decode.strength.tip", "encode.omitted.tip", "gloss.tip", "gloss.unsure.tip", "evidence.tip", "evidence.audit"];
     for (const key of removed) expect(READINGS_TIP_KEYS, key).toContain(key);
-    const html = render("en", createElement(DecodeResultView, { word: decodeFixture(), index: 0 }));
+    const html = render("en", createElement(DecodedResults, { words: [decodeFixture()] }));
     for (const key of READINGS_TIP_KEYS) expect(html.replace(/&#x27;/g, "'"), key).toContain(t("en", key));
   });
 });

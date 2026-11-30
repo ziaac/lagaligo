@@ -1,58 +1,69 @@
-import { EvidenceCard } from "~/components/EvidenceCard";
-import { OmittedList } from "~/components/OmittedList";
+import { useId, useState } from "react";
 import { TierIcon } from "~/components/TierIcon";
-import { useT } from "~/i18n/context";
-import type { Candidate, EntryInfo, Tier } from "~/lib/api";
-import { inheritedTier } from "~/lib/reasons";
+import { useLang, useT } from "~/i18n/context";
+import type { Candidate, EntryInfo } from "~/lib/api";
+import { MAX_MEANINGS, glossTexts, hasEvidenceWithoutGloss, notWrittenLine, readingSentences, references } from "~/lib/reading";
 
 /**
- * One possible reading with the reason for its place: lexicon evidence (with its cards), or the fixed rule. It
- * shows the consonants that Lontara does not write, and whether the input is the best outcome of this spelling or
- * only one of several. Its level is shown only when it differs from the level of the word (`cardTier`). The one
- * component that shows a candidate. The explanations are in the (i) of the section "Possible readings".
+ * One possible reading, as it is shown in a word card and in the menu of the manuscript page:
+ * the reading in bold with its tier icon; the meanings of the dictionary entries in italics on one line, separated by
+ * semicolons ("see all" when there are more than 5); what Lontara does not write, as one small line; and, last, a
+ * small muted reference line with the Dutch headwords and printed pages (the only place for them).
+ * The strength of the evidence, how each entry was read, its Latin confidence and weight are in the tooltip of the tier
+ * icon. A reading has no card of its own: the word is the card.
  */
 export function CandidateRow({
-  rank,
   candidate,
   entries,
-  cardTier,
+  initiallyOpen = false,
 }: {
-  rank: number;
   candidate: Candidate;
   entries: Record<string, EntryInfo>;
-  cardTier?: Tier;
+  /** Starts with the full meaning and reference lists. Only the tests need it. */
+  initiallyOpen?: boolean;
 }) {
   const t = useT();
-  const withEvidence = candidate.order_reason === "lexicon_evidence";
-  const own = cardTier ? inheritedTier(cardTier, candidate.tier) : candidate.tier;
+  const lang = useLang();
+  const [open, setOpen] = useState(initiallyOpen);
+  const controls = useId();
+  const glosses = glossTexts(lang, candidate, entries);
+  const refs = references(candidate, entries);
+  const expandable = glosses.length > MAX_MEANINGS || refs.length > MAX_MEANINGS;
+  const shownGlosses = open ? glosses : glosses.slice(0, MAX_MEANINGS);
+  const shownRefs = open ? refs : refs.slice(0, MAX_MEANINGS);
+  const notWritten = notWrittenLine(lang, candidate.omitted);
+  const toggle = expandable ? (
+    <button type="button" className="link-button" aria-expanded={open} aria-controls={controls} onClick={() => setOpen((o) => !o)}>
+      {open ? t("decode.meaning.less") : t("decode.meaning.all", { n: Math.max(glosses.length, refs.length) })}
+    </button>
+  ) : null;
   return (
-    <li className={withEvidence ? "candidate candidate-evidence" : "candidate"}>
-      <header className="candidate-head">
-        <span className="t-detail">{t("decode.rank", { rank })}</span>
-        <span className="candidate-latin t-latin" lang="und">
+    <li className="reading" id={controls}>
+      <p className="reading-head">
+        <span className="t-latin reading-latin" lang="und">
           {candidate.latin}
         </span>
-        {own ? <TierIcon tier={own} /> : null}
-        <span className={withEvidence ? "reason-dot reason-evidence t-detail" : "reason-dot reason-fixed t-detail"}>
-          {withEvidence ? t("decode.reason.evidence", { strength: candidate.evidence_strength }) : t("decode.reason.fixed")}
-        </span>
-      </header>
-      {candidate.reencode === "via_alternative" ? <p className="t-detail">{t("decode.reencode.via_alternative")}</p> : null}
-      {candidate.omitted.length > 0 ? <OmittedList items={candidate.omitted} titleKey="decode.omitted.title" withTip={false} /> : null}
-      {candidate.evidence.length > 0 ? (
-        <section className="block">
-          <h5 className="block-title t-label">{t("evidence.title")}</h5>
-          <div className="evidence-list">
-            {candidate.evidence.map((evidence) => (
-              <EvidenceCard
-                key={`${evidence.entry_id}-${evidence.ordinal}`}
-                evidence={evidence}
-                entry={entries[evidence.entry_id]}
-                cardTier={candidate.tier}
-              />
-            ))}
-          </div>
-        </section>
+        <TierIcon tier={candidate.tier} note={readingSentences(lang, candidate).join(" ")} />
+      </p>
+      {glosses.length > 0 ? (
+        <p className="t-gloss reading-meanings">
+          {shownGlosses.join("; ")} {toggle}
+        </p>
+      ) : hasEvidenceWithoutGloss(lang, candidate, entries) ? (
+        <p className="t-gloss t-detail reading-meanings">{t("gloss.none")}</p>
+      ) : null}
+      {notWritten ? <p className="reading-notwritten t-detail">{notWritten}</p> : null}
+      {refs.length > 0 ? (
+        <p className="reading-ref t-detail">
+          {t("decode.ref.label")}{" "}
+          {shownRefs.map((ref, i) => (
+            <span key={ref.id}>
+              {i > 0 ? " \u00b7 " : null}
+              <span lang="nl">{ref.headword}</span>{ref.page !== null ? `, ${t("decode.ref.page", { page: ref.page })}` : null}
+            </span>
+          ))}
+          {glosses.length === 0 ? toggle : null}
+        </p>
       ) : null}
     </li>
   );
