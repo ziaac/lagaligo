@@ -3,7 +3,7 @@ import { type RouteConfig, index, route } from "@react-router/dev/routes";
 const PROXY = "routes/api-proxy.tsx";
 
 /** The pages under /:lang. Used below and by the route test. */
-export const LANG_PAGES = ["translate", "disclaimer", "privacy", "feedback"] as const;
+export const LANG_PAGES = ["translate", "manuscript", "disclaimer", "privacy", "feedback"] as const;
 
 /**
  * Without a static route, a path such as /api/feedback would match /:lang/feedback (with lang = "api"), because

@@ -35,17 +35,17 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 5.5 Privacy page with the statements of design 7.7 and the test that compares the `feedback` columns with the page. _Requirements: 5_
   - [x] 5.6 Translator: remove `LimitsPanel` and its keys, add the toolbar link, keep badges, reasons, and the fixed-rule statement. Existing tests stay green. Amend Engine spec requirements 4.10 and 6 and record the reason in `docs/engine-known-limits.md`. _Requirements: 9_
 
-- [ ] 6. Frontend: Feedback page
+- [x] 6. Frontend: Feedback page
   - [x] 6.1 `FeedbackForm`, `ContextChip`, `CharCounter`, honeypot field (hidden from sight, keyboard, and screen readers), states for success, 400, 429, 503 (text kept on 429 and 503), kind `line_reading` preselected from `?kind=`. i18n in both languages. _Requirements: 7.1 to 7.5, 7.9 to 7.12_
   - [x] 6.2 Tests: the form builds the right request; context from the URL; honeypot not focusable; messages for each state exist in both languages; no personal data in the URL. _Requirements: 7.5, 10.1_
 
 - [ ] 7. Frontend: viewer, markers, menu
-  - [ ] 7.1 `WordMarker` (shape and color, short tooltip, accessible name), reusing the shape styles of `TierBadge`; search class names first. _Requirements: 2.1, 2.2, 2.8_
-  - [ ] 7.2 `PageViewer`, `WordButton` (dashed outline for approximate boxes), zoom, hide and show text, the legend with counts and the dashed-box key, and the link to the Disclaimer page. No sentence near the text. Default to `ListView` below 600 px. _Requirements: 1.9 to 1.11, 2.3_
-  - [ ] 7.3 `ReadingMenu`, `EdLatin`, `SelectionResult`, extend-selection controls, line control, `ListView`, and the actions "Open in translator", "Send feedback", "Report a wrong boundary or reading". Reuse `CandidateRow`, `OutOfScopeNotice`, and `DecodeResultView` parts. Skeleton while loading. No comparison of the Edition Latin with candidates. _Requirements: 3, 8_
-  - [ ] 7.4 Keyboard and touch behavior of design 7.5. Selection in the URL as ids. _Requirements: 8.9, 8.10_
-  - [ ] 7.5 Unit tests: the marker comes from the received tier and no tier is computed in the viewer (a test searches the viewer code); counts per tier equal the listed words; translator, feedback, and report links are built right (kind `line_reading` and the ids); marks and unreadable words are not sent; "Edition 2017" matches the citation of the real file. _Requirements: 2.7, 3.2, 8.6 to 8.8_
-  - [ ] 7.6 Home page link to the viewer. _Requirements: 1_
+  - [x] 7.1 `WordMarker` (shape and color, short tooltip, accessible name), reusing the shape styles of `TierBadge`; search class names first. _Requirements: 2.1, 2.2, 2.8_
+  - [x] 7.2 `PageViewer`, `WordButton` (dashed outline for approximate boxes), zoom, hide and show text, the legend with counts and the dashed-box key, and the link to the Disclaimer page. No sentence near the text. Default to `ListView` below 600 px. _Requirements: 1.9 to 1.11, 2.3_
+  - [x] 7.3 `ReadingMenu`, `EdLatin`, `SelectionResult`, extend-selection controls, line control, `ListView`, and the actions "Open in translator", "Send feedback", "Report a wrong boundary or reading". Reuse `CandidateRow`, `OutOfScopeNotice`, and `DecodeResultView` parts. Skeleton while loading. No comparison of the Edition Latin with candidates. _Requirements: 3, 8_
+  - [x] 7.4 Keyboard and touch behavior of design 7.5. Selection in the URL as ids. _Requirements: 8.9, 8.10_
+  - [x] 7.5 Unit tests: the marker comes from the received tier and no tier is computed in the viewer (a test searches the viewer code); counts per tier equal the listed words; translator, feedback, and report links are built right (kind `line_reading` and the ids); marks and unreadable words are not sent; "Edition 2017" matches the citation of the real file. _Requirements: 2.7, 3.2, 8.6 to 8.8_
+  - [x] 7.6 Home page link to the viewer. _Requirements: 1_
 
 - [ ] 8. Real page in the app
   - [ ] 8.1 Local run with the real page. Look at screenshots at 100 and 200 percent zoom. Do not adjust the owner's file. _Requirements: 1.9_

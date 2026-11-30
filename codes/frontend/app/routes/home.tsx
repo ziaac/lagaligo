@@ -10,9 +10,14 @@ export default function Home() {
     <>
       <Breadcrumbs items={[{ label: t("nav.home") }]} />
       <h1>{t("home.title")}</h1>
-      <Link className="primary-button" to={`/${lang}/translate`}>
-        {t("home.cta")}
-      </Link>
+      <div className="form-row">
+        <Link className="primary-button" to={`/${lang}/manuscript`}>
+          {t("home.viewer")}
+        </Link>
+        <Link className="primary-button" to={`/${lang}/translate`}>
+          {t("home.cta")}
+        </Link>
+      </div>
       <HealthPanel />
     </>
   );
