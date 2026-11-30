@@ -2,7 +2,7 @@ import { useId, useState } from "react";
 import { CandidateRow } from "~/components/CandidateRow";
 import { useT } from "~/i18n/context";
 import type { DecodeWord } from "~/lib/api";
-import { splitReadings } from "~/lib/reading";
+import { readingText, splitReadings } from "~/lib/reading";
 
 /**
  * The readings of one word: at most 3 (the ones with lexicon evidence, or the top reading when none has), then a button
@@ -29,7 +29,7 @@ export function ReadingList({ word, initiallyOpen = false }: { word: DecodeWord;
           </button>
           {open ? (
             <p id={listId} className="others-list t-detail" lang="und">
-              {others.map((c) => c.latin).join(", ")}
+              {others.map(readingText).join(", ")}
             </p>
           ) : null}
         </div>

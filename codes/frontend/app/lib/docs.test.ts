@@ -23,6 +23,7 @@ const SOURCES = process.env.SOURCES_DIR ?? "/sources";
 const DISCLAIMER_SOURCES = [
   "docs/engine-known-limits.md",
   "docs/engine-measurements.md",
+  "docs/modern-spelling.md",
   "resources/README.md",
   "resources/manuscript/page-001.json",
   ".kiro/steering/product.md",

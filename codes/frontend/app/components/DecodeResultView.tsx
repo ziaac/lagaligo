@@ -16,6 +16,7 @@ import { inheritedTier, reasonText } from "~/lib/reasons";
  */
 export const READINGS_TIP_KEYS: MessageKey[] = [
   "decode.candidates.tip",
+  "decode.modern.tip",
   "decode.letters.tip",
   "decode.strength.tip",
   "encode.omitted.tip",

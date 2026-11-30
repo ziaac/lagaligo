@@ -45,6 +45,9 @@ Each statement of `/:lang/disclaimer` (keys `disclaimer.*` in `codes/frontend/ap
 | `disclaimer.claims.missed` | `docs/engine-known-limits.md` | a Lontara word that begins with one of them is out of scope |
 | `disclaimer.claims.spelling` | `resources/README.md` | The Latin spelling is Matthes's own (diacritics such as the circumflex, tilde and acute), not modern Bugis spelling. |
 | `disclaimer.claims.spelling` | `.kiro/specs/manuscript-viewer/requirements.md` | THE Edition Latin SHALL NOT be compared with the Matthes spelling or with the candidates |
+| `disclaimer.claims.modern` | `docs/modern-spelling.md` | Of the 109 words that have evidence and a whole Lontara word, 53 match exactly (49%) and 67 match when q is ignored (61%). |
+| `disclaimer.claims.modern` | `docs/modern-spelling.md` | The Lontara of the page was derived from the edition's Latin by rule (`transcription.method`). A match is therefore a consistency check of the table against the edition, not an independent proof. |
+| `disclaimer.claims.modern` | `docs/modern-spelling.md` | Every rule is flagged: derived from data and convention, not reviewed by a Lontara reader. |
 | `disclaimer.markers.proven` | `.kiro/steering/product.md` | Proven: a fact the code checks itself. |
 | `disclaimer.markers.flagged` | `.kiro/steering/product.md` | Flagged: supported by something that has not been audited, or depends on a mapping that is not validated. |
 | `disclaimer.markers.out_of_scope` | `.kiro/steering/product.md` | Out of scope: the method cannot say. |

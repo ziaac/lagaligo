@@ -68,7 +68,10 @@ export interface Evidence {
 }
 
 export interface Candidate {
+  /** The spelling of Matthes (normalized). Always shown. */
   latin: string;
+  /** The modern spelling from the engine table, or null when a piece has no rule. Flagged: not reviewed by a reader. */
+  modern?: string | null;
   tier: Tier;
   inserted_codas: number;
   reencode: "exact" | "via_alternative";

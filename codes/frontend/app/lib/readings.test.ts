@@ -12,7 +12,7 @@ import { LANGS, t, type Lang } from "~/i18n";
 import { LangProvider } from "~/i18n/context";
 import type { Candidate, DecodeWord, EntryInfo, Tier } from "./api";
 import { type PageText, lineHref, matchLine, pageNumber } from "./lineMatch";
-import { MAX_MEANINGS, MAX_SHOWN_READINGS, glossTexts, notWrittenLine, references, splitReadings, summaryMeanings } from "./reading";
+import { MAX_MEANINGS, MAX_SHOWN_READINGS, glossTexts, notWrittenLine, readingForms, readingText, references, splitReadings, summaryMeanings } from "./reading";
 
 const render = (lang: Lang, node: ReturnType<typeof createElement>) =>
   renderToStaticMarkup(createElement(MemoryRouter, null, createElement(LangProvider, { value: lang }, node)));
@@ -330,5 +330,56 @@ describe("style rules of the stylesheet", () => {
   });
   it("has no rule for the removed classes", () => {
     for (const name of [".candidate-list", ".candidate ", ".evidence-card", ".reason-dot", ".syllable-strip"]) expect(css, name).not.toContain(name);
+  });
+});
+
+describe("modern spelling next to the Matthes spelling", () => {
+  const withModern = (latin: string, modern: string | null, ids: string[] = ["e1"]) => candidate(latin, ids, { modern } as Partial<Candidate>);
+  it("makes the modern spelling the main text and keeps the Matthes spelling, also when they are equal", () => {
+    expect(readingForms({ latin: "soera", modern: "sura" })).toEqual({ main: "sura", matthes: "soera", modern: true });
+    expect(readingForms({ latin: "lalo", modern: "lalo" })).toEqual({ main: "lalo", matthes: null, modern: true });
+    expect(readingText({ latin: "soera", modern: "sura" })).toBe("sura (soera)");
+  });
+  it("shows the Matthes spelling alone when there is no modern spelling, without any message", () => {
+    expect(readingForms({ latin: "a-b", modern: null })).toEqual({ main: "a-b", matthes: null, modern: false });
+    expect(readingForms({ latin: "a-b" })).toEqual({ main: "a-b", matthes: null, modern: false });
+    const html = render("en", createElement(ReadingList, { word: word("na", [withModern("a-b", null)], ["e1"]) }));
+    expect(html).toContain(">a-b<");
+    expect(html).not.toContain(t("en", "decode.modern.tip"));
+    expect(html).not.toContain("reading-matthes");
+    expect(html).not.toMatch(/error|galat|gagal|failed/i);
+  });
+  it("shows the modern spelling in bold with the tooltip, and the Matthes spelling small and muted, in both languages", () => {
+    const w = word("na", [withModern("soera", "sura")], ["e1"]);
+    for (const lang of LANGS) {
+      const html = render(lang, createElement(ReadingList, { word: w })).replace(/&#x27;/g, "'");
+      expect(html, lang).toMatch(/<button[^>]*class="spelling-button t-latin reading-latin"[^>]*>sura<\/button>/);
+      expect(html, lang).toMatch(/<span class="t-detail reading-matthes" lang="und">soera<\/span>/);
+      expect(html, lang).toContain(`role="tooltip"`);
+      expect(html, lang).toContain(t(lang, "decode.modern.tip"));
+    }
+    expect(t("id", "decode.modern.tip")).toBe(
+      "Ejaan modern diturunkan dari ejaan Matthes dengan tabel aturan, belum ditinjau pembaca Lontara. Hamzah (q) tidak ditulis Matthes, jadi tidak muncul di sini.",
+    );
+    expect(t("en", "decode.modern.tip")).toMatch(/not yet reviewed by a reader of Lontara/);
+    expect(t("en", "decode.modern.tip")).toMatch(/glottal stop \(q\) is not written by Matthes/);
+  });
+  it("writes the other readings with both spellings, and the summary column with the same component", () => {
+    const w = word("na", [withModern("a1", "b1"), withModern("x1", "x1", []), withModern("y1", "z1", [])], ["e1"]);
+    expect(render("en", createElement(ReadingList, { word: w, initiallyOpen: true }))).toContain("x1, z1 (y1)");
+    const summary = render("en", createElement(LineSummary, { words: [w, w] }));
+    expect(summary).toContain(">b1</button>");
+    expect(summary).toContain(">a1</span>");
+  });
+  it("does not change the tier: the modern spelling is only a spelling", () => {
+    const html = render("en", createElement(ReadingList, { word: word("na", [withModern("soera", "sura")], ["e1"]) }));
+    expect(html).toContain('data-tier="flagged"');
+  });
+  it("is on the Disclaimer page with its numbers in both languages, and the reference to the document", () => {
+    for (const lang of LANGS) {
+      const text = t(lang, "disclaimer.claims.modern");
+      expect(text, lang).toContain("docs/modern-spelling.md");
+      for (const n of ["218", "53", "109", "49", "67", "61"]) expect(text, `${lang} ${n}`).toContain(n);
+    }
   });
 });

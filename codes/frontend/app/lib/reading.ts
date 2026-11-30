@@ -46,6 +46,24 @@ export function notWrittenLine(lang: Lang, omitted: Omitted[]): string | null {
   return `${tr(lang, "decode.notwritten.label")} ${phrases.join(", ")}`;
 }
 
+/**
+ * The two spellings of a reading. The modern one is the main text and the Matthes one is small beside it. When there is
+ * no modern spelling (a piece has no rule, the cause is in the log of the backend) the Matthes spelling is the main text
+ * alone, with no message. The Matthes spelling is never hidden: when it equals the modern one it is the main text.
+ */
+export function readingForms(candidate: Pick<Candidate, "latin" | "modern">): { main: string; matthes: string | null; modern: boolean } {
+  const modern = candidate.modern ?? null;
+  if (modern === null || modern === "") return { main: candidate.latin, matthes: null, modern: false };
+  const same = modern.normalize("NFC") === candidate.latin.normalize("NFC");
+  return { main: modern, matthes: same ? null : candidate.latin, modern: true };
+}
+
+/** A reading as plain text for a list: "modern (Matthes)". */
+export function readingText(candidate: Pick<Candidate, "latin" | "modern">): string {
+  const f = readingForms(candidate);
+  return f.matthes ? `${f.main} (${f.matthes})` : f.main;
+}
+
 /** Evidence from the strongest entry down. The sort is stable, so equal weights keep the order of the engine. */
 function byWeight(evidence: Evidence[]): Evidence[] {
   return [...evidence].sort((a, b) => b.weight - a.weight);

@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { ReadingSpelling } from "~/components/ReadingSpelling";
 import { TierIcon } from "~/components/TierIcon";
 import { useLang, useT } from "~/i18n/context";
 import type { Candidate, EntryInfo } from "~/lib/api";
@@ -40,9 +41,7 @@ export function CandidateRow({
   return (
     <li className="reading" id={controls}>
       <p className="reading-head">
-        <span className="t-latin reading-latin" lang="und">
-          {candidate.latin}
-        </span>
+        <ReadingSpelling candidate={candidate} className="reading-latin" />
         <TierIcon tier={candidate.tier} note={readingSentences(lang, candidate).join(" ")} />
       </p>
       {glosses.length > 0 ? (

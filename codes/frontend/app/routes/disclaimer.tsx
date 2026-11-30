@@ -53,6 +53,7 @@ export const SECTIONS: { title: MessageKey; items: MessageKey[] }[] = [
       "disclaimer.claims.order",
       "disclaimer.claims.missed",
       "disclaimer.claims.spelling",
+      "disclaimer.claims.modern",
     ],
   },
   {

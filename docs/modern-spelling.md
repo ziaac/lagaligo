@@ -1,6 +1,6 @@
 # Draft: Matthes spelling to modern Bugis spelling
 
-Status: DRAFT, not used in the UI. Every rule is flagged: derived from data and convention, not reviewed by a Lontara reader. Table: `codes/engine/data/modern_map.csv`. Code: `codes/engine/src/modern.rs`. Measurement: `codes/engine/tests/modern_edition.rs` (run with `--nocapture`).
+Status: used in the UI after the approval of the owner, always flagged. Every rule is flagged: derived from data and convention, not reviewed by a Lontara reader. The UI shows the modern spelling in bold, the Matthes spelling small and muted beside it, and the Matthes spelling alone (no message, a log line in the backend) when a piece has no rule. Table: `codes/engine/data/modern_map.csv`. Code: `codes/engine/src/modern.rs`. Measurement: `codes/engine/tests/modern_edition.rs` (run with `--nocapture`).
 
 ## Sources
 

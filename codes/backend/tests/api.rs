@@ -103,6 +103,8 @@ async fn decode_puts_the_candidate_with_lexicon_evidence_first_and_gives_both_gl
     assert_eq!(first["order_reason"], "lexicon_evidence");
     assert_eq!(first["evidence_strength"], 4, "one agree reading with a high Latin confidence");
     assert_eq!(first["tier"], "flagged", "evidence never raises the tier");
+    assert_eq!(first["modern"], "l\u{e9}nrong", "modern spelling from the engine table, next to the Matthes spelling");
+    assert_eq!(w["candidates"][1]["modern"], "l\u{e9}nro");
     let evidence = &first["evidence"][0];
     assert_eq!(evidence["entry_id"], "kb_0002_L_001");
     assert_eq!(evidence["tier"], "flagged");

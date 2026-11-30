@@ -15,7 +15,7 @@ use axum::{
 use lagaligo_engine::{
     AlternativeSource, Candidate, DecodeOptions, DecodeResult, EncodeResult, EvidenceReading, LatinConfidence,
     LontaraStatus, MappingTable, OmittedKind, OutOfScopeReason, Reencode, SkipReason, SymbolKind, Tier, decode_word,
-    encode, parse_word, split_words,
+    encode, parse_word, split_words, to_modern,
 };
 use serde::de::DeserializeOwned;
 use serde::Deserialize;
@@ -176,6 +176,18 @@ pub struct ReadingRow {
     pub gloss_unsure: bool,
 }
 
+/// The modern spelling of a reading, from the engine table (flagged: not reviewed by a reader of Lontara). When a piece has
+/// no rule the answer is None, so the page shows the Matthes spelling alone, and the cause is logged, never shown.
+pub fn modern_spelling(latin: &str) -> Option<String> {
+    match to_modern(latin) {
+        Ok(modern) => Some(modern.text),
+        Err(error) => {
+            tracing::warn!(latin = %latin, %error, "modern spelling not available for a reading");
+            None
+        }
+    }
+}
+
 fn candidate_json(candidate: &Candidate, rows: &HashMap<(String, i32), ReadingRow>) -> Value {
     let evidence: Vec<Value> = candidate
         .evidence
@@ -197,6 +209,7 @@ fn candidate_json(candidate: &Candidate, rows: &HashMap<(String, i32), ReadingRo
         .collect();
     json!({
         "latin": candidate.latin,
+        "modern": modern_spelling(&candidate.latin),
         "tier": tier_json(candidate.tier),
         "inserted_codas": candidate.inserted_codas,
         "reencode": match candidate.reencode { Reencode::Exact => "exact", Reencode::ViaAlternative => "via_alternative" },
@@ -416,4 +429,19 @@ pub async fn decode_one(pool: &PgPool, word: &str, max_candidates: usize) -> Dec
     let result = decode_word(table, word, &DecodeOptions { max_candidates, evidence: &evidence });
     let json = decode_json(&result, &by_key, evidence_state);
     DecodedWord { result, json, evidence_status }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::modern_spelling;
+
+    #[test]
+    fn the_modern_spelling_comes_from_the_engine_table() {
+        assert_eq!(modern_spelling("soera").as_deref(), Some("sura"));
+    }
+
+    #[test]
+    fn a_reading_with_an_unknown_piece_has_no_modern_spelling_and_does_not_fail() {
+        assert_eq!(modern_spelling("a-b"), None);
+    }
 }

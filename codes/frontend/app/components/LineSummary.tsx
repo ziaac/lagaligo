@@ -1,4 +1,5 @@
 import { LontaraText } from "~/components/LontaraText";
+import { ReadingSpelling } from "~/components/ReadingSpelling";
 import { TierIcon } from "~/components/TierIcon";
 import { useLang, useT } from "~/i18n/context";
 import type { DecodeWord, Tier } from "~/lib/api";
@@ -34,11 +35,7 @@ export function LineSummary({ words }: { words: DecodeWord[] }) {
           return (
             <li key={`${i}-${word.input}`} className="summary-column">
               <LontaraText text={word.input} />
-              {top ? (
-                <span className="t-latin summary-reading" lang="und">
-                  {top.latin}
-                </span>
-              ) : null}
+              {top ? <ReadingSpelling candidate={top} className="summary-reading" /> : null}
               {meanings.length > 0 ? (
                 <span className="t-gloss summary-meaning">{meanings.join("; ")}</span>
               ) : (

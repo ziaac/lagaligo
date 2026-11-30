@@ -312,5 +312,7 @@
   "summary.none": "Tidak ada arti dari kamus",
   "match.title": "Baris ini ada di naskah NBG 188, halaman {page}, baris {line}.",
   "match.edition": "Edisi 2017:",
-  "match.link": "Lihat baris ini di halaman naskah"
+  "match.link": "Lihat baris ini di halaman naskah",
+  "decode.modern.tip": "Ejaan modern diturunkan dari ejaan Matthes dengan tabel aturan, belum ditinjau pembaca Lontara. Hamzah (q) tidak ditulis Matthes, jadi tidak muncul di sini.",
+  "disclaimer.claims.modern": "Ejaan modern sebuah bacaan diturunkan dari ejaan Matthes dengan tabel aturan yang belum ditinjau pembaca Lontara. Dari 218 kata halaman demo, 53 kata cocok persis dengan ejaan edisi 2017. Dari 109 kata yang punya bukti leksikon dan Lontara utuh, 53 kata (49 persen) cocok persis dan 67 kata (61 persen) cocok bila hamzah q diabaikan. Ini cek konsistensi pada satu halaman yang Lontaranya sendiri diturunkan dari Latin edisi, bukan bukti. Rincian: docs/modern-spelling.md."
 }
