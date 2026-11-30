@@ -56,7 +56,7 @@ Commit rules: one change per commit, message explains the reason, no em dash, no
   - [x] 9.1 Extend `scripts/shots` with: keyboard path (Tab, Enter, arrows, Escape, focus return), a tap on a small screen, selection of a phrase and a line, the menu of an in-scope word, an out-of-scope word, and a split word, and the report action opening the form with context. _Requirements: 8.9, 8.10, 12.3_
   - [x] 9.2 No horizontal overflow at 390 px on the viewer, menu, feedback, Disclaimer, and Privacy pages in both languages. Mixed-language check on all new pages. Look at the screenshots: text inside boxes, contrast enough. _Requirements: 8.11, 10.4, 12.3_
 
-- [ ] 10. Release checks
+- [x] 10. Release checks
   - [x] 10.1 Run all tests in Docker. Show the output. _Requirements: 12.1_
   - [x] 10.2 Em dash scan, secret scan, `git ls-files` review (the page files are the owner's, no feedback data), commit identity check. _Requirements: 12.5_
   - [x] 10.3 The owner sets `FEEDBACK_HASH_SECRET` and `TRUST_CLIENT_ADDR` in Dokploy (the agent does not ask for the value). Push, deploy both services. Prove: `build_id` equals the commit, a new string in the served bundle, `GET /api/manuscript` ok, image hash right. _Requirements: 12.4_
