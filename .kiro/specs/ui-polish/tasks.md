@@ -42,3 +42,5 @@ Order matters. Screenshots "before" are taken first, from production, before any
   - [x] 6.8 Real-browser scripts for the new classes, all tests, list of changed old tests, "after" screenshots (tag `rev2-after`). _Requirements: 10.9_
   - [ ] 6.9 Push, deploy proof, the checks on production. _Requirements: 10.9_
   - **Gate: stop and report with the before and after screenshots and the answer on the modern spelling table.**
+
+- Superseded on 2026-12-01: the unfinished part of the translator view (the gate of task 6.9 and its release) is merged into the spec learning-path. The finished work of task 6 stays in use.
