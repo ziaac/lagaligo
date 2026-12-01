@@ -40,9 +40,10 @@ Watch Paths (Provider tab, trigger On Push). The runtime image of `backrust` con
 - `Cargo.toml`
 - `Cargo.lock`
 - `resources/lexicon/**`
-- `resources/manuscript/**`
+- `resources/manuscript/**` (the 184 pages of volume 1 and their scans, `resources/manuscript/vol1/`)
+- `resources/lontara-letters/**` (the 138 syllable clips and their manifest, for the letters and sounds page)
 
-With only the first two, a commit that changes only the page file or the lexicon is not deployed (seen on 2026-11-30: commit `9162191` changed only `resources/` and production kept the old boxes until a manual Deploy). `resources/lontara-letters/letters.csv` is copied only into the test stage, so it is not needed here. For `frontrouter` the Dockerfile copies only `codes/frontend/`, so `codes/frontend/**` is enough.
+With only the first two, a commit that changes only the page file or the lexicon is not deployed (seen on 2026-11-30: commit `9162191` changed only `resources/` and production kept the old boxes until a manual Deploy). Since 2026-12-02 the runtime image also holds `resources/lontara-letters/audio/` and `audio_manifest.csv`, so `resources/lontara-letters/**` is needed too. For `frontrouter` the Dockerfile copies only `codes/frontend/`, so `codes/frontend/**` is enough.
 
 Then deploy. The container runs migrations on start, then listens on 8080.
 
