@@ -1,7 +1,7 @@
 /** Tests of the thin scroll indicator: its arithmetic and the rules of the style sheet that hide the native scrollbars. */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DRAG_THRESHOLD, MIN_THUMB, scrollAfterDrag, scrollsAlong, thumbOf, visibleBox } from "./scrollbar";
+import { DRAG_THRESHOLD, MIN_THUMB, coveredByLayer, scrollAfterDrag, scrollsAlong, thumbOf, visibleBox } from "./scrollbar";
 
 const css = readFileSync(new URL("../app.css", import.meta.url), "utf8");
 
@@ -102,6 +102,25 @@ describe("the style sheet", () => {
   it("never turns the focus outline off for the scroll areas", () => {
     expect(css).not.toMatch(/\.ms-frame[^{]*\{[^}]*outline: none/);
     expect(css).not.toMatch(/\.reading-menu[^{]*\{[^}]*outline: none/);
+  });
+});
+
+describe("the indicator behind an open menu", () => {
+  const layer = { contains: (node: unknown) => node === "inside" };
+
+  it("is not drawn for a scroller that is outside the layer of an open menu, and is drawn for one inside it", () => {
+    expect(coveredByLayer(layer, "frame")).toBe(true);
+    expect(coveredByLayer(layer, "inside")).toBe(false);
+  });
+
+  it("is drawn for every scroller when no menu is open", () => {
+    expect(coveredByLayer(null, "frame")).toBe(false);
+  });
+
+  it("is checked where the indicator is shown and placed, so that scrolling itself is not touched", () => {
+    const source = readFileSync(new URL("../components/ScrollIndicators.tsx", import.meta.url), "utf8");
+    expect(source.match(/coveredByLayer\(openLayer\(\)/g)?.length).toBe(2);
+    expect(source).not.toMatch(/preventDefault\(\);\s*\n\s*current/);
   });
 });
 

@@ -70,6 +70,9 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]])
     await page.mouse.wheel(0, 240);
     await sleep(500);
     const w = await snap();
+    // the manuscript behind the menu scrolls, and its indicator is not drawn in front of the menu
+    const behind = await page.evaluate(() => ({ layer: document.querySelector(".sb-layer").classList.contains("is-visible"), tracks: [...document.querySelectorAll(".sb-track")].filter((t) => !t.hidden && getComputedStyle(t).visibility === "visible").length }));
+    check(!behind.layer && behind.tracks === 0, `${tag}: the indicator of the manuscript behind the menu is not drawn (${behind.tracks} tracks visible)`);
     check(w.frameTop > 100 && w.y === open.y, `${tag}: the wheel over the manuscript scrolls it (frame ${open.frameTop} to ${w.frameTop}, page ${open.y} to ${w.y})`);
 
     // 2. A drag pans the manuscript while the menu is open, and the menu stays.
@@ -89,6 +92,8 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]])
     await sleep(600);
     const m = await snap();
     check(m.menuMax <= 0 || m.menu > 0, `${tag}: the wheel scrolls the drawer (${d.menu} to ${m.menu} of ${m.menuMax})`);
+    const own = await page.evaluate(() => { const t = document.querySelector(".sb-y"); const m = document.querySelector(".reading-menu").getBoundingClientRect(); const r = t.getBoundingClientRect(); return { visible: !t.hidden && getComputedStyle(t).visibility === "visible", inside: r.left >= m.left && r.right <= m.right + 1 }; });
+    check(m.menuMax <= 0 || (own.visible && own.inside), `${tag}: the drawer has its own indicator, inside it (${own.visible}, ${own.inside})`);
     check(m.y === d.y && m.frameTop === d.frameTop, `${tag}: the drawer does not hand its scroll to the page (page ${d.y} to ${m.y}, frame ${d.frameTop} to ${m.frameTop})`);
     await sleep(PAUSE);
     await page.mouse.wheel(0, 400);

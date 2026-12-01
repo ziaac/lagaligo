@@ -49,3 +49,11 @@ export function visibleBox(rect: { left: number; top: number; right: number; bot
   const bottom = Math.min(rect.bottom, viewportHeight);
   return { left, top, right, bottom, width: Math.max(0, right - left), height: Math.max(0, bottom - top) };
 }
+
+/**
+ * Whether a scroller is behind the layer of an open menu or dialog (the dimmed backdrop). Such a scroller still scrolls, but its
+ * indicator is not drawn, because it would be drawn in front of the menu. `layer` is the backdrop, or null when none is open.
+ */
+export function coveredByLayer(layer: { contains(node: unknown): boolean } | null, element: unknown): boolean {
+  return layer !== null && !layer.contains(element);
+}

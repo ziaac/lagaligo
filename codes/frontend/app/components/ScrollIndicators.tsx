@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { HIDE_AFTER_MS, scrollAfterDrag, scrollsAlong, thumbOf, visibleBox } from "~/lib/scrollbar";
+import { HIDE_AFTER_MS, coveredByLayer, scrollAfterDrag, scrollsAlong, thumbOf, visibleBox } from "~/lib/scrollbar";
 
 type Axis = "x" | "y";
 
@@ -12,6 +12,11 @@ interface Scroller {
 /** The width of the track, which is also the grab area of the thumb. The bar inside it is 4 px. */
 const TRACK = 12;
 const INSET = 2;
+
+/** The dimmed backdrop of an open menu or dialog, or null. While it is open only the indicator of what is inside it is drawn. */
+function openLayer(): Element | null {
+  return document.querySelector(".menu-backdrop");
+}
 
 function rootScroller(): Scroller {
   return { element: (document.scrollingElement ?? document.documentElement) as HTMLElement, isRoot: true };
@@ -84,6 +89,11 @@ export function ScrollIndicators() {
     };
     const place = () => {
       if (!current) return;
+      // The manuscript behind an open menu still scrolls, but its indicator would be drawn in front of the menu.
+      if (coveredByLayer(openLayer(), current.element)) {
+        hide();
+        return;
+      }
       let any = false;
       for (const axis of ["x", "y"] as const) {
         const m = measure(current, axis);
@@ -110,6 +120,10 @@ export function ScrollIndicators() {
       root.classList.toggle("is-visible", any);
     };
     const show = (scroller: Scroller) => {
+      if (coveredByLayer(openLayer(), scroller.element)) {
+        if (current) hide();
+        return;
+      }
       current = scroller;
       place();
       schedule();
