@@ -303,6 +303,13 @@ fn is_vowel(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'i' | 'o' | 'u')
 }
 
+/// A stem that is one vowel (a, i, u, e, o) has no meaning of its own. It is never offered, so "ai" is not a + -i and "ua" is
+/// not u- + a.
+fn is_lone_vowel(stem: &str) -> bool {
+    let mut chars = stem.chars();
+    matches!((chars.next(), chars.next()), (Some(c), None) if is_vowel(c))
+}
+
 /// Runs of vowels in a stem. A stem with at most one run is "short".
 pub fn vowel_groups(stem: &str) -> usize {
     let mut groups = 0;
@@ -368,7 +375,7 @@ pub fn propose_splits(table: &AffixTable, word: &str) -> (Vec<Proposal>, bool) {
                 break;
             }
         }        for (stem, tails) in layers {
-            if prefix.is_none() && tails.is_empty() {
+            if (prefix.is_none() && tails.is_empty()) || is_lone_vowel(&stem) {
                 continue;
             }
             let proposal = Proposal { prefix: prefix.clone(), stem: stem.clone(), carrier, tails };
@@ -486,6 +493,19 @@ mod tests {
         let found = stems("manre");
         assert!(found.iter().any(|p| p.prefix.as_ref().is_some_and(|x| x.form == "ma") && p.stem == "anre" && p.carrier));
         assert!(found.iter().any(|p| p.prefix.as_ref().is_some_and(|x| x.form == "ma") && p.stem == "nre" && !p.carrier));
+    }
+
+    #[test]
+    fn a_stem_of_one_vowel_is_never_offered() {
+        for word in ["ai", "ua", "ia", "ao", "ae", "ie", "oa", "ue", "a\u{ef}", "\u{e9}a", "AI"] {
+            for p in stems(word) {
+                assert!(p.stem.chars().count() > 1, "{word}: stem {:?}", p.stem);
+            }
+        }
+        assert!(stems("ai").is_empty(), "ai is not a + -i");
+        assert!(stems("ua").is_empty(), "ua is not u- + a");
+        // a stem of one vowel with a consonant is still a stem
+        assert!(stems("manre").iter().any(|p| p.stem == "anre"));
     }
 
     #[test]

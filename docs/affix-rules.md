@@ -53,6 +53,7 @@ Forms that have the same spelling are one piece in a cut (ma- and maq-, -i of a 
 - `manre` finds ânre (Spijs, p. 1061) through ma- + anre with the carried vowel, at the level `matthes_folded`.
 - `meloka` finds ló (Willen, p. 1110) through me- + lo + -ka.
 - `sureq` finds its entry (Brief, p. 942) at the level `modern`, and no dictionary spelling has a q.
+- A stem that is one vowel (a, i, u, e, é, o) is never offered, so `ai` is not a + -i and `ua` is not u- + a. A stem that is one vowel with a consonant (`anre`) is still a stem.
 - Every split rebuilds the word, never has an empty stem, has at most 1 prefix and 2 tails, and a short stem always has weight 3 or more.
 - The four examples of the reader (`manre`, `meloka manre`, `mata`, `lalo`) each have a meaning.
 
@@ -67,20 +68,20 @@ Each word is typed as the edition spells it, in lower case (`edition_latin`). No
 | of which level `matthes_folded` | 36 |
 | of which level `modern` | 38 |
 | of which level `modern_loose` | 5 |
-| Found only through a stem | 42 |
-| Nothing found | 75 |
+| Found only through a stem | 39 |
+| Nothing found | 78 |
 | Total | 218 |
 
-Of the 218 words, 101 are found as a whole word, 42 only through a stem, and 75 are not found.
+Of the 218 words, 101 are found as a whole word, 39 only through a stem, and 78 are not found. Before the rule that a stem of one vowel is never offered, the numbers were 42 and 75: `mua` (twice, as mu- + a) and `riuq` (as ri- + u) lost their cut.
 
-The q: 51 words of the page have a q in the edition spelling (35 different words). 32 of them find an entry (20 as a whole word, 12 through a stem). All 32 match only because the q is ignored, because no dictionary spelling has a q. 19 words with a q find nothing.
+The q: 51 words of the page have a q in the edition spelling (35 different words). 31 of them find an entry (20 as a whole word, 11 through a stem). All 31 match only because the q is ignored, because no dictionary spelling has a q. 20 words with a q find nothing.
 
 Words that are found at one level and contradicted at another: for 9 different typed words (`ri`, `to`, `la`, `i`, `o`, `ileq`, `sawé`, `bakké`, `letté`), 29 places on the page, a later level has more entries than the level that won. The first level wins, as the owner asked, so a later level can add entries that are not shown. This is a limit of the order, not a rule.
 
 ## What is not proven
 
 - A match is not a meaning of the word in the manuscript. The lexicon is noisy: `ri` has many entries (Aan, Betreffen, Bij, Door ...), `anrê` has 36, many of them about other things. The meaning line shows the first 5 and "see all".
-- Doubtful findings that I saw in the list and that nobody who reads Lontara has judged: `mua` as mu- + a (Dat, Nuttig, Zie!), `patigana` as pa- + tiga + -na (Zien), `natuju` as na- + tuju. A cut is a possibility, not a reading.
+- Doubtful findings that I saw in the list and that nobody who reads Lontara has judged: `patigana` as pa- + tiga + -na (Zien), `natuju` as na- + tuju. A cut is a possibility, not a reading.
 - The order of the levels has a known risk: a modern j is a Matthes dj (`baja` is `badja`), but a typed `baja` also equals a Matthes `baja` (with j for y), and the Matthes level wins.
 - The finder works on the loose spelling, so a typed Matthes spelling is cut without its marks.
 - Nasal changes of a prefix before a stem (mang-, mam-) are not handled.
