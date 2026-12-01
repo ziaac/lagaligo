@@ -14,8 +14,11 @@ These materials were prepared before the app was built, outside the app tooling.
 | `lontara-letters/audio_manifest.csv` | One row per clip with timing and review fields | Generated. |
 | `fonts/noto-sans-buginese/` | Font and licence (SIL OFL 1.1) | Google Noto project. |
 | `manuscript/page-001.jpg` | Scan of the first page of NBG-Boeg 188, volume 1 (scan 10, pencil page number 1), 2717 x 4441 px | Leiden University Libraries, unchanged master JPEG. |
-| `manuscript/page-001.json` | 22 lines (title and 21 text lines), 218 words, format version 2 | Text: the published Latin edition of manuscript page [1] (see below), cut into lines in proportion to the ink width of each line. Lontara is derived from that Latin by rule (one letter per syllable, final consonants and gemination not written, é = sign E, e = sign AE). Line box edges are fitted to the black ink of each line (Matthes's red and purple marks excluded). Word boxes are shares of the line, not measured. Line boundaries can be off by a few syllables. Not checked by a reader of Lontara. Made by `scripts/manuscript/edition_page.py` and `build_page_json.py`. |
-| `manuscript/page-001.verses.json` | The 43 verses of manuscript page [1] in Bugis with the edition's Indonesian translation, plus the title, each verse listed with the manuscript lines it falls on | Text and translation: the 2017 edition (see below), pp. 62 to 65; verse k of the translation pairs with verse k of the Bugis text. Lines per verse come from the same syllable stream as the line text, so a verse at a boundary can sit on two lines. Made by `scripts/manuscript/edition_verses.py`. |
+| `manuscript/page-001.json` | 22 lines (title and 21 text lines), 218 words, format version 2 | Text: the published Latin edition of manuscript page [1] (see below), cut into lines in proportion to the ink width of each line. Lontara is derived from that Latin by rule (one letter per syllable, final consonants and gemination not written, é = sign E, e = sign AE). Line box edges are fitted to the black ink of each line (Matthes's red and purple marks excluded). Word boxes are shares of the line, not measured. Line boundaries can be off by a few syllables. Not checked by a reader of Lontara. Made by `scripts/manuscript/edition_page.py` and `build_page_json.py`. Replaced by `manuscript/vol1/page-001.json`. |
+| `manuscript/page-001.verses.json` | The 43 verses of manuscript page [1] in Bugis with the edition's Indonesian translation, plus the title, each verse listed with the manuscript lines it falls on | Text and translation: the 2017 edition (see below), pp. 62 to 65; verse k of the translation pairs with verse k of the Bugis text. Lines per verse come from the same syllable stream as the line text, so a verse at a boundary can sit on two lines. Made by `scripts/manuscript/edition_verses.py`. Replaced by `manuscript/vol1/page-001.verses.json`. |
+| `manuscript/vol1/index.json` | The 184 manuscript pages of volume 1: file names, `status` (`ok` or `no_text` with a reason), `checked`, line and verse counts, and a `warning` for pages to check first | Scan file for page n is `lg01_<n+8>`: the pencil page numbers on scans 12, 109, 159 and 191 read 4, 101, 151 and 183. |
+| `manuscript/vol1/page-NNN.json`, `page-NNN.verses.json` | 180 pages with text (format version 2, plus `review`), and their verses with the edition's Indonesian translation | Same method as page 1, in one script: `scripts/manuscript/build_pages.py`. Line boxes come from `scripts/data-prep/segment_lines.py`; their edges are kept near the page's median edge (Matthes's notes in the margins excluded) and a box twice the height of a line is split in two. `review.checked` is true for pages 1 to 10: a person compared the line boxes and the first and last letters of each line with the scan (not a reading by a Lontara reader). The other pages are made by script and not compared. Pages 47, 155, 180 (verse counts of text and translation differ in the book) and 184 (its end is in volume 2) have no text. |
+| `manuscript/vol1/page-NNN.jpg` / `.webp` | Scan of each page: the master JPEG for checked pages, the 2048 px WebP for the others (boxes are in the pixels of the file used) | Leiden University Libraries. |
 
 ## Lexicon status (read this before using it)
 
@@ -30,14 +33,14 @@ Each reading carries statuses copied from the extraction pipeline. They describe
 
 ## Not included on purpose
 
-- Other manuscript pages: only the demo page is included.
+- Other volumes of the manuscript: only volume 1 is included.
 - Reading the handwriting with vision models: tested on the demo page with three models (Gemini 4 Hydrogen, Opus 5.5, GPT-6.2 Sol). They did not agree with each other (mean similarity 0.09 to 0.25), so no model reading is used. Details in `docs/data/05-bahan-siap-pakai.md`.
-- The edition text and translation of other pages, and the Said 1977 dictionary, are not part of the app data.
+- The edition text and translation of other volumes, and the Said 1977 dictionary, are not part of the app data.
 
 ## Provenance and licences
 
 - Leiden University Libraries, NBG-Boeg 188 and the 1874 dictionary by B. F. Matthes: public domain as stated by the holder at the time of download.
-- Text of the demo page: *La Galigo menurut naskah NBG 188*, jilid 1, edisi kedua. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre, co-editor Nurhayati Rahman. Jakarta: Yayasan Pustaka Obor Indonesia and KITLV-Jakarta, 2017, pp. 62 to 64. Obtained from oxis.org, which states CC BY-NC 4.0 for its collection.
+- Text of the demo page: *La Galigo menurut naskah NBG 188*, jilid 1, edisi kedua. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre, co-editor Nurhayati Rahman. Jakarta: Yayasan Pustaka Obor Indonesia and KITLV-Jakarta, 2017 (each page file cites its book pages). Obtained from oxis.org, which states CC BY-NC 4.0 for its collection.
 - Noto Sans Buginese: SIL Open Font License 1.1 (`fonts/noto-sans-buginese/OFL.txt`).
 - Syllable audio: recorded by the project author.
 - Everything derived (lexicon readings, glosses, glyph renders): produced for this project with the models and scripts documented in `docs/data/06-ekstraksi-kamus.md`.

@@ -1,0 +1,3611 @@
+{
+ "format_version": 2,
+ "page_id": "nbg188-part1-p049",
+ "source": {
+  "manuscript": "NBG-Boeg 188",
+  "holder": "Leiden University Libraries",
+  "folio": "Vol. 1, scan 58 (pencil page number 49)",
+  "url": "https://hdl.handle.net/1887.1/item:29355",
+  "rights": "public domain as stated by the holder at download",
+  "retrieved_on": "2026-11-25"
+ },
+ "image": {
+  "file": "page-049.webp",
+  "width": 1306,
+  "height": 2048,
+  "alt": {
+   "en": "Scan of page 49 of La Galigo, NBG-Boeg 188, volume 1",
+   "id": "Pindaian halaman 49 La Galigo, NBG-Boeg 188, jilid 1"
+  }
+ },
+ "transcription": {
+  "status": "edition_aligned",
+  "produced_by": "scripts/manuscript/build_pages.py",
+  "produced_on": "2026-12-02",
+  "reviewed_by": null,
+  "reviewed_on": null,
+  "method": "Edition Latin text of manuscript page [49] cut into lines in proportion to ink width; Lontara derived from the Latin by rule; word boxes are shares of the line"
+ },
+ "review": {
+  "checked": false,
+  "meaning": "Made by script. Line boxes and line text have not been compared with the scan."
+ },
+ "text_source": {
+  "citation": "La Galigo menurut naskah NBG 188, jilid 1, ed. 2. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre. Jakarta: Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017, pp. 170-173",
+  "url": "https://oxis.org/",
+  "licence": "CC BY-NC 4.0 as stated by oxis.org"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "number": 1,
+   "box": [
+    66.3,
+    254.7,
+    960.8,
+    78.9
+   ],
+   "words": [
+    {
+     "id": "l01w01",
+     "lontara": "ᨊᨔᨆ",
+     "box": [
+      69.1,
+      254.7,
+      98.8,
+      78.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "Nasama",
+     "box_approximate": true
+    },
+    {
+     "id": "l01w02",
+     "lontara": "ᨈᨛᨑᨗ",
+     "box": [
+      167.9,
+      254.7,
+      65.9,
+      78.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "terri",
+     "box_approximate": true
+    },
+    {
+     "id": "l01w03",
+     "lontara": "ᨆᨊᨛ",
+     "box": [
+      233.8,
+      254.7,
+      65.9,
+      78.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "maneng",
+     "box_approximate": true
+    },
+    {
+     "id": "l01w04",
+     "lontara": "ᨆᨀᨛᨉ",
+     "box": [
+      299.7,
+      254.7,
+      98.8,
+      78.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "makkeda",
+     "box_approximate": true
+    },
+    {
+     "id": "l01w05",
+     "lontara": "ᨒᨙ",
+     "box": [
+      398.5,
+      254.7,
+      32.9,
+      78.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "lé",
+     "box_approximate": true
+    },
+    {
+     "id": "l01w06",
+     "lontara": "ᨕᨊ",
+     "box": [
+      431.5,
+      254.7,
+      65.9,
+      78.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "anaq",
+     "box_approximate": true
+    },
+    {
+     "id": "l01w07",
+     "lontara": "ᨉᨈᨘ",
+     "box": [
+      497.3,
+      254.7,
+      65.9,
+      78.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "datu",
+     "box_approximate": true
+    },
+    {
+     "id": "l01w08",
+     "lontara": "ᨈᨚ",
+     "box": [
+      563.2,
+      254.7,
+      32.9,
+      78.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "to",
+     "box_approximate": true
+    },
+    {
+     "id": "l01w09",
+     "lontara": "ᨕᨅᨂᨙ",
+     "box": [
+      596.2,
+      254.7,
+      98.8,
+      78.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "Abangngé",
+     "box_approximate": true
+    },
+    {
+     "id": "l01w10",
+     "lontara": "ᨒᨙ",
+     "box": [
+      695.0,
+      254.7,
+      32.9,
+      78.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "lé",
+     "box_approximate": true
+    },
+    {
+     "id": "l01w11",
+     "lontara": "ᨑᨗᨕᨒᨕᨙ",
+     "box": [
+      727.9,
+      254.7,
+      131.8,
+      78.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "rialaé",
+     "box_approximate": true
+    },
+    {
+     "id": "l01w12",
+     "lontara": "ᨒᨗᨔᨛ",
+     "box": [
+      859.7,
+      254.7,
+      65.9,
+      78.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "liseq",
+     "box_approximate": true
+    },
+    {
+     "id": "l01w13",
+     "lontara": "ᨍᨍᨑᨛ",
+     "box": [
+      925.6,
+      254.7,
+      98.8,
+      78.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "jajareng",
+     "box_approximate": true
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "number": 2,
+   "box": [
+    132.7,
+    328.9,
+    885.7,
+    82.6
+   ],
+   "words": [
+    {
+     "id": "l02w01",
+     "lontara": "ᨑᨗ",
+     "box": [
+      135.5,
+      328.9,
+      32.6,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "ri",
+     "box_approximate": true
+    },
+    {
+     "id": "l02w02",
+     "lontara": "ᨅᨚᨈᨗ",
+     "box": [
+      168.1,
+      328.9,
+      65.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Boting",
+     "box_approximate": true
+    },
+    {
+     "id": "l02w03",
+     "lontara": "ᨒᨂᨗ",
+     "box": [
+      233.3,
+      328.9,
+      65.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Langiq",
+     "box_approximate": true
+    },
+    {
+     "id": "l02w04",
+     "lontara": "ᨀᨛᨑᨘ",
+     "box": [
+      298.5,
+      328.9,
+      65.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Kerruq",
+     "box_approximate": true
+    },
+    {
+     "id": "l02w05",
+     "lontara": "ᨕᨗ",
+     "box": [
+      363.6,
+      328.9,
+      32.6,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "i",
+     "box_approximate": true
+    },
+    {
+     "id": "l02w06",
+     "lontara": "ᨆᨕᨗ",
+     "box": [
+      396.3,
+      328.9,
+      65.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "mai",
+     "box_approximate": true
+    },
+    {
+     "id": "l02w07",
+     "lontara": "ᨄᨘᨕ",
+     "box": [
+      461.4,
+      328.9,
+      65.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Puang",
+     "box_approximate": true
+    },
+    {
+     "id": "l02w08",
+     "lontara": "ᨄᨚᨋᨈᨘ",
+     "box": [
+      526.6,
+      328.9,
+      97.8,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Ponratu",
+     "box_approximate": true
+    },
+    {
+     "id": "l02w09",
+     "lontara": "ᨍᨗᨓ",
+     "box": [
+      624.4,
+      328.9,
+      65.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "jiwa",
+     "box_approximate": true
+    },
+    {
+     "id": "l02w10",
+     "lontara": "ᨉᨈᨘᨆᨘ",
+     "box": [
+      689.6,
+      328.9,
+      97.8,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "datummu",
+     "box_approximate": true
+    },
+    {
+     "id": "l02w11",
+     "lontara": "ᨌᨅᨙ",
+     "box": [
+      787.4,
+      328.9,
+      65.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "cabbéng",
+     "box_approximate": true
+    },
+    {
+     "id": "l02w12",
+     "lontara": "ᨔᨘᨆᨂᨛ",
+     "box": [
+      852.6,
+      328.9,
+      97.8,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "sumangeq",
+     "box_approximate": true
+    },
+    {
+     "id": "l02w13",
+     "lontara": "ᨈᨚ",
+     "box": [
+      950.4,
+      328.9,
+      32.6,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "to",
+     "box_approximate": true
+    },
+    {
+     "id": "l02w14",
+     "lontara": "ᨑᨗ",
+     "box": [
+      983.0,
+      328.9,
+      32.6,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "ri",
+     "box_approximate": true
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "number": 3,
+   "box": [
+    91.9,
+    413.4,
+    925.6,
+    77.5
+   ],
+   "words": [
+    {
+     "id": "l03w01",
+     "lontara": "ᨒᨂᨗᨆᨘ",
+     "box": [
+      94.6,
+      413.4,
+      98.6,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "langiqmu",
+     "box_approximate": true
+    },
+    {
+     "id": "l03w02",
+     "lontara": "ᨒᨙᨇᨚ",
+     "box": [
+      193.2,
+      413.4,
+      65.7,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "lémpo",
+     "box_approximate": true
+    },
+    {
+     "id": "l03w03",
+     "lontara": "ᨀᨚ",
+     "box": [
+      258.9,
+      413.4,
+      32.8,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "ko",
+     "box_approximate": true
+    },
+    {
+     "id": "l03w04",
+     "lontara": "ᨈᨛᨂ",
+     "box": [
+      291.8,
+      413.4,
+      65.7,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "tengnga",
+     "box_approximate": true
+    },
+    {
+     "id": "l03w05",
+     "lontara": "ᨒᨙ",
+     "box": [
+      357.5,
+      413.4,
+      32.8,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "lé",
+     "box_approximate": true
+    },
+    {
+     "id": "l03w06",
+     "lontara": "ᨑᨗ",
+     "box": [
+      390.4,
+      413.4,
+      32.8,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "ri",
+     "box_approximate": true
+    },
+    {
+     "id": "l03w07",
+     "lontara": "ᨍᨍᨑᨛ",
+     "box": [
+      423.2,
+      413.4,
+      98.6,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "jajareng",
+     "box_approximate": true
+    },
+    {
+     "id": "l03w08",
+     "lontara": "ᨆᨘᨅᨚᨀᨚᨑᨗᨕᨙ",
+     "box": [
+      521.8,
+      413.4,
+      164.3,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "mubokorié",
+     "box_approximate": true
+    },
+    {
+     "id": "l03w09",
+     "lontara": "ᨊᨕᨗᨊᨄ",
+     "box": [
+      686.1,
+      413.4,
+      131.4,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "Nainappa",
+     "box_approximate": true
+    },
+    {
+     "id": "l03w10",
+     "lontara": "ᨊ",
+     "box": [
+      817.5,
+      413.4,
+      32.8,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "na",
+     "box_approximate": true
+    },
+    {
+     "id": "l03w11",
+     "lontara": "ᨆᨊᨘᨑᨘᨂᨙ",
+     "box": [
+      850.4,
+      413.4,
+      131.4,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "Manurungngé",
+     "box_approximate": true
+    },
+    {
+     "id": "l03w12",
+     "lontara": "ᨊᨛ",
+     "box": [
+      981.8,
+      413.4,
+      32.8,
+      77.5
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "nennung",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "number": 4,
+   "box": [
+    129.4,
+    489.9,
+    874.5,
+    77.9
+   ],
+   "words": [
+    {
+     "id": "l04w01",
+     "lontara": "ᨊᨘ",
+     "box": [
+      132.2,
+      489.9,
+      32.2,
+      77.9
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "nennung",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l04w02",
+     "lontara": "ᨄᨒᨄ",
+     "box": [
+      164.4,
+      489.9,
+      96.5,
+      77.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "palapaq",
+     "box_approximate": true
+    },
+    {
+     "id": "l04w03",
+     "lontara": "ᨕᨋᨗᨕᨘ",
+     "box": [
+      261.0,
+      489.9,
+      96.5,
+      77.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "anriu",
+     "box_approximate": true
+    },
+    {
+     "id": "l04w04",
+     "lontara": "ᨁᨘᨈᨘ",
+     "box": [
+      357.5,
+      489.9,
+      64.3,
+      77.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "guttuq",
+     "box_approximate": true
+    },
+    {
+     "id": "l04w05",
+     "lontara": "ᨄᨚᨒᨙ",
+     "box": [
+      421.9,
+      489.9,
+      64.3,
+      77.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "polé",
+     "box_approximate": true
+    },
+    {
+     "id": "l04w06",
+     "lontara": "ᨊᨛᨊᨘᨂᨗ",
+     "box": [
+      486.3,
+      489.9,
+      96.5,
+      77.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "nennungi",
+     "box_approximate": true
+    },
+    {
+     "id": "l04w07",
+     "lontara": "ᨒᨙ",
+     "box": [
+      582.8,
+      489.9,
+      32.2,
+      77.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "lé",
+     "box_approximate": true
+    },
+    {
+     "id": "l04w08",
+     "lontara": "ᨈᨂ",
+     "box": [
+      615.0,
+      489.9,
+      64.3,
+      77.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "tangnga",
+     "box_approximate": true
+    },
+    {
+     "id": "l04w09",
+     "lontara": "ᨈᨛᨒᨘ",
+     "box": [
+      679.4,
+      489.9,
+      64.3,
+      77.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "tellung",
+     "box_approximate": true
+    },
+    {
+     "id": "l04w10",
+     "lontara": "ᨑᨈᨘ",
+     "box": [
+      743.7,
+      489.9,
+      64.3,
+      77.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "ratuq",
+     "box_approximate": true
+    },
+    {
+     "id": "l04w11",
+     "lontara": "ᨒᨈᨛᨊ",
+     "box": [
+      808.1,
+      489.9,
+      96.5,
+      77.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "latteqna",
+     "box_approximate": true
+    },
+    {
+     "id": "l04w12",
+     "lontara": "ᨔᨕᨚ",
+     "box": [
+      904.6,
+      489.9,
+      64.3,
+      77.9
+     ],
+     "legibility": "clear",
+     "edition_latin": "sao",
+     "box_approximate": true
+    },
+    {
+     "id": "l04w13",
+     "lontara": "ᨀᨘ",
+     "box": [
+      969.0,
+      489.9,
+      32.2,
+      77.9
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "kutaé",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "number": 5,
+   "box": [
+    134.1,
+    560.4,
+    869.0,
+    84.0
+   ],
+   "words": [
+    {
+     "id": "l05w01",
+     "lontara": "ᨈᨕᨙ",
+     "box": [
+      136.9,
+      560.4,
+      66.4,
+      84.0
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "kutaé",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l05w02",
+     "lontara": "ᨊᨈᨀᨉᨄᨗ",
+     "box": [
+      203.3,
+      560.4,
+      166.0,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "Natakkadapiq",
+     "box_approximate": true
+    },
+    {
+     "id": "l05w03",
+     "lontara": "ᨆᨍᨒᨙᨀᨕᨗ",
+     "box": [
+      369.3,
+      560.4,
+      166.0,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "majjalékkai",
+     "box_approximate": true
+    },
+    {
+     "id": "l05w04",
+     "lontara": "ᨕᨒᨓ",
+     "box": [
+      535.3,
+      560.4,
+      99.6,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "alawa",
+     "box_approximate": true
+    },
+    {
+     "id": "l05w05",
+     "lontara": "ᨁᨘᨈᨘ",
+     "box": [
+      635.0,
+      560.4,
+      66.4,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "guttuq",
+     "box_approximate": true
+    },
+    {
+     "id": "l05w06",
+     "lontara": "ᨔᨗᨀᨘᨑ",
+     "box": [
+      701.4,
+      560.4,
+      99.6,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "sikkurang",
+     "box_approximate": true
+    },
+    {
+     "id": "l05w07",
+     "lontara": "ᨇᨒᨗ",
+     "box": [
+      801.0,
+      560.4,
+      66.4,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "mpali",
+     "box_approximate": true
+    },
+    {
+     "id": "l05w08",
+     "lontara": "ᨈᨂᨛ",
+     "box": [
+      867.4,
+      560.4,
+      66.4,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "tangeq",
+     "box_approximate": true
+    },
+    {
+     "id": "l05w09",
+     "lontara": "ᨄᨑᨛ",
+     "box": [
+      933.8,
+      560.4,
+      66.4,
+      84.0
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "pareppaq",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "number": 6,
+   "box": [
+    130.8,
+    638.4,
+    883.8,
+    81.7
+   ],
+   "words": [
+    {
+     "id": "l06w01",
+     "lontara": "ᨄ",
+     "box": [
+      133.6,
+      638.4,
+      32.5,
+      81.7
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "pareppaq",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l06w02",
+     "lontara": "ᨊᨌᨅᨙᨂᨗ",
+     "box": [
+      166.1,
+      638.4,
+      130.1,
+      81.7
+     ],
+     "legibility": "clear",
+     "edition_latin": "nacabbéngi",
+     "box_approximate": true
+    },
+    {
+     "id": "l06w03",
+     "lontara": "ᨓᨗ",
+     "box": [
+      296.3,
+      638.4,
+      32.5,
+      81.7
+     ],
+     "legibility": "clear",
+     "edition_latin": "wi",
+     "box_approximate": true
+    },
+    {
+     "id": "l06w04",
+     "lontara": "ᨏᨍᨗᨕᨂᨙ",
+     "box": [
+      328.8,
+      638.4,
+      130.1,
+      81.7
+     ],
+     "legibility": "clear",
+     "edition_latin": "ncajiangngé",
+     "box_approximate": true
+    },
+    {
+     "id": "l06w05",
+     "lontara": "ᨂᨗ",
+     "box": [
+      458.9,
+      638.4,
+      32.5,
+      81.7
+     ],
+     "legibility": "clear",
+     "edition_latin": "ngngi",
+     "box_approximate": true
+    },
+    {
+     "id": "l06w06",
+     "lontara": "ᨔᨗᨅᨒᨗ",
+     "box": [
+      491.4,
+      638.4,
+      97.6,
+      81.7
+     ],
+     "legibility": "clear",
+     "edition_latin": "sibali",
+     "box_approximate": true
+    },
+    {
+     "id": "l06w07",
+     "lontara": "ᨈᨘᨉ",
+     "box": [
+      589.0,
+      638.4,
+      65.0,
+      81.7
+     ],
+     "legibility": "clear",
+     "edition_latin": "tudang",
+     "box_approximate": true
+    },
+    {
+     "id": "l06w08",
+     "lontara": "ᨆᨒᨕᨗᨅᨗᨊᨗ",
+     "box": [
+      654.1,
+      638.4,
+      162.7,
+      81.7
+     ],
+     "legibility": "clear",
+     "edition_latin": "mallaibini",
+     "box_approximate": true
+    },
+    {
+     "id": "l06w09",
+     "lontara": "ᨑᨗ",
+     "box": [
+      816.7,
+      638.4,
+      32.5,
+      81.7
+     ],
+     "legibility": "clear",
+     "edition_latin": "ri",
+     "box_approximate": true
+    },
+    {
+     "id": "l06w10",
+     "lontara": "ᨆᨙᨊᨙ",
+     "box": [
+      849.2,
+      638.4,
+      65.0,
+      81.7
+     ],
+     "legibility": "clear",
+     "edition_latin": "ménéq",
+     "box_approximate": true
+    },
+    {
+     "id": "l06w11",
+     "lontara": "ᨒᨆᨗ",
+     "box": [
+      914.3,
+      638.4,
+      65.0,
+      81.7
+     ],
+     "legibility": "clear",
+     "edition_latin": "lamming",
+     "box_approximate": true
+    },
+    {
+     "id": "l06w12",
+     "lontara": "ᨑ",
+     "box": [
+      979.3,
+      638.4,
+      32.5,
+      81.7
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "rakkileqé",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "number": 7,
+   "box": [
+    128.5,
+    720.5,
+    891.7,
+    75.2
+   ],
+   "words": [
+    {
+     "id": "l07w01",
+     "lontara": "ᨀᨗᨒᨛᨕᨙ",
+     "box": [
+      131.3,
+      720.5,
+      98.4,
+      75.2
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "rakkileqé",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l07w02",
+     "lontara": "ᨌᨚᨂ",
+     "box": [
+      229.7,
+      720.5,
+      65.6,
+      75.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "Congaq",
+     "box_approximate": true
+    },
+    {
+     "id": "l07w03",
+     "lontara": "ᨆᨀᨛᨉ",
+     "box": [
+      295.4,
+      720.5,
+      98.4,
+      75.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "makkeda",
+     "box_approximate": true
+    },
+    {
+     "id": "l07w04",
+     "lontara": "ᨉᨈᨘ",
+     "box": [
+      393.8,
+      720.5,
+      65.6,
+      75.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "Datu",
+     "box_approximate": true
+    },
+    {
+     "id": "l07w05",
+     "lontara": "ᨄᨒᨗᨂᨙ",
+     "box": [
+      459.5,
+      720.5,
+      98.4,
+      75.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "Palingéq",
+     "box_approximate": true
+    },
+    {
+     "id": "l07w06",
+     "lontara": "ᨕᨗᨑᨈᨙ",
+     "box": [
+      557.9,
+      720.5,
+      98.4,
+      75.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "Iraté",
+     "box_approximate": true
+    },
+    {
+     "id": "l07w07",
+     "lontara": "ᨆᨕᨗ",
+     "box": [
+      656.4,
+      720.5,
+      65.6,
+      75.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "mai",
+     "box_approximate": true
+    },
+    {
+     "id": "l07w08",
+     "lontara": "ᨒ",
+     "box": [
+      722.0,
+      720.5,
+      32.8,
+      75.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "La",
+     "box_approximate": true
+    },
+    {
+     "id": "l07w09",
+     "lontara": "ᨈᨚᨁᨛ",
+     "box": [
+      754.9,
+      720.5,
+      65.6,
+      75.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "Togeq",
+     "box_approximate": true
+    },
+    {
+     "id": "l07w10",
+     "lontara": "ᨒᨂᨗ",
+     "box": [
+      820.5,
+      720.5,
+      65.6,
+      75.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "Langiq",
+     "box_approximate": true
+    },
+    {
+     "id": "l07w11",
+     "lontara": "ᨒᨒᨚ",
+     "box": [
+      886.1,
+      720.5,
+      65.6,
+      75.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "lalo",
+     "box_approximate": true
+    },
+    {
+     "id": "l07w12",
+     "lontara": "ᨆᨘᨈᨘ",
+     "box": [
+      951.8,
+      720.5,
+      65.6,
+      75.2
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "mutudang",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "number": 8,
+   "box": [
+    134.5,
+    793.3,
+    877.3,
+    76.6
+   ],
+   "words": [
+    {
+     "id": "l08w01",
+     "lontara": "ᨉ",
+     "box": [
+      137.3,
+      793.3,
+      32.3,
+      76.6
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "mutudang",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l08w02",
+     "lontara": "ᨒᨙ",
+     "box": [
+      169.6,
+      793.3,
+      32.3,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "lé",
+     "box_approximate": true
+    },
+    {
+     "id": "l08w03",
+     "lontara": "ᨑᨗ",
+     "box": [
+      201.9,
+      793.3,
+      32.3,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "ri",
+     "box_approximate": true
+    },
+    {
+     "id": "l08w04",
+     "lontara": "ᨍᨍᨑᨛ",
+     "box": [
+      234.2,
+      793.3,
+      96.9,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "jajareng",
+     "box_approximate": true
+    },
+    {
+     "id": "l08w05",
+     "lontara": "ᨆᨘᨅᨚᨀᨚᨑᨗᨕᨙ",
+     "box": [
+      331.1,
+      793.3,
+      161.5,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "mubokorié",
+     "box_approximate": true
+    },
+    {
+     "id": "l08w06",
+     "lontara": "ᨔᨛᨔᨘ",
+     "box": [
+      492.5,
+      793.3,
+      64.6,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Sessuq",
+     "box_approximate": true
+    },
+    {
+     "id": "l08w07",
+     "lontara": "ᨊᨔᨚᨇ",
+     "box": [
+      557.1,
+      793.3,
+      96.9,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "nasompa",
+     "box_approximate": true
+    },
+    {
+     "id": "l08w08",
+     "lontara": "ᨒᨙ",
+     "box": [
+      653.9,
+      793.3,
+      32.3,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "lé",
+     "box_approximate": true
+    },
+    {
+     "id": "l08w09",
+     "lontara": "ᨓᨙᨀ",
+     "box": [
+      686.2,
+      793.3,
+      64.6,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "wékka",
+     "box_approximate": true
+    },
+    {
+     "id": "l08w10",
+     "lontara": "ᨈᨛᨒᨘ",
+     "box": [
+      750.8,
+      793.3,
+      64.6,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "tellu",
+     "box_approximate": true
+    },
+    {
+     "id": "l08w11",
+     "lontara": "ᨆᨊᨘᨑᨘᨂᨙ",
+     "box": [
+      815.3,
+      793.3,
+      129.2,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Manurungngé",
+     "box_approximate": true
+    },
+    {
+     "id": "l08w12",
+     "lontara": "ᨒᨙ",
+     "box": [
+      944.5,
+      793.3,
+      32.3,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "lé",
+     "box_approximate": true
+    },
+    {
+     "id": "l08w13",
+     "lontara": "ᨊ",
+     "box": [
+      976.8,
+      793.3,
+      32.3,
+      76.6
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "nainappa",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "number": 9,
+   "box": [
+    137.3,
+    866.2,
+    886.6,
+    76.6
+   ],
+   "words": [
+    {
+     "id": "l09w01",
+     "lontara": "ᨕᨗᨊᨄ",
+     "box": [
+      140.1,
+      866.2,
+      97.9,
+      76.6
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "nainappa",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l09w02",
+     "lontara": "ᨆᨙᨋᨙ",
+     "box": [
+      238.0,
+      866.2,
+      65.3,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "ménréq",
+     "box_approximate": true
+    },
+    {
+     "id": "l09w03",
+     "lontara": "ᨆᨌᨚᨀᨚ",
+     "box": [
+      303.3,
+      866.2,
+      97.9,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "maccokkong",
+     "box_approximate": true
+    },
+    {
+     "id": "l09w04",
+     "lontara": "ᨒᨙ",
+     "box": [
+      401.2,
+      866.2,
+      32.6,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "lé",
+     "box_approximate": true
+    },
+    {
+     "id": "l09w05",
+     "lontara": "ᨑᨗ",
+     "box": [
+      433.8,
+      866.2,
+      32.6,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "ri",
+     "box_approximate": true
+    },
+    {
+     "id": "l09w06",
+     "lontara": "ᨕᨚᨒᨚᨊ",
+     "box": [
+      466.4,
+      866.2,
+      97.9,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "olona",
+     "box_approximate": true
+    },
+    {
+     "id": "l09w07",
+     "lontara": "ᨏᨍᨗᨕᨂᨙ",
+     "box": [
+      564.3,
+      866.2,
+      130.5,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "ncajiangngé",
+     "box_approximate": true
+    },
+    {
+     "id": "l09w08",
+     "lontara": "ᨂᨗ",
+     "box": [
+      694.8,
+      866.2,
+      32.6,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "ngngi",
+     "box_approximate": true
+    },
+    {
+     "id": "l09w09",
+     "lontara": "ᨊᨌᨘᨀᨘ",
+     "box": [
+      727.5,
+      866.2,
+      97.9,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Nacukuq",
+     "box_approximate": true
+    },
+    {
+     "id": "l09w10",
+     "lontara": "ᨆᨘᨕ",
+     "box": [
+      825.4,
+      866.2,
+      65.3,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "mua",
+     "box_approximate": true
+    },
+    {
+     "id": "l09w11",
+     "lontara": "ᨆᨘᨈᨗᨕ",
+     "box": [
+      890.6,
+      866.2,
+      97.9,
+      76.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Mutia",
+     "box_approximate": true
+    },
+    {
+     "id": "l09w12",
+     "lontara": "ᨕᨘ",
+     "box": [
+      988.5,
+      866.2,
+      32.6,
+      76.6
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "Unruq",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "number": 10,
+   "box": [
+    125.7,
+    935.3,
+    886.6,
+    83.0
+   ],
+   "words": [
+    {
+     "id": "l10w01",
+     "lontara": "ᨋᨘ",
+     "box": [
+      128.5,
+      935.3,
+      32.6,
+      83.0
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "Unruq",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l10w02",
+     "lontara": "ᨈᨗᨇ",
+     "box": [
+      161.1,
+      935.3,
+      65.3,
+      83.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "timpaq",
+     "box_approximate": true
+    },
+    {
+     "id": "l10w03",
+     "lontara": "ᨔᨒᨙᨋ",
+     "box": [
+      226.4,
+      935.3,
+      97.9,
+      83.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "salénrang",
+     "box_approximate": true
+    },
+    {
+     "id": "l10w04",
+     "lontara": "ᨁᨘᨈᨘ",
+     "box": [
+      324.3,
+      935.3,
+      65.3,
+      83.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "guttuq",
+     "box_approximate": true
+    },
+    {
+     "id": "l10w05",
+     "lontara": "ᨆᨌᨛᨒ",
+     "box": [
+      389.6,
+      935.3,
+      97.9,
+      83.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "maccellaq",
+     "box_approximate": true
+    },
+    {
+     "id": "l10w06",
+     "lontara": "ᨊᨓᨙᨑᨙᨕ",
+     "box": [
+      487.5,
+      935.3,
+      130.5,
+      83.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "nawéréang",
+     "box_approximate": true
+    },
+    {
+     "id": "l10w07",
+     "lontara": "ᨂᨗ",
+     "box": [
+      618.0,
+      935.3,
+      32.6,
+      83.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "ngi",
+     "box_approximate": true
+    },
+    {
+     "id": "l10w08",
+     "lontara": "ᨆᨘᨒ",
+     "box": [
+      650.6,
+      935.3,
+      65.3,
+      83.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "mula",
+     "box_approximate": true
+    },
+    {
+     "id": "l10w09",
+     "lontara": "ᨕᨙᨒᨚᨊ",
+     "box": [
+      715.9,
+      935.3,
+      97.9,
+      83.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "éloqna",
+     "box_approximate": true
+    },
+    {
+     "id": "l10w10",
+     "lontara": "ᨅᨀᨙ",
+     "box": [
+      813.8,
+      935.3,
+      65.3,
+      83.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "bakké",
+     "box_approximate": true
+    },
+    {
+     "id": "l10w11",
+     "lontara": "ᨈᨘᨆᨊᨗ",
+     "box": [
+      879.0,
+      935.3,
+      97.9,
+      83.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "tumaniq",
+     "box_approximate": true
+    },
+    {
+     "id": "l10w12",
+     "lontara": "ᨊ",
+     "box": [
+      976.9,
+      935.3,
+      32.6,
+      83.0
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "naressaqé",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "number": 11,
+   "box": [
+    123.9,
+    1010.9,
+    888.0,
+    77.5
+   ],
+   "words": [
+    {
+     "id": "l11w01",
+     "lontara": "ᨑᨛᨔᨕᨙ",
+     "box": [
+      126.7,
+      1010.9,
+      98.0,
+      77.5
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "naressaqé",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l11w02",
+     "lontara": "ᨀᨘᨕ",
+     "box": [
+      224.7,
+      1010.9,
+      65.4,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "Kua",
+     "box_approximate": true
+    },
+    {
+     "id": "l11w03",
+     "lontara": "ᨕᨉᨊ",
+     "box": [
+      290.1,
+      1010.9,
+      98.0,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "adanna",
+     "box_approximate": true
+    },
+    {
+     "id": "l11w04",
+     "lontara": "ᨄᨈᨚᨈᨚᨕᨙ",
+     "box": [
+      388.1,
+      1010.9,
+      130.7,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "Patotoqé",
+     "box_approximate": true
+    },
+    {
+     "id": "l11w05",
+     "lontara": "ᨕᨁ",
+     "box": [
+      518.8,
+      1010.9,
+      65.4,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "Aga",
+     "box_approximate": true
+    },
+    {
+     "id": "l11w06",
+     "lontara": "ᨆᨘᨕᨍ",
+     "box": [
+      584.2,
+      1010.9,
+      98.0,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "muajja",
+     "box_approximate": true
+    },
+    {
+     "id": "l11w07",
+     "lontara": "ᨅᨈᨑ",
+     "box": [
+      682.3,
+      1010.9,
+      98.0,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "Batara",
+     "box_approximate": true
+    },
+    {
+     "id": "l11w08",
+     "lontara": "ᨁᨘᨑᨘ",
+     "box": [
+      780.3,
+      1010.9,
+      65.4,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "Guru",
+     "box_approximate": true
+    },
+    {
+     "id": "l11w09",
+     "lontara": "ᨆᨘᨕᨙᨋᨙ",
+     "box": [
+      845.7,
+      1010.9,
+      98.0,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "muénréq",
+     "box_approximate": true
+    },
+    {
+     "id": "l11w10",
+     "lontara": "ᨆᨕᨗ",
+     "box": [
+      943.7,
+      1010.9,
+      65.4,
+      77.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "mai",
+     "box_approximate": true
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "number": 12,
+   "box": [
+    80.7,
+    1088.9,
+    928.8,
+    84.0
+   ],
+   "words": [
+    {
+     "id": "l12w01",
+     "lontara": "ᨑᨗ",
+     "box": [
+      83.5,
+      1088.9,
+      33.0,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "ri",
+     "box_approximate": true
+    },
+    {
+     "id": "l12w02",
+     "lontara": "ᨅᨚᨈᨗ",
+     "box": [
+      116.5,
+      1088.9,
+      65.9,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "Boting",
+     "box_approximate": true
+    },
+    {
+     "id": "l12w03",
+     "lontara": "ᨒᨂᨗ",
+     "box": [
+      182.4,
+      1088.9,
+      65.9,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "Langiq",
+     "box_approximate": true
+    },
+    {
+     "id": "l12w04",
+     "lontara": "ᨆᨘᨀᨓᨑᨗ",
+     "box": [
+      248.4,
+      1088.9,
+      131.9,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "mukawari",
+     "box_approximate": true
+    },
+    {
+     "id": "l12w05",
+     "lontara": "ᨓᨗ",
+     "box": [
+      380.2,
+      1088.9,
+      33.0,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "wi",
+     "box_approximate": true
+    },
+    {
+     "id": "l12w06",
+     "lontara": "ᨒᨚᨒᨂᨛᨂᨙ",
+     "box": [
+      413.2,
+      1088.9,
+      131.9,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "lolangengngé",
+     "box_approximate": true
+    },
+    {
+     "id": "l12w07",
+     "lontara": "ᨑᨗ",
+     "box": [
+      545.1,
+      1088.9,
+      33.0,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "ri",
+     "box_approximate": true
+    },
+    {
+     "id": "l12w08",
+     "lontara": "ᨑᨘᨕᨒᨛᨈᨙ",
+     "box": [
+      578.1,
+      1088.9,
+      131.9,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "Rualletté",
+     "box_approximate": true
+    },
+    {
+     "id": "l12w09",
+     "lontara": "ᨕᨄ",
+     "box": [
+      710.0,
+      1088.9,
+      65.9,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "Apaq",
+     "box_approximate": true
+    },
+    {
+     "id": "l12w10",
+     "lontara": "ᨕᨘᨕᨔᨛ",
+     "box": [
+      775.9,
+      1088.9,
+      98.9,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "uaseng",
+     "box_approximate": true
+    },
+    {
+     "id": "l12w11",
+     "lontara": "ᨒ",
+     "box": [
+      874.9,
+      1088.9,
+      33.0,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "La",
+     "box_approximate": true
+    },
+    {
+     "id": "l12w12",
+     "lontara": "ᨈᨚᨁᨛ",
+     "box": [
+      907.8,
+      1088.9,
+      65.9,
+      84.0
+     ],
+     "legibility": "clear",
+     "edition_latin": "Togeq",
+     "box_approximate": true
+    },
+    {
+     "id": "l12w13",
+     "lontara": "ᨒ",
+     "box": [
+      973.8,
+      1088.9,
+      33.0,
+      84.0
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "Langiq",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "number": 13,
+   "box": [
+    76.6,
+    1174.7,
+    932.5,
+    82.6
+   ],
+   "words": [
+    {
+     "id": "l13w01",
+     "lontara": "ᨂᨗ",
+     "box": [
+      79.3,
+      1174.7,
+      33.1,
+      82.6
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "Langiq",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l13w02",
+     "lontara": "ᨆᨊᨗᨄᨛ",
+     "box": [
+      112.5,
+      1174.7,
+      99.3,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "manippeq",
+     "box_approximate": true
+    },
+    {
+     "id": "l13w03",
+     "lontara": "ᨆᨊᨛ",
+     "box": [
+      211.7,
+      1174.7,
+      66.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "maneng",
+     "box_approximate": true
+    },
+    {
+     "id": "l13w04",
+     "lontara": "ᨆᨘᨕ",
+     "box": [
+      277.9,
+      1174.7,
+      66.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "mua",
+     "box_approximate": true
+    },
+    {
+     "id": "l13w05",
+     "lontara": "ᨊᨗ",
+     "box": [
+      344.2,
+      1174.7,
+      33.1,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "ni",
+     "box_approximate": true
+    },
+    {
+     "id": "l13w06",
+     "lontara": "ᨊᨚᨊᨚ",
+     "box": [
+      377.3,
+      1174.7,
+      66.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "nonnoq",
+     "box_approximate": true
+    },
+    {
+     "id": "l13w07",
+     "lontara": "ᨆᨊ",
+     "box": [
+      443.5,
+      1174.7,
+      66.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "manaq",
+     "box_approximate": true
+    },
+    {
+     "id": "l13w08",
+     "lontara": "ᨔᨀᨛᨆᨘ",
+     "box": [
+      509.7,
+      1174.7,
+      99.3,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "sakkeqmu",
+     "box_approximate": true
+    },
+    {
+     "id": "l13w09",
+     "lontara": "ᨆᨀᨈᨓᨑᨛ",
+     "box": [
+      609.0,
+      1174.7,
+      165.5,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "makkatawareng",
+     "box_approximate": true
+    },
+    {
+     "id": "l13w10",
+     "lontara": "ᨕᨍ",
+     "box": [
+      774.6,
+      1174.7,
+      66.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Ajaq",
+     "box_approximate": true
+    },
+    {
+     "id": "l13w11",
+     "lontara": "ᨊ",
+     "box": [
+      840.8,
+      1174.7,
+      33.1,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "na",
+     "box_approximate": true
+    },
+    {
+     "id": "l13w12",
+     "lontara": "ᨆᨕᨗ",
+     "box": [
+      873.9,
+      1174.7,
+      66.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "mai",
+     "box_approximate": true
+    },
+    {
+     "id": "l13w13",
+     "lontara": "ᨆᨘᨕ",
+     "box": [
+      940.1,
+      1174.7,
+      66.2,
+      82.6
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "muallaoling",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "number": 14,
+   "box": [
+    76.6,
+    1232.2,
+    910.7,
+    105.8
+   ],
+   "words": [
+    {
+     "id": "l14w01",
+     "lontara": "ᨒᨕᨚᨒᨗ",
+     "box": [
+      79.3,
+      1232.2,
+      97.0,
+      105.8
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "muallaoling",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l14w02",
+     "lontara": "ᨑᨗ",
+     "box": [
+      176.3,
+      1232.2,
+      32.3,
+      105.8
+     ],
+     "legibility": "clear",
+     "edition_latin": "ri",
+     "box_approximate": true
+    },
+    {
+     "id": "l14w03",
+     "lontara": "ᨅᨚᨈᨗ",
+     "box": [
+      208.6,
+      1232.2,
+      64.7,
+      105.8
+     ],
+     "legibility": "clear",
+     "edition_latin": "Boting",
+     "box_approximate": true
+    },
+    {
+     "id": "l14w04",
+     "lontara": "ᨒᨂᨗ",
+     "box": [
+      273.3,
+      1232.2,
+      64.7,
+      105.8
+     ],
+     "legibility": "clear",
+     "edition_latin": "Langiq",
+     "box_approximate": true
+    },
+    {
+     "id": "l14w05",
+     "lontara": "ᨆᨘᨀᨓᨑᨗ",
+     "box": [
+      337.9,
+      1232.2,
+      129.3,
+      105.8
+     ],
+     "legibility": "clear",
+     "edition_latin": "mukawari",
+     "box_approximate": true
+    },
+    {
+     "id": "l14w06",
+     "lontara": "ᨓᨗ",
+     "box": [
+      467.2,
+      1232.2,
+      32.3,
+      105.8
+     ],
+     "legibility": "clear",
+     "edition_latin": "wi",
+     "box_approximate": true
+    },
+    {
+     "id": "l14w07",
+     "lontara": "ᨒᨚᨒᨂᨛᨂᨙ",
+     "box": [
+      499.6,
+      1232.2,
+      129.3,
+      105.8
+     ],
+     "legibility": "clear",
+     "edition_latin": "lolangengngé",
+     "box_approximate": true
+    },
+    {
+     "id": "l14w08",
+     "lontara": "ᨑᨗ",
+     "box": [
+      628.9,
+      1232.2,
+      32.3,
+      105.8
+     ],
+     "legibility": "clear",
+     "edition_latin": "ri",
+     "box_approximate": true
+    },
+    {
+     "id": "l14w09",
+     "lontara": "ᨔᨛᨋᨗᨍᨓ",
+     "box": [
+      661.2,
+      1232.2,
+      129.3,
+      105.8
+     ],
+     "legibility": "clear",
+     "edition_latin": "Senrijawa",
+     "box_approximate": true
+    },
+    {
+     "id": "l14w10",
+     "lontara": "ᨈᨚ",
+     "box": [
+      790.5,
+      1232.2,
+      32.3,
+      105.8
+     ],
+     "legibility": "clear",
+     "edition_latin": "To",
+     "box_approximate": true
+    },
+    {
+     "id": "l14w11",
+     "lontara": "ᨒᨗᨊᨚ",
+     "box": [
+      822.8,
+      1232.2,
+      64.7,
+      105.8
+     ],
+     "legibility": "clear",
+     "edition_latin": "lino",
+     "box_approximate": true
+    },
+    {
+     "id": "l14w12",
+     "lontara": "ᨊ",
+     "box": [
+      887.5,
+      1232.2,
+      32.3,
+      105.8
+     ],
+     "legibility": "clear",
+     "edition_latin": "na",
+     "box_approximate": true
+    },
+    {
+     "id": "l14w13",
+     "lontara": "ᨕᨚ",
+     "box": [
+      919.8,
+      1232.2,
+      32.3,
+      105.8
+     ],
+     "legibility": "clear",
+     "edition_latin": "o",
+     "box_approximate": true
+    },
+    {
+     "id": "l14w14",
+     "lontara": "ᨒᨙ",
+     "box": [
+      952.2,
+      1232.2,
+      32.3,
+      105.8
+     ],
+     "legibility": "clear",
+     "edition_latin": "lé",
+     "box_approximate": true
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "number": 15,
+   "box": [
+    71.4,
+    1324.6,
+    927.9,
+    82.6
+   ],
+   "words": [
+    {
+     "id": "l15w01",
+     "lontara": "ᨀᨘᨉᨙᨓᨈ",
+     "box": [
+      74.2,
+      1324.6,
+      131.8,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "kudéwata",
+     "box_approximate": true
+    },
+    {
+     "id": "l15w02",
+     "lontara": "ᨔᨚᨇ",
+     "box": [
+      206.0,
+      1324.6,
+      65.9,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Sompa",
+     "box_approximate": true
+    },
+    {
+     "id": "l15w03",
+     "lontara": "ᨆᨀᨛᨉ",
+     "box": [
+      271.9,
+      1324.6,
+      98.8,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "makkeda",
+     "box_approximate": true
+    },
+    {
+     "id": "l15w04",
+     "lontara": "ᨅᨈᨑ",
+     "box": [
+      370.7,
+      1324.6,
+      98.8,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Batara",
+     "box_approximate": true
+    },
+    {
+     "id": "l15w05",
+     "lontara": "ᨁᨘᨑᨘ",
+     "box": [
+      469.5,
+      1324.6,
+      65.9,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Guru",
+     "box_approximate": true
+    },
+    {
+     "id": "l15w06",
+     "lontara": "ᨈᨚᨂᨛ",
+     "box": [
+      535.4,
+      1324.6,
+      65.9,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Tongeng",
+     "box_approximate": true
+    },
+    {
+     "id": "l15w07",
+     "lontara": "ᨕᨉᨆᨘ",
+     "box": [
+      601.3,
+      1324.6,
+      98.8,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "adammu",
+     "box_approximate": true
+    },
+    {
+     "id": "l15w08",
+     "lontara": "ᨄᨘᨕ",
+     "box": [
+      700.1,
+      1324.6,
+      65.9,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Puang",
+     "box_approximate": true
+    },
+    {
+     "id": "l15w09",
+     "lontara": "ᨄᨚᨋᨈᨘ",
+     "box": [
+      766.0,
+      1324.6,
+      98.8,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Ponratu",
+     "box_approximate": true
+    },
+    {
+     "id": "l15w10",
+     "lontara": "ᨈᨛᨀᨘᨄᨔ",
+     "box": [
+      864.8,
+      1324.6,
+      131.8,
+      82.6
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "tekkupasala",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "number": 16,
+   "box": [
+    72.8,
+    1403.9,
+    919.1,
+    82.6
+   ],
+   "words": [
+    {
+     "id": "l16w01",
+     "lontara": "ᨒ",
+     "box": [
+      75.6,
+      1403.9,
+      32.6,
+      82.6
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "tekkupasala",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l16w02",
+     "lontara": "ᨓᨘᨀ",
+     "box": [
+      108.2,
+      1403.9,
+      65.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "wukkaq",
+     "box_approximate": true
+    },
+    {
+     "id": "l16w03",
+     "lontara": "ᨈᨗᨆᨘᨆᨘ",
+     "box": [
+      173.5,
+      1403.9,
+      97.9,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "timummu",
+     "box_approximate": true
+    },
+    {
+     "id": "l16w04",
+     "lontara": "ᨈᨚ",
+     "box": [
+      271.4,
+      1403.9,
+      32.6,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "to",
+     "box_approximate": true
+    },
+    {
+     "id": "l16w05",
+     "lontara": "ᨒᨗᨊᨚᨕᨙ",
+     "box": [
+      304.0,
+      1403.9,
+      97.9,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "linoé",
+     "box_approximate": true
+    },
+    {
+     "id": "l16w06",
+     "lontara": "ᨊ",
+     "box": [
+      401.9,
+      1403.9,
+      32.6,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "naq",
+     "box_approximate": true
+    },
+    {
+     "id": "l16w07",
+     "lontara": "ᨒᨙ",
+     "box": [
+      434.5,
+      1403.9,
+      32.6,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "lé",
+     "box_approximate": true
+    },
+    {
+     "id": "l16w08",
+     "lontara": "ᨆᨘᨉᨙᨓᨈ",
+     "box": [
+      467.1,
+      1403.9,
+      130.5,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "mudéwata",
+     "box_approximate": true
+    },
+    {
+     "id": "l16w09",
+     "lontara": "ᨊᨕᨗᨕ",
+     "box": [
+      597.6,
+      1403.9,
+      97.9,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Naia",
+     "box_approximate": true
+    },
+    {
+     "id": "l16w10",
+     "lontara": "ᨆᨘᨕ",
+     "box": [
+      695.5,
+      1403.9,
+      65.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "mua",
+     "box_approximate": true
+    },
+    {
+     "id": "l16w11",
+     "lontara": "ᨆᨕᨗ",
+     "box": [
+      760.8,
+      1403.9,
+      65.2,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "mai",
+     "box_approximate": true
+    },
+    {
+     "id": "l16w12",
+     "lontara": "ᨀᨘᨕᨙᨋᨙ",
+     "box": [
+      826.0,
+      1403.9,
+      97.9,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "kuénréq",
+     "box_approximate": true
+    },
+    {
+     "id": "l16w13",
+     "lontara": "ᨑᨗ",
+     "box": [
+      923.9,
+      1403.9,
+      32.6,
+      82.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "ri",
+     "box_approximate": true
+    },
+    {
+     "id": "l16w14",
+     "lontara": "ᨅᨚ",
+     "box": [
+      956.5,
+      1403.9,
+      32.6,
+      82.6
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "Boting",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "number": 17,
+   "box": [
+    73.3,
+    1473.9,
+    905.2,
+    90.5
+   ],
+   "words": [
+    {
+     "id": "l17w01",
+     "lontara": "ᨈᨗ",
+     "box": [
+      76.1,
+      1473.9,
+      33.3,
+      90.5
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "Boting",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l17w02",
+     "lontara": "ᨒᨂᨗ",
+     "box": [
+      109.4,
+      1473.9,
+      66.6,
+      90.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "Langiq",
+     "box_approximate": true
+    },
+    {
+     "id": "l17w03",
+     "lontara": "ᨀᨘᨀᨓᨑᨗ",
+     "box": [
+      176.0,
+      1473.9,
+      133.3,
+      90.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "kukawari",
+     "box_approximate": true
+    },
+    {
+     "id": "l17w04",
+     "lontara": "ᨓᨗ",
+     "box": [
+      309.3,
+      1473.9,
+      33.3,
+      90.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "wi",
+     "box_approximate": true
+    },
+    {
+     "id": "l17w05",
+     "lontara": "ᨒᨚᨒᨂᨛᨂᨙ",
+     "box": [
+      342.6,
+      1473.9,
+      133.3,
+      90.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "lolangengngé",
+     "box_approximate": true
+    },
+    {
+     "id": "l17w06",
+     "lontara": "ᨑᨗ",
+     "box": [
+      475.9,
+      1473.9,
+      33.3,
+      90.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "ri",
+     "box_approximate": true
+    },
+    {
+     "id": "l17w07",
+     "lontara": "ᨔᨛᨋᨗᨍᨓ",
+     "box": [
+      509.2,
+      1473.9,
+      133.3,
+      90.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "Senrijawa",
+     "box_approximate": true
+    },
+    {
+     "id": "l17w08",
+     "lontara": "ᨒᨗᨒᨘ",
+     "box": [
+      642.5,
+      1473.9,
+      66.6,
+      90.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "lilu",
+     "box_approximate": true
+    },
+    {
+     "id": "l17w09",
+     "lontara": "ᨕᨗ",
+     "box": [
+      709.1,
+      1473.9,
+      33.3,
+      90.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "i",
+     "box_approximate": true
+    },
+    {
+     "id": "l17w10",
+     "lontara": "ᨀᨙᨈᨛ",
+     "box": [
+      742.4,
+      1473.9,
+      66.6,
+      90.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "kéteng",
+     "box_approximate": true
+    },
+    {
+     "id": "l17w11",
+     "lontara": "ᨓᨙ",
+     "box": [
+      809.1,
+      1473.9,
+      33.3,
+      90.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "Wé",
+     "box_approximate": true
+    },
+    {
+     "id": "l17w12",
+     "lontara": "ᨔᨕᨘ",
+     "box": [
+      842.4,
+      1473.9,
+      66.6,
+      90.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "Saung",
+     "box_approximate": true
+    },
+    {
+     "id": "l17w13",
+     "lontara": "ᨑᨗᨕᨘ",
+     "box": [
+      909.1,
+      1473.9,
+      66.6,
+      90.5
+     ],
+     "legibility": "clear",
+     "edition_latin": "Riuq",
+     "box_approximate": true
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "number": 18,
+   "box": [
+    56.6,
+    1552.4,
+    918.1,
+    91.4
+   ],
+   "words": [
+    {
+     "id": "l18w01",
+     "lontara": "ᨊᨄᨗᨈᨘ",
+     "box": [
+      59.4,
+      1552.4,
+      97.9,
+      91.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "Napitung",
+     "box_approximate": true
+    },
+    {
+     "id": "l18w02",
+     "lontara": "ᨀᨙᨈᨛ",
+     "box": [
+      157.3,
+      1552.4,
+      65.3,
+      91.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "kéteng",
+     "box_approximate": true
+    },
+    {
+     "id": "l18w03",
+     "lontara": "ᨒᨙ",
+     "box": [
+      222.6,
+      1552.4,
+      32.7,
+      91.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "lé",
+     "box_approximate": true
+    },
+    {
+     "id": "l18w04",
+     "lontara": "ᨅᨅᨘᨕᨊ",
+     "box": [
+      255.2,
+      1552.4,
+      130.6,
+      91.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "babuana",
+     "box_approximate": true
+    },
+    {
+     "id": "l18w05",
+     "lontara": "ᨊᨍᨍᨗ",
+     "box": [
+      385.8,
+      1552.4,
+      97.9,
+      91.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "najaji",
+     "box_approximate": true
+    },
+    {
+     "id": "l18w06",
+     "lontara": "ᨈᨕᨘ",
+     "box": [
+      483.7,
+      1552.4,
+      65.3,
+      91.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "tau",
+     "box_approximate": true
+    },
+    {
+     "id": "l18w07",
+     "lontara": "ᨊᨄᨗᨈᨘ",
+     "box": [
+      549.0,
+      1552.4,
+      97.9,
+      91.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "Napitung",
+     "box_approximate": true
+    },
+    {
+     "id": "l18w08",
+     "lontara": "ᨇᨛᨊᨗ",
+     "box": [
+      646.9,
+      1552.4,
+      65.3,
+      91.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "mpenni",
+     "box_approximate": true
+    },
+    {
+     "id": "l18w09",
+     "lontara": "ᨆᨘᨕ",
+     "box": [
+      712.2,
+      1552.4,
+      65.3,
+      91.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "mua",
+     "box_approximate": true
+    },
+    {
+     "id": "l18w10",
+     "lontara": "ᨍᨍᨗᨊ",
+     "box": [
+      777.5,
+      1552.4,
+      97.9,
+      91.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "jajinna",
+     "box_approximate": true
+    },
+    {
+     "id": "l18w11",
+     "lontara": "ᨓᨙ",
+     "box": [
+      875.4,
+      1552.4,
+      32.7,
+      91.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "Wé",
+     "box_approximate": true
+    },
+    {
+     "id": "l18w12",
+     "lontara": "ᨕᨚᨉ",
+     "box": [
+      908.1,
+      1552.4,
+      65.3,
+      91.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "Oddang",
+     "box_approximate": true
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "number": 19,
+   "box": [
+    76.6,
+    1627.5,
+    908.4,
+    94.6
+   ],
+   "words": [
+    {
+     "id": "l19w01",
+     "lontara": "ᨑᨗᨕᨘ",
+     "box": [
+      79.3,
+      1627.5,
+      64.5,
+      94.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Riuq",
+     "box_approximate": true
+    },
+    {
+     "id": "l19w02",
+     "lontara": "ᨒᨙ",
+     "box": [
+      143.8,
+      1627.5,
+      32.2,
+      94.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "lé",
+     "box_approximate": true
+    },
+    {
+     "id": "l19w03",
+     "lontara": "ᨊᨆᨄᨉᨛ",
+     "box": [
+      176.1,
+      1627.5,
+      129.0,
+      94.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "namapadeng",
+     "box_approximate": true
+    },
+    {
+     "id": "l19w04",
+     "lontara": "ᨅᨊᨄᨈᨗᨊ",
+     "box": [
+      305.0,
+      1627.5,
+      161.2,
+      94.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "bannapatinna",
+     "box_approximate": true
+    },
+    {
+     "id": "l19w05",
+     "lontara": "ᨊᨑᨗᨔᨄᨑ",
+     "box": [
+      466.3,
+      1627.5,
+      161.2,
+      94.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "Narisapparang",
+     "box_approximate": true
+    },
+    {
+     "id": "l19w06",
+     "lontara": "ᨕᨒᨛ",
+     "box": [
+      627.5,
+      1627.5,
+      64.5,
+      94.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "aleq",
+     "box_approximate": true
+    },
+    {
+     "id": "l19w07",
+     "lontara": "ᨀᨑᨍ",
+     "box": [
+      692.0,
+      1627.5,
+      96.7,
+      94.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "karaja",
+     "box_approximate": true
+    },
+    {
+     "id": "l19w08",
+     "lontara": "ᨅᨘᨒᨘ",
+     "box": [
+      788.7,
+      1627.5,
+      64.5,
+      94.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "buluq",
+     "box_approximate": true
+    },
+    {
+     "id": "l19w09",
+     "lontara": "ᨆᨈᨋᨙ",
+     "box": [
+      853.2,
+      1627.5,
+      96.7,
+      94.6
+     ],
+     "legibility": "clear",
+     "edition_latin": "matanré",
+     "box_approximate": true
+    },
+    {
+     "id": "l19w10",
+     "lontara": "ᨕᨘ",
+     "box": [
+      949.9,
+      1627.5,
+      32.2,
+      94.6
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "ulu",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "number": 20,
+   "box": [
+    73.8,
+    1703.1,
+    889.8,
+    94.2
+   ],
+   "words": [
+    {
+     "id": "l20w01",
+     "lontara": "ᨒᨘ",
+     "box": [
+      76.6,
+      1703.1,
+      32.8,
+      94.2
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "ulu",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l20w02",
+     "lontara": "ᨄᨔᨒᨘ",
+     "box": [
+      109.3,
+      1703.1,
+      98.3,
+      94.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "pasalu",
+     "box_approximate": true
+    },
+    {
+     "id": "l20w03",
+     "lontara": "ᨊᨑᨗᨈᨑᨚᨕ",
+     "box": [
+      207.6,
+      1703.1,
+      163.8,
+      94.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "naritaroang",
+     "box_approximate": true
+    },
+    {
+     "id": "l20w04",
+     "lontara": "ᨁᨚᨔᨒᨗ",
+     "box": [
+      371.3,
+      1703.1,
+      98.3,
+      94.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "gosali",
+     "box_approximate": true
+    },
+    {
+     "id": "l20w05",
+     "lontara": "ᨔᨛᨋᨗ",
+     "box": [
+      469.6,
+      1703.1,
+      65.5,
+      94.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "senri",
+     "box_approximate": true
+    },
+    {
+     "id": "l20w06",
+     "lontara": "ᨄᨋᨛ",
+     "box": [
+      535.1,
+      1703.1,
+      65.5,
+      94.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "panreng",
+     "box_approximate": true
+    },
+    {
+     "id": "l20w07",
+     "lontara": "ᨆᨒᨗᨒᨘ",
+     "box": [
+      600.6,
+      1703.1,
+      98.3,
+      94.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "malilu",
+     "box_approximate": true
+    },
+    {
+     "id": "l20w08",
+     "lontara": "ᨈᨈᨓᨂᨛᨊ",
+     "box": [
+      698.8,
+      1703.1,
+      163.8,
+      94.2
+     ],
+     "legibility": "clear",
+     "edition_latin": "tattawangenna",
+     "box_approximate": true
+    },
+    {
+     "id": "l20w09",
+     "lontara": "ᨅᨊᨄ",
+     "box": [
+      862.6,
+      1703.1,
+      98.3,
+      94.2
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "bannapatinna",
+     "box_approximate": true,
+     "split": "start",
+     "note": "word split across lines; boundary estimated"
+    }
+   ]
+  },
+  {
+   "id": "l21",
+   "number": 21,
+   "box": [
+    74.7,
+    1790.4,
+    889.8,
+    85.4
+   ],
+   "words": [
+    {
+     "id": "l21w01",
+     "lontara": "ᨈᨗᨊ",
+     "box": [
+      77.5,
+      1790.4,
+      65.5,
+      85.4
+     ],
+     "legibility": "uncertain",
+     "edition_latin": "bannapatinna",
+     "box_approximate": true,
+     "split": "end",
+     "note": "word split across lines; boundary estimated"
+    },
+    {
+     "id": "l21w02",
+     "lontara": "ᨊᨈᨛᨒᨘ",
+     "box": [
+      143.0,
+      1790.4,
+      98.3,
+      85.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "Natellung",
+     "box_approximate": true
+    },
+    {
+     "id": "l21w03",
+     "lontara": "ᨇᨛᨊᨗ",
+     "box": [
+      241.3,
+      1790.4,
+      65.5,
+      85.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "mpenni",
+     "box_approximate": true
+    },
+    {
+     "id": "l21w04",
+     "lontara": "ᨆᨘᨕ",
+     "box": [
+      306.7,
+      1790.4,
+      65.5,
+      85.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "mua",
+     "box_approximate": true
+    },
+    {
+     "id": "l21w05",
+     "lontara": "ᨆᨈᨙᨊ",
+     "box": [
+      372.2,
+      1790.4,
+      98.3,
+      85.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "maténa",
+     "box_approximate": true
+    },
+    {
+     "id": "l21w06",
+     "lontara": "ᨓᨙ",
+     "box": [
+      470.5,
+      1790.4,
+      32.8,
+      85.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "Wé",
+     "box_approximate": true
+    },
+    {
+     "id": "l21w07",
+     "lontara": "ᨕᨚᨉ",
+     "box": [
+      503.2,
+      1790.4,
+      65.5,
+      85.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "Oddang",
+     "box_approximate": true
+    },
+    {
+     "id": "l21w08",
+     "lontara": "ᨑᨗᨕᨘ",
+     "box": [
+      568.7,
+      1790.4,
+      65.5,
+      85.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "Riuq",
+     "box_approximate": true
+    },
+    {
+     "id": "l21w09",
+     "lontara": "ᨊᨌᨅᨙᨂᨗ",
+     "box": [
+      634.3,
+      1790.4,
+      131.0,
+      85.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "nacabbéngi",
+     "box_approximate": true
+    },
+    {
+     "id": "l21w10",
+     "lontara": "ᨕ",
+     "box": [
+      765.2,
+      1790.4,
+      32.8,
+      85.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "aq",
+     "box_approximate": true
+    },
+    {
+     "id": "l21w11",
+     "lontara": "ᨕᨑᨘᨉᨊᨗᨀᨘ",
+     "box": [
+      798.0,
+      1790.4,
+      163.8,
+      85.4
+     ],
+     "legibility": "clear",
+     "edition_latin": "aruddanikku",
+     "box_approximate": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,433 @@
+{
+ "format_version": 1,
+ "page_id": "nbg188-part1-p103",
+ "title": null,
+ "verses": [
+  {
+   "n": 1,
+   "bugis": "Kua mua ni bombang silatuq",
+   "id": "Bagaikan ombak berkejaran",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "n": 2,
+   "bugis": "lé pangarana La Wéro Ileq",
+   "id": "perintah La Wéro Ileq",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "n": 3,
+   "bugis": "bali pangara La Mareng Mpoba",
+   "id": "berpasangan La Mareng Mpoba",
+   "lines": [
+    1,
+    2
+   ]
+  },
+  {
+   "n": 4,
+   "bugis": "naripakkenna linro langkana paré-paréna",
+   "id": "memasang kain penghias anjungan",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "n": 5,
+   "bugis": "langkana lakko manurungngé,",
+   "id": "istana agung manurung,",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "n": 6,
+   "bugis": "lé nariwalung cindé paséléq",
+   "id": "dan dibungkus kain cindai yang indah",
+   "lines": [
+    2,
+    3
+   ]
+  },
+  {
+   "n": 7,
+   "bugis": "ajé langkana ulawengngé.",
+   "id": "tiang istana emas itu.",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "n": 8,
+   "bugis": "Natarakkaq na Puang Matoa",
+   "id": "Maka berangkatlah Puang Matoa",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "n": 9,
+   "bugis": "céraq uasé tebbang arawaq ajé alangeng",
+   "id": "mengupacarai kampak penebang kayu bangkal tiang arena",
+   "lines": [
+    3,
+    4
+   ]
+  },
+  {
+   "n": 10,
+   "bugis": "sadoq amuluq, calaqna wareq.",
+   "id": "menghiasi langit-langit.",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "n": 11,
+   "bugis": "Mammeng rituling ada bissunna",
+   "id": "Kedengaran riuh suara bissu",
+   "lines": [
+    4,
+    5
+   ]
+  },
+  {
+   "n": 12,
+   "bugis": "anaq pangaji massalassaqna",
+   "id": "anak pengikut yang banyak,",
+   "lines": [
+    5
+   ]
+  },
+  {
+   "n": 13,
+   "bugis": "sennéq i wempong pogauq ringkiq.",
+   "id": "mencabik janur membuat ikat kepala.",
+   "lines": [
+    5
+   ]
+  },
+  {
+   "n": 14,
+   "bugis": "Napitung ratuq balubu sakkeq",
+   "id": "Tujuh ratus guci lengkap",
+   "lines": [
+    5,
+    6
+   ]
+  },
+  {
+   "n": 15,
+   "bugis": "natudangié passili sodda,",
+   "id": "yang ditempati air suci,",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "n": 16,
+   "bugis": "sékua to bissu pattudang tanréré billaq",
+   "id": "sekian pula dayang-dayang yang membawa pelita",
+   "lines": [
+    6,
+    7
+   ]
+  },
+  {
+   "n": 17,
+   "bugis": "nalébengié wennoq ulaweng.",
+   "id": "dilimpahi bertih emas.",
+   "lines": [
+    7
+   ]
+  },
+  {
+   "n": 18,
+   "bugis": "Natellung sebbu lé manédara to Senrijawa",
+   "id": "Tiga ribu hamba sahaya orang Senrijawa",
+   "lines": [
+    7
+   ]
+  },
+  {
+   "n": 19,
+   "bugis": "pada patonang ringkiq ulaweng,",
+   "id": "sama memakai ikat kepala keemasan,",
+   "lines": [
+    7,
+    8
+   ]
+  },
+  {
+   "n": 20,
+   "bugis": "pada tanréré simpaq ulaweng to Widéq Unruq,",
+   "id": "sama membawa kipas emas orang Widéq Unruq,",
+   "lines": [
+    8
+   ]
+  },
+  {
+   "n": 21,
+   "bugis": "sékua to lé pabbéroni to Toddang Toja",
+   "id": "sekian pula pembawa kipas kecil orang Toddang Toja",
+   "lines": [
+    8,
+    9
+   ]
+  },
+  {
+   "n": 22,
+   "bugis": "pada sélingeng asana sodda lé siriwatta,",
+   "id": "memakai destar angsana keemasan,",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "n": 23,
+   "bugis": "tungkeq soéang28 wéroni sodda to Léténg Riuq.",
+   "id": "masing-masing mengayunkan kipas orang Léténg Riuq.",
+   "lines": [
+    9,
+    10
+   ]
+  },
+  {
+   "n": 24,
+   "bugis": "Natellung ratuq balubu Kelling",
+   "id": "Tiga ratus guci Keling",
+   "lines": [
+    10
+   ]
+  },
+  {
+   "n": 25,
+   "bugis": "natudangié uaé wéngeng majang rialuq",
+   "id": "yang ditempati air dingin mayang bermantera",
+   "lines": [
+    10,
+    11
+   ]
+  },
+  {
+   "n": 26,
+   "bugis": "lé paddiona Batara Lattuq.",
+   "id": "untuk air mandi Batara Lattuq.",
+   "lines": [
+    11
+   ]
+  },
+  {
+   "n": 27,
+   "bugis": "Sékua to werreq ripinceng,",
+   "id": "Sekian pula beras putih,",
+   "lines": [
+    11
+   ]
+  },
+  {
+   "n": 28,
+   "bugis": "ota mabbekkeng, ittelloq manuq,",
+   "id": "sirih berikat, telur ayam,",
+   "lines": [
+    11,
+    12
+   ]
+  },
+  {
+   "n": 29,
+   "bugis": "pappinang rakka lé ri alangeng",
+   "id": "tolak bala bagi upacara",
+   "lines": [
+    12
+   ]
+  },
+  {
+   "n": 30,
+   "bugis": "risessukenna I La Tiuleng.",
+   "id": "yang diperuntukkan bagi I La Tiuleng.",
+   "lines": [
+    12,
+    13
+   ]
+  },
+  {
+   "n": 31,
+   "bugis": "Watanna mua To Tenrioddang",
+   "id": "To Tenrioddang sendiri",
+   "lines": [
+    13
+   ]
+  },
+  {
+   "n": 32,
+   "bugis": "bali pangara To Appamadeng",
+   "id": "berpasangan To Appamadeng",
+   "lines": [
+    13
+   ]
+  },
+  {
+   "n": 33,
+   "bugis": "molo pangara ri barugaé.",
+   "id": "mengatur pekerjaan di gelanggang.",
+   "lines": [
+    13,
+    14
+   ]
+  },
+  {
+   "n": 34,
+   "bugis": "Naripakkenna sampeq salaka welluq-welluqé,",
+   "id": "Maka dipasanglah langit-langit perak putih membayang,",
+   "lines": [
+    14
+   ]
+  },
+  {
+   "n": 35,
+   "bugis": "narigattungi timpawo diti wara-waraé,",
+   "id": "digantung langit-langit emas yang gemerlapan,",
+   "lines": [
+    14,
+    15
+   ]
+  },
+  {
+   "n": 36,
+   "bugis": "sitangngarenna baruga ileq wara-waraé,",
+   "id": "penghias gelanggang petir yang berkilauan,",
+   "lines": [
+    15
+   ]
+  },
+  {
+   "n": 37,
+   "bugis": "rialung maneng alung Malaju to Sappé Ileq",
+   "id": "semua berbungkuskan kain Melayu orang Sappé Ileq",
+   "lines": [
+    15,
+    16
+   ]
+  },
+  {
+   "n": 38,
+   "bugis": "ajé langkana lé massebbué.",
+   "id": "tiang arena yang beribu.",
+   "lines": [
+    16
+   ]
+  },
+  {
+   "n": 39,
+   "bugis": "Sama tijjang ni coré-coré sawung alosu sodda,",
+   "id": "Maka berdirilah semua muda-mudi mengadu alosu emas,",
+   "lines": [
+    16,
+    17
+   ]
+  },
+  {
+   "n": 40,
+   "bugis": "pabbitté lé arumpigi lakko sékati.",
+   "id": "memperlagakan arumpigi emas sekati.",
+   "lines": [
+    17
+   ]
+  },
+  {
+   "n": 41,
+   "bugis": "Curiq ni tana Puang Matoa ri Laé-Laé.",
+   "id": "Puang Matoa ri Laé-Laé pun menoreh tanah.",
+   "lines": [
+    17,
+    18
+   ]
+  },
+  {
+   "n": 42,
+   "bugis": "Pattinampaq ni letté pareppaq,",
+   "id": "Meledakkan petir dan guntur,",
+   "lines": [
+    18
+   ]
+  },
+  {
+   "n": 43,
+   "bugis": "palluaq-luaq api déwata",
+   "id": "menyalakan api dewata",
+   "lines": [
+    18
+   ]
+  },
+  {
+   "n": 44,
+   "bugis": "Puang ri Luwuq, Puang ri Wareq.",
+   "id": "Puang ri Luwuq, Puang ri Wareq.",
+   "lines": [
+    18,
+    19
+   ]
+  },
+  {
+   "n": 45,
+   "bugis": "Naritongkoq na pépeng mpulaweng arawaqé,",
+   "id": "Maka ditutuplah tiang arawaq dengan papan keemasan,",
+   "lines": [
+    19
+   ]
+  },
+  {
+   "n": 46,
+   "bugis": "alangeng mpéro rakkileqé,",
+   "id": "medan upacara kemilau",
+   "lines": [
+    19,
+    20
+   ]
+  },
+  {
+   "n": 47,
+   "bugis": "naribalékoq wajang mpatara to Rualletté,",
+   "id": "dibalut kain halus dari Rualletté,",
+   "lines": [
+    20
+   ]
+  },
+  {
+   "n": 48,
+   "bugis": "naritodongi lé danriora to Singkiq Wéro.",
+   "id": "dilapisi dengan kain sutera dari Singkiq Wéro.",
+   "lines": [
+    20,
+    21
+   ]
+  },
+  {
+   "n": 49,
+   "bugis": "Watanna mua Puang ri Wareq",
+   "id": "Puang ri Wareq sendiri",
+   "lines": [
+    21
+   ]
+  },
+  {
+   "n": 50,
+   "bugis": "maléba sebbu sitarakkaseng",
+   "id": "hampir seribu berteman pergi",
+   "lines": [
+    21
+   ]
+  }
+ ],
+ "method": "Verse k of the Indonesian translation pairs with verse k of the Bugis text (same order in the edition). Verses are placed on manuscript lines by the syllable stream used for the line text, so a verse at a line boundary can be listed on both lines.",
+ "text_source": {
+  "citation": "La Galigo menurut naskah NBG 188, jilid 1, ed. 2. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre. Jakarta: Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017, pp. 300-303",
+  "url": "https://oxis.org/",
+  "licence": "CC BY-NC 4.0 as stated by oxis.org"
+ }
+}

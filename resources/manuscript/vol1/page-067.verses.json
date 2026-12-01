@@ -1,0 +1,414 @@
+{
+ "format_version": 1,
+ "page_id": "nbg188-part1-p067",
+ "title": null,
+ "verses": [
+  {
+   "n": 1,
+   "bugis": "La Tau Buleng, La Tau Pancéq",
+   "id": "La Tau Buleng, La Tau Pancéq",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "n": 2,
+   "bugis": "ri parellesseng lawang saoé.",
+   "id": "di sela-sela pekarangan istana.",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "n": 3,
+   "bugis": "Narini to na balé tangkaé,",
+   "id": "Sudah ada pula ikan tangka,",
+   "lines": [
+    1,
+    2
+   ]
+  },
+  {
+   "n": 4,
+   "bugis": "welluq lallumi, kampulengngé,",
+   "id": "ikan welluq lallumi dan ikan golok-golok,",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "n": 5,
+   "bugis": "polé mabbebbuq ri émpeng lamming rakkileqé",
+   "id": "berdatangan makan di sisi peterana kilat",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "n": 6,
+   "bugis": "naléwurié Wé Datu Tompoq.",
+   "id": "tempat berbaring Wé Datu Tompoq.",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "n": 7,
+   "bugis": "Ngkiling makkeda Batara Guru,",
+   "id": "Berpaling sambil berkata Batara Guru,",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "n": 8,
+   "bugis": "“Tokkong no mai, Anri Ponratu,",
+   "id": "“Bangkitlah kemari, Paduka Adinda,",
+   "lines": [
+    3,
+    4
+   ]
+  },
+  {
+   "n": 9,
+   "bugis": "mupémagga i uaé wéngeng mangelleqé.”",
+   "id": "kausaksikan air sejuk yang melimpah.”",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "n": 10,
+   "bugis": "Natokkong ronnang Wé Nyiliq Timoq.",
+   "id": "Maka bangunlah Wé Nyiliq Timoq.",
+   "lines": [
+    4,
+    5
+   ]
+  },
+  {
+   "n": 11,
+   "bugis": "Natalloq rio Wé Datu Tompoq",
+   "id": "Gembira sekali hati Wé Datu Tompoq",
+   "lines": [
+    5
+   ]
+  },
+  {
+   "n": 12,
+   "bugis": "tuju mata i uaé wéngeng mangelleqé",
+   "id": "menyaksikan air sejuk melimpah",
+   "lines": [
+    5
+   ]
+  },
+  {
+   "n": 13,
+   "bugis": "napémagga i siduppa-duppa",
+   "id": "menyaksikan berpapasan",
+   "lines": [
+    5,
+    6
+   ]
+  },
+  {
+   "n": 14,
+   "bugis": "sompeq patola riwakkasenna",
+   "id": "layar sutera yang dikembangkan",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "n": 15,
+   "bugis": "La Tau Buleng, La Tau Pancéq",
+   "id": "La Tau Buleng dan La Tau Pancéq",
+   "lines": [
+    6,
+    7
+   ]
+  },
+  {
+   "n": 16,
+   "bugis": "ri parellesseng lé langkanaé.",
+   "id": "di pekarangan istana.",
+   "lines": [
+    7
+   ]
+  },
+  {
+   "n": 17,
+   "bugis": "Namanyameng na ininnawanna Wé Nyiliq Timoq.",
+   "id": "Maka senanglah hati Wé Nyiliq Timoq.",
+   "lines": [
+    7,
+    8
+   ]
+  },
+  {
+   "n": 18,
+   "bugis": "Naricemmé na uaé wéngeng Wé Datu Tompoq.",
+   "id": "Dimandikanlah dengan air sejuk Wé Datu Tompoq.",
+   "lines": [
+    8
+   ]
+  },
+  {
+   "n": 19,
+   "bugis": "Watanna mua Tenritalunruq",
+   "id": "Tenritalunruq sendiri",
+   "lines": [
+    8,
+    9
+   ]
+  },
+  {
+   "n": 20,
+   "bugis": "papasangi wi sampuq sarebba uleng langiqna",
+   "id": "yang memasangkan sarung indah berwarna biru langit",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "n": 21,
+   "bugis": "lé anri puang to riranrenna.",
+   "id": "adik pertuanan yang didampinginya.",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "n": 22,
+   "bugis": "Naricemmé na Wé Nyiliq Timoq uaé wéngeng.",
+   "id": "Dimandikanlah Wé Nyiliq Timoq dengan air sejuk.",
+   "lines": [
+    10
+   ]
+  },
+  {
+   "n": 23,
+   "bugis": "Napura cemmé lé tompoqé ri Busa Émpong,",
+   "id": "Selesai mandi yang muncul di Busa Émpong,",
+   "lines": [
+    10,
+    11
+   ]
+  },
+  {
+   "n": 24,
+   "bugis": "watanna mua Wé Lélé Ellung",
+   "id": "Wé Lélé Ellung sendiri",
+   "lines": [
+    11
+   ]
+  },
+  {
+   "n": 25,
+   "bugis": "papasangi wi sampuq rinaga",
+   "id": "yang memasangkan sarung bersulamkan",
+   "lines": [
+    11
+   ]
+  },
+  {
+   "n": 26,
+   "bugis": "wéro rakkileq sitomporenna.",
+   "id": "cahaya petir yang muncul bersamanya.",
+   "lines": [
+    11,
+    12
+   ]
+  },
+  {
+   "n": 27,
+   "bugis": "Nasoroq tudang lé mappétettiq",
+   "id": "Kemudian surut ia duduk mengeringkan badan",
+   "lines": [
+    12
+   ]
+  },
+  {
+   "n": 28,
+   "bugis": "ri jarasana ulawengngé,",
+   "id": "pada kursi emas,",
+   "lines": [
+    12
+   ]
+  },
+  {
+   "n": 29,
+   "bugis": "riserringiang uaé dio lé taddagaé",
+   "id": "disapukan air mandi yang masih melekat",
+   "lines": [
+    12,
+    13
+   ]
+  },
+  {
+   "n": 30,
+   "bugis": "ri pattikkaseng tariseddéna.",
+   "id": "pada bahagian badannya.",
+   "lines": [
+    13
+   ]
+  },
+  {
+   "n": 31,
+   "bugis": "Rilojeng mua ri butta Séreng",
+   "id": "Ditadah jua dengan talam",
+   "lines": [
+    13,
+    14
+   ]
+  },
+  {
+   "n": 32,
+   "bugis": "wéluaq lampéq mallamoloqna,",
+   "id": "rambut panjangnya yang berurai,",
+   "lines": [
+    14
+   ]
+  },
+  {
+   "n": 33,
+   "bugis": "naulampui rumpu tangkiling",
+   "id": "disaput asap kemenyan,",
+   "lines": [
+    14
+   ]
+  },
+  {
+   "n": 34,
+   "bugis": "naléwoang ngi lé paddaungeng tebbanna pulo.",
+   "id": "dikelilingi puluhan pedupaan.",
+   "lines": [
+    14,
+    15
+   ]
+  },
+  {
+   "n": 35,
+   "bugis": "Kua mua ni saliwuq ménréq",
+   "id": "Bagaikan kabut mengepul naik",
+   "lines": [
+    15
+   ]
+  },
+  {
+   "n": 36,
+   "bugis": "rumpu raunna Manurungngé mallaibini.",
+   "id": "asap dupa Manurungngé suami-istri.",
+   "lines": [
+    15,
+    16
+   ]
+  },
+  {
+   "n": 37,
+   "bugis": "Nainappa na palélé tudang ri jajarenna",
+   "id": "Kemudian ia pindah duduk di balairung",
+   "lines": [
+    16
+   ]
+  },
+  {
+   "n": 38,
+   "bugis": "naléwoang ngi anakarung to Toddang Toja,",
+   "id": "dikelilingi anak raja dari Toddang Toja,",
+   "lines": [
+    17
+   ]
+  },
+  {
+   "n": 39,
+   "bugis": "rajéng matasaq to Rualletté,",
+   "id": "bangsawan tinggi dari Rualletté,",
+   "lines": [
+    17
+   ]
+  },
+  {
+   "n": 40,
+   "bugis": "nassirakkasi simpaq ulaweng to Boting Langiq,",
+   "id": "dikipas dengan kipas emas yang besar dari Boting Langiq,",
+   "lines": [
+    17,
+    18
+   ]
+  },
+  {
+   "n": 41,
+   "bugis": "nassirakkasi wéroni sodda to Senrijawa.",
+   "id": "emas yang kecil dari Senrijawa.",
+   "lines": [
+    18,
+    19
+   ]
+  },
+  {
+   "n": 42,
+   "bugis": "Tennaritaro nratu ri jaliq",
+   "id": "Tak dibiarkan lagi merapat di lampit",
+   "lines": [
+    19
+   ]
+  },
+  {
+   "n": 43,
+   "bugis": "tajo sanrangeng tudangeng miccu,",
+   "id": "perangkat ketur peludahan,",
+   "lines": [
+    19
+   ]
+  },
+  {
+   "n": 44,
+   "bugis": "akkeppéangeng bakké méraqna.",
+   "id": "tempat membuang sepah sirihnya.",
+   "lines": [
+    19,
+    20
+   ]
+  },
+  {
+   "n": 45,
+   "bugis": "Riwakkang mua salénrang lakko",
+   "id": "Dipangku juga cerana keemasan",
+   "lines": [
+    20
+   ]
+  },
+  {
+   "n": 46,
+   "bugis": "accellakenna Manurungngé mallaibini,",
+   "id": "tempat sirih Manurungngé suami-istri,",
+   "lines": [
+    20,
+    21
+   ]
+  },
+  {
+   "n": 47,
+   "bugis": "tennaritaro nratu ri jaliq tajo sanrangeng",
+   "id": "tak dibiarkan merapat di lampit tempolong",
+   "lines": [
+    21
+   ]
+  },
+  {
+   "n": 48,
+   "bugis": "akkeppéangeng bakké méraqna.",
+   "id": "tempat membuang sepah sirihnya.",
+   "lines": [
+    21
+   ]
+  }
+ ],
+ "method": "Verse k of the Indonesian translation pairs with verse k of the Bugis text (same order in the edition). Verses are placed on manuscript lines by the syllable stream used for the line text, so a verse at a line boundary can be listed on both lines.",
+ "text_source": {
+  "citation": "La Galigo menurut naskah NBG 188, jilid 1, ed. 2. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre. Jakarta: Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017, pp. 212-215",
+  "url": "https://oxis.org/",
+  "licence": "CC BY-NC 4.0 as stated by oxis.org"
+ }
+}
