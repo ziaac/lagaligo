@@ -108,6 +108,7 @@ pub fn router(state: AppState) -> Router {
         .route("/api/health", get(health))
         .route("/api/encode", post(api::encode_handler))
         .route("/api/decode", post(api::decode_handler))
+        .route("/api/search", post(api::search_handler))
         .route("/api/feedback", post(feedback::feedback_handler))
         .route("/api/manuscript", get(viewer::index_handler))
         .route("/api/manuscript/pages/{page_id}", get(viewer::page_handler))

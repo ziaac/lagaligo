@@ -422,3 +422,108 @@ async fn the_encoding_is_still_given_when_the_lexicon_cannot_be_read() {
     assert_eq!(word(&body)["lookup"]["status"], "unavailable");
     db.cleanup().await;
 }
+
+// ---------------------------------------------------------------- search by meaning
+async fn search_of(addr: &str, lang: &str, text: &str) -> Value {
+    let (status, body) = post_json(addr, "/api/search", &json!({ "text": text, "lang": lang })).await;
+    assert_eq!(status, 200, "{body:?}");
+    body
+}
+
+#[tokio::test]
+async fn a_meaning_in_english_finds_the_bugis_word_with_its_lontara_and_reference() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    let body = search_of(&addr, "en", "eel").await;
+    let w = word(&body);
+    assert_eq!(w["input"], "eel");
+    assert_eq!(w["match"], "whole");
+    assert_eq!(w["tier"], "flagged");
+    let first = &w["candidates"][0];
+    assert_eq!(first["lontara"], LENRONG);
+    assert_eq!(first["tier"], "flagged");
+    let entry_id = first["evidence"][0]["entry_id"].as_str().unwrap();
+    assert_eq!(w["entries"][entry_id]["headword_nl"], "Aal");
+    assert_eq!(w["entries"][entry_id]["printed_page"], 914);
+    db.cleanup().await;
+}
+
+#[tokio::test]
+async fn a_meaning_in_indonesian_matches_the_indonesian_gloss_only() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    let id = search_of(&addr, "id", "kismis").await;
+    assert_eq!(word(&id)["match"], "whole");
+    assert_eq!(word(&id)["candidates"][0]["lontara"], BOENE);
+    // the same word searched as English does not match the Indonesian gloss
+    let en = search_of(&addr, "en", "kismis").await;
+    assert_eq!(word(&en)["match"], "none");
+    db.cleanup().await;
+}
+
+#[tokio::test]
+async fn a_word_is_matched_whole_and_a_piece_only_when_nothing_matches_whole() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    let whole = search_of(&addr, "en", "seize").await;
+    assert_eq!(word(&whole)["match"], "whole");
+    // "seiz" is not a word of any gloss, only a piece of "seize"
+    let partial = search_of(&addr, "en", "seiz").await;
+    assert_eq!(word(&partial)["match"], "partial");
+    assert!(!word(&partial)["candidates"].as_array().unwrap().is_empty());
+    // "alms" is a whole word, so "alm" must not be used when "alms" is asked for
+    let alms = search_of(&addr, "en", "alms").await;
+    assert_eq!(word(&alms)["match"], "whole");
+    assert_eq!(word(&alms)["entries_found"], 2);
+    db.cleanup().await;
+}
+
+#[tokio::test]
+async fn every_word_of_the_text_gets_its_own_answer_in_the_order_typed() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    let body = search_of(&addr, "id", "belut, kismis zzzz").await;
+    let words = body["words"].as_array().unwrap();
+    assert_eq!(words.len(), 3);
+    assert_eq!(words[0]["input"], "belut");
+    assert_eq!(words[1]["input"], "kismis");
+    assert_eq!(words[2]["input"], "zzzz");
+    assert_eq!(words[2]["match"], "none");
+    assert!(words[2]["candidates"].as_array().unwrap().is_empty());
+    assert_eq!(words[2]["entries"], json!({}));
+    db.cleanup().await;
+}
+
+#[tokio::test]
+async fn a_spelling_that_the_engine_cannot_write_is_kept_without_lontara() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    let body = search_of(&addr, "en", "synthetic").await;
+    let first = &word(&body)["candidates"][0];
+    assert_eq!(first["latin"], "fa");
+    assert!(first["lontara"].is_null());
+    db.cleanup().await;
+}
+
+#[tokio::test]
+async fn the_search_rejects_bad_input_with_codes() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    assert_error(post_json(&addr, "/api/search", &json!({ "text": "makan", "lang": "de" })).await, "invalid_json");
+    assert_error(post_json(&addr, "/api/search", &json!({ "text": "makan" })).await, "invalid_json");
+    assert_error(post_json(&addr, "/api/search", &json!({ "text": "   ", "lang": "id" })).await, "empty_text");
+    assert_error(post_json(&addr, "/api/search", &json!({ "text": "a ".repeat(33), "lang": "id" })).await, "too_many_words");
+    assert_error(post_json(&addr, "/api/search", &json!({ "text": "a".repeat(2049), "lang": "id" })).await, "input_too_large");
+    db.cleanup().await;
+}
+
+#[tokio::test]
+async fn a_plain_u_is_written_in_lontara_through_the_api() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    let (status, body) = post_json(&addr, "/api/encode", &json!({ "text": "mau" })).await;
+    assert_eq!(status, 200);
+    assert_eq!(word(&body)["lontara"], "\u{1a06}\u{1a15}\u{1a18}");
+    assert!(word(&body)["reason"].is_null());
+    db.cleanup().await;
+}

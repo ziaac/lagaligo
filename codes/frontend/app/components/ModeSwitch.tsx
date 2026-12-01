@@ -1,9 +1,9 @@
 import { useT } from "~/i18n/context";
 import type { Mode } from "~/lib/reader";
 
-const MODES: Mode[] = ["latin", "lontara"];
+const MODES: Mode[] = ["latin", "lontara", "search"];
 
-/** The direction of the translation. Two styled buttons that act as a radio group, not a native select. */
+/** The direction of the reading, and the search by meaning. Three styled buttons that act as a radio group, not a native select. */
 export function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (mode: Mode) => void }) {
   const t = useT();
   return (

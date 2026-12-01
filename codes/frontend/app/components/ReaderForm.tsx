@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { InfoTip } from "~/components/InfoTip";
 import { ModeSwitch } from "~/components/ModeSwitch";
-import { useT } from "~/i18n/context";
+import { useLang, useT } from "~/i18n/context";
+import type { Lang } from "~/i18n";
 import { MAX_CHARS, MAX_WORDS, type Mode, type Query, suggestedMode } from "~/lib/reader";
 
 /**
@@ -10,17 +11,30 @@ import { MAX_CHARS, MAX_WORDS, type Mode, type Query, suggestedMode } from "~/li
  * this against the lexicon). The Matthes spelling shows small in the result, not here. Lontara: real words of the lexicon,
  * written with escapes so that no file encoding can change them.
  */
-export const EXAMPLES: Record<Mode, string[]> = {
+export const EXAMPLES: Record<Exclude<Mode, "search">, string[]> = {
   latin: ["manre", "meloka manre", "mata", "lalo"],
   lontara: ["\u1a12\u1a19\u1a0b\u1a1a", "\u1a05\u1a18\u1a0a\u1a19", "\u1a13\u1a1b\u1a11\u1a18", "\u1a01\u1a07\u1a1b"],
 };
 
+/**
+ * Examples of the search by meaning, in the language of the page. Each word has a whole-word meaning in the lexicon (a test
+ * checks this against the lexicon): "mau" and "want" find ló, "makan" and "food" find ânre.
+ */
+export const SEARCH_EXAMPLES: Record<Lang, string[]> = {
+  id: ["mau makan", "makan", "mau"],
+  en: ["want food", "food", "want"],
+};
+/** The examples of a direction. The search examples are in the language of the page. */
+export function examplesOf(mode: Mode, lang: Lang): string[] {
+  return mode === "search" ? SEARCH_EXAMPLES[lang] : EXAMPLES[mode];
+}
 /**
  * The input of the Lontara reader: the direction, the text, examples, and a hint when the text does not fit the
  * direction. It does not run anything itself. It hands the query to the page, which puts it in the URL.
  */
 export function ReaderForm({ query, onSubmit }: { query: Query; onSubmit: (query: Query) => void }) {
   const t = useT();
+  const lang = useLang();
   const [mode, setMode] = useState<Mode>(query.mode);
   const [text, setText] = useState(query.text);
 
@@ -50,7 +64,7 @@ export function ReaderForm({ query, onSubmit }: { query: Query; onSubmit: (query
         value={text}
         spellCheck={false}
         autoComplete="off"
-        placeholder={t(mode === "lontara" ? "read.input.placeholder.lontara" : "read.input.placeholder.latin")}
+        placeholder={t(`read.input.placeholder.${mode}`)}
         onChange={(event) => setText(event.target.value)}
       />
       {hint ? (
@@ -67,7 +81,7 @@ export function ReaderForm({ query, onSubmit }: { query: Query; onSubmit: (query
         </button>
         <span className="field-label">{t("read.examples")}</span>
         <ul className="example-list">
-          {EXAMPLES[mode].map((example) => (
+          {examplesOf(mode, lang).map((example) => (
             <li key={example}>
               <button
                 type="button"

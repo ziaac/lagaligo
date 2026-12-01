@@ -232,6 +232,27 @@ export function encodeText(text: string, signal?: AbortSignal) {
   return post<{ words: EncodeWord[] }>("/api/encode", { text }, signal);
 }
 
+/** How a searched word matched the meanings of the lexicon: as a whole word, only inside longer words, or not at all. */
+export type SearchMatch = "whole" | "partial" | "none";
+/** A Bugis word of the lexicon with the Lontara that the engine writes for its spelling (null when it cannot). */
+export interface SearchCandidate extends Candidate {
+  lontara: string | null;
+}
+/** The answer for one searched word: the Bugis words of the entries whose meaning has the word, strongest first. */
+export interface SearchWord {
+  input: string;
+  match: SearchMatch;
+  entries_found: number;
+  candidates: SearchCandidate[];
+  total_candidates: number;
+  truncated: boolean;
+  tier: Tier;
+  entries: Record<string, EntryInfo>;
+}
+/** Search the lexicon by the meaning of each word, in Indonesian (`id`) or English (`en`). */
+export function searchText(text: string, lang: "id" | "en", signal?: AbortSignal) {
+  return post<{ words: SearchWord[] }>("/api/search", { text, lang }, signal);
+}
 export function decodeText(text: string, signal?: AbortSignal) {
   return post<{ words: DecodeWord[] }>("/api/decode", { text }, signal);
 }

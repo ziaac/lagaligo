@@ -1,6 +1,10 @@
-/** The state of the Lontara reader page lives in the URL: ?mode=latin|lontara&text=... so that a link can be shared. */
+/**
+ * The state of the Lontara reader page lives in the URL: ?mode=latin|lontara|search&text=... so that a link can be shared.
+ * latin: Bugis words in Latin letters to Lontara. lontara: Lontara to Bugis in Latin letters. search: words of the language of
+ * the person (Indonesian on /id, English on /en) to the Bugis words of the lexicon.
+ */
 
-export type Mode = "latin" | "lontara";
+export type Mode = "latin" | "lontara" | "search";
 
 /** Limits of the API. The backend enforces them. The page shows them. */
 export const MAX_WORDS = 32;
@@ -12,7 +16,8 @@ export interface Query {
 }
 
 export function parseQuery(params: URLSearchParams): Query {
-  return { mode: params.get("mode") === "lontara" ? "lontara" : "latin", text: params.get("text") ?? "" };
+  const mode = params.get("mode");
+  return { mode: mode === "lontara" || mode === "search" ? mode : "latin", text: params.get("text") ?? "" };
 }
 
 export function buildQuery(query: Query): URLSearchParams {
@@ -31,7 +36,7 @@ export function hasLontara(text: string): boolean {
 export function suggestedMode(query: Query): Mode | null {
   if (!query.text.trim()) return null;
   const lontara = hasLontara(query.text);
-  if (lontara && query.mode === "latin") return "lontara";
+  if (lontara && query.mode !== "lontara") return "lontara";
   if (!lontara && query.mode === "lontara") return "latin";
   return null;
 }

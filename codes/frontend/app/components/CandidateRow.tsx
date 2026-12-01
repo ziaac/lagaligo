@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { ReadingSpelling } from "~/components/ReadingSpelling";
+import { ReferenceLine } from "~/components/ReferenceLine";
 import { TierIcon } from "~/components/TierIcon";
 import { useLang, useT } from "~/i18n/context";
 import type { Candidate, EntryInfo } from "~/lib/api";
@@ -52,18 +53,7 @@ export function CandidateRow({
         <p className="t-gloss t-detail reading-meanings">{t("gloss.none")}</p>
       ) : null}
       {notWritten ? <p className="reading-notwritten t-detail">{notWritten}</p> : null}
-      {refs.length > 0 ? (
-        <p className="reading-ref t-detail">
-          {t("decode.ref.label")}{" "}
-          {shownRefs.map((ref, i) => (
-            <span key={ref.id}>
-              {i > 0 ? " \u00b7 " : null}
-              <span lang="nl">{ref.headword}</span>{ref.page !== null ? `, ${t("decode.ref.page", { page: ref.page })}` : null}
-            </span>
-          ))}
-          {glosses.length === 0 ? toggle : null}
-        </p>
-      ) : null}
+      {refs.length > 0 ? <ReferenceLine refs={shownRefs}>{glosses.length === 0 ? toggle : null}</ReferenceLine> : null}
     </li>
   );
 }

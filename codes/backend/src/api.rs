@@ -15,7 +15,7 @@ use axum::{
 use lagaligo_engine::{
     AlternativeSource, Candidate, DecodeOptions, DecodeResult, EncodeResult, EvidenceReading, LatinConfidence,
     LontaraStatus, MappingTable, OmittedKind, OutOfScopeReason, Reencode, SkipReason, SymbolKind, Tier, decode_word,
-    encode, parse_word, split_words, to_modern,
+    encode, parse_word, split_words, to_modern, words_of,
 };
 use serde::de::DeserializeOwned;
 use serde::Deserialize;
@@ -64,6 +64,14 @@ fn check_word_count(count: usize) -> Result<(), &'static str> {
 #[serde(deny_unknown_fields)]
 struct EncodeRequest {
     text: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SearchRequest {
+    text: String,
+    /// The language of the words: `id` (Indonesian) or `en` (English).
+    lang: String,
 }
 
 #[derive(Deserialize)]
@@ -378,6 +386,34 @@ pub async fn encode_handler(State(state): State<AppState>, request: Request) -> 
             value
         })
         .collect();
+    Json(json!({ "words": results })).into_response()
+}
+
+/// POST /api/search: the Bugis words whose dictionary meaning has each word of the text as a whole word (a piece of a longer
+/// word only when there is no whole-word match, and the answer says so). One answer per word, in the order typed.
+pub async fn search_handler(State(state): State<AppState>, request: Request) -> Response {
+    let body: SearchRequest = match read_json(request).await {
+        Ok(body) => body,
+        Err(code) => return error_response(code),
+    };
+    if let Err(code) = check_text(&body.text) {
+        return error_response(code);
+    }
+    if body.lang != "id" && body.lang != "en" {
+        return error_response("invalid_json");
+    }
+    let words = words_of(&body.text);
+    if let Err(code) = check_word_count(words.len()) {
+        return error_response(code);
+    }
+    let index = match state.latin_index.get_or_try_init(|| crate::latin_lookup::LatinIndex::load(&state.pool)).await {
+        Ok(index) => index,
+        Err(error) => {
+            tracing::error!(error = %error, "the lexicon index could not be built for a search by meaning");
+            return error_with_status(StatusCode::SERVICE_UNAVAILABLE, "server");
+        }
+    };
+    let results: Vec<Value> = words.iter().map(|w| crate::latin_lookup::search_json(index, &body.lang, w)).collect();
     Json(json!({ "words": results })).into_response()
 }
 

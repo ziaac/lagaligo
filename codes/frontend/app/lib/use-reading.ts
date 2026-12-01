@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { type ApiErrorCode, ApiError, type DecodeWord, type EncodeWord, decodeText, encodeText } from "./api";
+import { type ApiErrorCode, ApiError, type DecodeWord, type EncodeWord, type SearchWord, decodeText, encodeText, searchText } from "./api";
+import type { Lang } from "~/i18n";
 import type { Query } from "./reader";
 
 export type ReadingState =
@@ -7,13 +8,14 @@ export type ReadingState =
   | { kind: "loading" }
   | { kind: "encoded"; words: EncodeWord[] }
   | { kind: "decoded"; words: DecodeWord[] }
+  | { kind: "searched"; words: SearchWord[] }
   | { kind: "error"; code: ApiErrorCode };
 
 /**
  * Asks the backend for the reading of the text in the URL. A new query cancels the one before. The state is
  * `loading` while the answer is on its way, so that the page can show a skeleton of the result.
  */
-export function useReading(query: Query): ReadingState {
+export function useReading(query: Query, lang: Lang): ReadingState {
   const [state, setState] = useState<ReadingState>({ kind: "idle" });
   const { mode, text } = query;
 
@@ -26,7 +28,10 @@ export function useReading(query: Query): ReadingState {
     setState({ kind: "loading" });
     const run = async () => {
       try {
-        if (mode === "lontara") {
+        if (mode === "search") {
+          const { words } = await searchText(text, lang, controller.signal);
+          setState({ kind: "searched", words });
+        } else if (mode === "lontara") {
           const { words } = await decodeText(text, controller.signal);
           setState({ kind: "decoded", words });
         } else {
@@ -41,7 +46,7 @@ export function useReading(query: Query): ReadingState {
     };
     void run();
     return () => controller.abort();
-  }, [mode, text]);
+  }, [mode, text, lang]);
 
   return state;
 }

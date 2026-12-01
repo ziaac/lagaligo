@@ -4,12 +4,13 @@ import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { InfoTip } from "~/components/InfoTip";
 import { DecodedResults } from "~/components/DecodeResultView";
 import { EncodeResultView } from "~/components/EncodeResultView";
+import { SearchResults } from "~/components/SearchResults";
 import { LineMatchBox } from "~/components/LineMatchBox";
 import { SkeletonResult } from "~/components/Skeleton";
 import { ReaderForm } from "~/components/ReaderForm";
 import { useLang, useT } from "~/i18n/context";
 import { t as translate } from "~/i18n";
-import { MAX_CHARS, MAX_WORDS, buildQuery, parseQuery } from "~/lib/reader";
+import { MAX_CHARS, MAX_WORDS, type Query, buildQuery, parseQuery } from "~/lib/reader";
 import { useReading } from "~/lib/use-reading";
 import type { Route } from "./+types/read";
 
@@ -23,10 +24,10 @@ export default function Reader() {
   const lang = useLang();
   const [params, setParams] = useSearchParams();
   const query = parseQuery(params);
-  const state = useReading(query);
+  const state = useReading(query, lang);
 
   const onSubmit = useCallback(
-    (next: { mode: "latin" | "lontara"; text: string }) => setParams(buildQuery(next)),
+    (next: Query) => setParams(buildQuery(next)),
     [setParams],
   );
 
@@ -57,6 +58,7 @@ export default function Reader() {
         {state.kind === "encoded" || state.kind === "decoded" ? <LineMatchBox query={query} /> : null}
         {state.kind === "encoded" ? state.words.map((word, i) => <EncodeResultView key={`${i}-${word.input}`} word={word} index={i} />) : null}
         {state.kind === "decoded" ? <DecodedResults words={state.words} /> : null}
+        {state.kind === "searched" ? <SearchResults words={state.words} /> : null}
       </section>
 
     </>

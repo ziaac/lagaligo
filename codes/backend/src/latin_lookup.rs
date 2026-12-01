@@ -7,8 +7,8 @@
 use std::collections::{BTreeMap, HashMap};
 
 use lagaligo_engine::{
-    AffixTable, Candidate, EvidenceReading, EvidenceRef, Found, LatinConfidence, LontaraStatus, MatchLevel, Piece, Reencode, Split, SplitsStatus, Tier,
-    WordLookup, evidence_weight, lookup_word, reading_keys,
+    AffixTable, EvidenceReading, GlossIndex, LatinConfidence, LontaraStatus, MatchLevel, Piece, Split, SplitsStatus, Tier, WordLookup, encode,
+    group_by_spelling, lookup_word, reading_keys,
 };
 use serde_json::{Value, json};
 use sqlx::{PgPool, Row};
@@ -29,6 +29,11 @@ pub struct LatinIndex {
     rows: Vec<IndexedReading>,
     maps: HashMap<MatchLevel, HashMap<String, Vec<usize>>>,
     by_reading: HashMap<(String, i32), usize>,
+    /// The readings of each entry (positions in `rows`), by the position of the entry.
+    entry_readings: Vec<Vec<usize>>,
+    /// The words of the glosses, one index per language, for the search by meaning.
+    gloss_id: GlossIndex,
+    gloss_en: GlossIndex,
 }
 
 impl LatinIndex {
@@ -41,7 +46,17 @@ impl LatinIndex {
         )
         .fetch_all(pool)
         .await?;
-        let mut index = LatinIndex { rows: Vec::with_capacity(rows.len()), maps: HashMap::new(), by_reading: HashMap::new() };
+        let mut index = LatinIndex {
+            rows: Vec::with_capacity(rows.len()),
+            maps: HashMap::new(),
+            by_reading: HashMap::new(),
+            entry_readings: Vec::new(),
+            gloss_id: GlossIndex::default(),
+            gloss_en: GlossIndex::default(),
+        };
+        // The gloss of each entry, once, in the order of the entries.
+        let mut entry_at: HashMap<String, usize> = HashMap::new();
+        let mut glosses: Vec<(Option<String>, Option<String>)> = Vec::new();
         for row in rows {
             let confidence: String = row.try_get("latin_confidence")?;
             let status: String = row.try_get("lontara_status")?;
@@ -66,6 +81,12 @@ impl LatinIndex {
             let keys = reading_keys(&reading.latin_raw);
             let at = index.rows.len();
             index.by_reading.insert((reading.entry_id.clone(), reading.ordinal), at);
+            let entry = *entry_at.entry(reading.entry_id.clone()).or_insert_with(|| {
+                glosses.push((reading.gloss_id.clone(), reading.gloss_en.clone()));
+                index.entry_readings.push(Vec::new());
+                glosses.len() - 1
+            });
+            index.entry_readings[entry].push(at);
             let latin_norm: Option<String> = row.try_get("latin_norm")?;
             index.rows.push(IndexedReading { row: reading, latin_norm, confidence, status });
             let mut put = |level: MatchLevel, key: Option<String>| {
@@ -78,7 +99,9 @@ impl LatinIndex {
             put(MatchLevel::Modern, keys.modern.map(|m| m.chars().filter(|&c| c != 'q').collect()));
             put(MatchLevel::ModernLoose, keys.loose);
         }
-        tracing::info!(readings = index.rows.len(), "Latin index of the lexicon built");
+        index.gloss_id = GlossIndex::build(glosses.iter().enumerate().filter_map(|(i, g)| g.0.as_deref().map(|t| (i, t))));
+        index.gloss_en = GlossIndex::build(glosses.iter().enumerate().filter_map(|(i, g)| g.1.as_deref().map(|t| (i, t))));
+        tracing::info!(readings = index.rows.len(), entries = index.entry_readings.len(), "Latin index of the lexicon built");
         Ok(index)
     }
 
@@ -117,12 +140,12 @@ impl LatinIndex {
 /// `decode`), strongest first. Also fills `rows` (the display data of each reading) and `entries`.
 fn candidates_of(
     index: &LatinIndex,
-    found: &Found,
+    readings: &[EvidenceReading],
     rows: &mut HashMap<(String, i32), ReadingRow>,
     entries: &mut BTreeMap<String, Value>,
 ) -> Vec<Value> {
-    let mut groups: BTreeMap<String, Vec<&EvidenceReading>> = BTreeMap::new();
-    for reading in &found.readings {
+    let mut keyed: Vec<(&EvidenceReading, String)> = Vec::new();
+    for reading in readings {
         let Some(&at) = index.by_reading.get(&(reading.entry_id.clone(), reading.ordinal as i32)) else { continue };
         let r = &index.rows[at];
         rows.insert((r.row.entry_id.clone(), r.row.ordinal), r.row.clone());
@@ -133,34 +156,10 @@ fn candidates_of(
             })
         });
         let key = r.latin_norm.clone().unwrap_or_else(|| r.row.latin_raw.clone());
-        groups.entry(key).or_default().push(reading);
+        keyed.push((reading, key));
     }
-    let mut candidates: Vec<Candidate> = groups
-        .into_iter()
-        .map(|(latin, readings)| {
-            let mut best: HashMap<&str, u32> = HashMap::new();
-            for r in &readings {
-                let w = evidence_weight(r.lontara_status, r.latin_confidence);
-                let slot = best.entry(r.entry_id.as_str()).or_insert(0);
-                *slot = (*slot).max(w);
-            }
-            Candidate {
-                latin,
-                // The spelling of a dictionary reading is a fact of the lexicon. It is flagged like all lexicon evidence.
-                tier: Tier::Flagged,
-                inserted_codas: 0,
-                reencode: Reencode::Exact,
-                omitted: Vec::new(),
-                evidence: readings
-                    .iter()
-                    .map(|r| EvidenceRef { entry_id: r.entry_id.clone(), ordinal: r.ordinal, weight: evidence_weight(r.lontara_status, r.latin_confidence) })
-                    .collect(),
-                evidence_strength: best.values().sum(),
-            }
-        })
-        .collect();
-    candidates.sort_by(|a, b| b.evidence_strength.cmp(&a.evidence_strength).then(a.latin.cmp(&b.latin)));
-    candidates.iter().map(|c| candidate_json(c, rows)).collect()
+    // The engine groups the readings by spelling and orders them by the strength of the evidence.
+    group_by_spelling(&keyed).iter().map(|c| candidate_json(c, rows)).collect()
 }
 
 fn piece_json(piece: &Piece, position: &str) -> Value {
@@ -192,7 +191,7 @@ fn split_json(index: &LatinIndex, split: &Split, rows: &mut HashMap<(String, i32
         "stem": split.proposal.stem,
         "carrier": split.proposal.carrier,
         "level": split.found.level.code(),
-        "candidates": candidates_of(index, &split.found, rows, entries),
+        "candidates": candidates_of(index, &split.found.readings, rows, entries),
         // A split rests on a rule table that no reader of Lontara has reviewed, and on lexicon evidence. Never higher.
         "tier": Tier::Flagged.code(),
     })
@@ -207,7 +206,7 @@ pub fn lookup_json(index: &LatinIndex, word: &str) -> Value {
     let whole = result.whole.as_ref().map(|found| {
         let keys = lagaligo_engine::word_keys(word);
         let truncated = keys.at(found.level).is_some_and(|k| index.truncated(found.level, k));
-        (candidates_of(index, found, &mut rows, &mut entries), found.level.code(), truncated)
+        (candidates_of(index, &found.readings, &mut rows, &mut entries), found.level.code(), truncated)
     });
     let splits: Vec<Value> = result.splits.iter().take(MAX_SPLITS).map(|s| split_json(index, s, &mut rows, &mut entries)).collect();
     json!({
@@ -224,3 +223,57 @@ pub fn lookup_json(index: &LatinIndex, word: &str) -> Value {
 
 /// The most splits that the answer carries. The count of all of them is in `splits_total`.
 pub const MAX_SPLITS: usize = 10;
+
+/// The most Bugis words that the answer of one searched word carries. The count of all of them is in `total_candidates`.
+pub const SEARCH_LIMIT: usize = 100;
+
+impl LatinIndex {
+    fn evidence_of(&self, at: usize) -> EvidenceReading {
+        let r = &self.rows[at];
+        EvidenceReading {
+            entry_id: r.row.entry_id.clone(),
+            ordinal: r.row.ordinal as u32,
+            latin: r.row.latin_raw.clone(),
+            latin_confidence: r.confidence,
+            lontara_status: r.status,
+        }
+    }
+}
+
+/// The Bugis words for one word of the person, by the meaning in `lang` ("id" or "en"). A word matches the glosses of the
+/// lexicon as a whole word. When no gloss has it as a whole word, the glosses with the word inside a longer word are used and
+/// the answer says `partial`. The words are ordered by the strength of the evidence, nothing else. Everything is flagged:
+/// the glosses are machine translations of the Dutch headword, and no person has audited the lexicon.
+pub fn search_json(index: &LatinIndex, lang: &str, word: &str) -> Value {
+    let hits = if lang == "id" { index.gloss_id.find(word) } else { index.gloss_en.find(word) };
+    let readings: Vec<EvidenceReading> =
+        hits.entries.iter().flat_map(|&e| index.entry_readings[e].iter().map(|&at| index.evidence_of(at))).collect();
+    let mut rows: HashMap<(String, i32), ReadingRow> = HashMap::new();
+    let mut entries: BTreeMap<String, Value> = BTreeMap::new();
+    let all = candidates_of(index, &readings, &mut rows, &mut entries);
+    let total = all.len();
+    let mut shown: Vec<Value> = all.into_iter().take(SEARCH_LIMIT).collect();
+    let mut used: BTreeMap<String, Value> = BTreeMap::new();
+    for candidate in &mut shown {
+        // The Lontara of the spelling, from the engine. A spelling that the engine cannot write has none, and the page says so.
+        let lontara = candidate["latin"].as_str().and_then(|latin| encode(latin).lontara);
+        candidate["lontara"] = json!(lontara);
+        for evidence in candidate["evidence"].as_array().into_iter().flatten() {
+            if let Some(id) = evidence["entry_id"].as_str() {
+                if let Some(entry) = entries.get(id) {
+                    used.insert(id.to_string(), entry.clone());
+                }
+            }
+        }
+    }
+    json!({
+        "input": word,
+        "match": hits.kind.code(),
+        "entries_found": hits.entries.len(),
+        "candidates": shown,
+        "total_candidates": total,
+        "truncated": total > SEARCH_LIMIT,
+        "tier": Tier::Flagged.code(),
+        "entries": used,
+    })
+}
