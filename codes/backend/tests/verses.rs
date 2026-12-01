@@ -191,3 +191,19 @@ async fn the_endpoint_serves_the_verses_as_stored_and_never_half_of_them() {
     assert_eq!((status, body["error"]["code"].as_str()), (503, Some("verses_unavailable")));
     db.cleanup().await;
 }
+
+#[tokio::test]
+async fn the_index_cites_the_pages_of_the_translation_when_the_verses_are_served() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve_with_manuscript(&real_dir()).await;
+    let (_, body) = request(&addr, "GET", "/api/manuscript", None).await;
+    let citation = body["pages"][0]["text_source"]["citation"].as_str().unwrap().to_string();
+    assert!(citation.ends_with("pp. 62-65"), "with verses: {citation}");
+
+    let absent = folder_with(None);
+    let addr = db.serve_with_manuscript(&absent.0).await;
+    let (_, body) = request(&addr, "GET", "/api/manuscript", None).await;
+    let citation = body["pages"][0]["text_source"]["citation"].as_str().unwrap().to_string();
+    assert!(citation.ends_with("pp. 62-64"), "without verses the citation of the Page file: {citation}");
+    db.cleanup().await;
+}

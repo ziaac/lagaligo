@@ -50,7 +50,11 @@ pub async fn index_handler(State(state): State<AppState>) -> Response {
         // Where the page comes from, as the Page file states it. Read by the Disclaimer page.
         "source": page.source,
         "transcription": page.transcription,
-        "text_source": page.text_source,
+        // The citation of the verses file when the verses are served, because the translation runs further than the text.
+        "text_source": match &loaded.verses {
+            crate::verses::VersesState::Valid(verses) => Some(verses.text_source.clone()),
+            _ => page.text_source.clone(),
+        },
     }] }))
     .into_response()
 }
