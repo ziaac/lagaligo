@@ -1,4 +1,14 @@
-# Handoff for a new session (written 2026-12-01)
+# Handoff for a new session (written 2026-12-01, updated 2026-12-02)
+
+## Update 2026-12-02 (read this first)
+- Pushed and live at `2b933f5`: search by meaning (`/api/search`, third mode of the reader), the engine accepts a typed `u`, a stem of one vowel is not offered, thin scroll indicator, letters and sounds page (`/:lang/letters`, `GET /api/letters`, `GET /api/letters/audio/{key}`).
+- Committed locally, NOT pushed (the owner reviews first): the menu of a word no longer blocks the page behind it (`e8f9e36`), the page is renamed "Words and sentences" / "Kata dan kalimat", the home order is letters, words, manuscript, and the logo says "Reborn" (`f4a5bc0`). Then the sound of the syllables (see `docs/syllable-sound.md`): its commit comes after these.
+- Reminder for the owner before the deploy that carries the letters page: add `resources/lontara-letters/**` to the Dokploy Watch Paths of backrust (the Dockerfile copies the 138 clips).
+- Helpers: `agents/edit-helpers.ps1` (exact edits that stop on a mismatch). In PowerShell `R`, `Rp` and `Sc` are aliases of cmdlets: never name a function with them. `Start-Process` chains die when the tool call ends: use `run_in_background` for a chain of Docker commands.
+- Still not done: task 3 (Lontara side of the affix finder, waits for the owner to review `docs/affix-rules.md`), task 4 (home page with three steps, rules page), task 6, the spec "submission".
+- The header has no menu. The three ways in are the buttons of the home page.
+
+(Older text follows. Where it says "Lontara reader", the page is now called "Words and sentences".)
 
 Read this first, then `.kiro/steering/*.md` (product, rules, tech, structure) and `.kiro/specs/learning-path/`.
 Reply to the owner in Indonesian (rule). Specs, steering, code, docs, commit messages: English. No em dash anywhere. UI text EN and ID.

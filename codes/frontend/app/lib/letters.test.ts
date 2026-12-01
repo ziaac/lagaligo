@@ -173,21 +173,36 @@ describe("no sound starts by itself", () => {
     for (const file of files) expect(readFileSync(file, "utf8").toLowerCase(), file).not.toContain("autoplay");
   });
 
-  it("starts a clip in one place only, and only the press of a cell calls it", () => {
-    const callers = files.filter((f) => /\.play\(/.test(readFileSync(f, "utf8")));
-    expect(callers.map((f) => f.split(/[\\/]/).pop())).toEqual(["use-syllable-audio.ts"]);
-    const button = readFileSync(files.find((f) => f.endsWith("SyllableButton.tsx"))!, "utf8");
+  const read = (name: string) => readFileSync(files.find((f) => f.endsWith(name))!, "utf8");
+  const names = (list: string[]) => list.map((f) => f.split(/[\\/]/).pop());
+
+  it("starts a clip in one place only: the player of the app", () => {
+    const elementPlay = files.filter((f) => /\baudio\.play\(/.test(readFileSync(f, "utf8")));
+    expect(names(elementPlay)).toEqual(["audio-player.ts"]);
+    const asks = files.filter((f) => /\bplayer\.play\(/.test(readFileSync(f, "utf8")));
+    expect(names(asks).sort()).toEqual(["SoundControl.tsx", "use-syllable-audio.ts"]);
+  });
+
+  it("asks the player only from the press of a button, never from an effect or from the render", () => {
+    const button = read("SyllableButton.tsx");
     expect(button).toContain("onClick={() => onPlay(cell.key)}");
-    // the page and the table only hand the function down
-    for (const name of ["SyllableTable.tsx", "letters.tsx"]) {
-      const source = readFileSync(files.find((f) => f.endsWith(name))!, "utf8");
-      expect(source, name).not.toMatch(/\.play\(|useEffect\(/);
+    const control = read("SoundControl.tsx");
+    expect(control).toContain("onClick={press}");
+    expect(control).not.toMatch(/useEffect\(/);
+    // `start` is only reached from `press`
+    expect(control.match(/\bstart\(/g)?.length).toBe(1);
+    expect(control).toMatch(/loadIndex\(\)\.then\(start,/);
+    expect(read("use-syllable-audio.ts")).not.toMatch(/useEffect\(/);
+    // the page, the table and the text only hand things down
+    for (const name of ["SyllableTable.tsx", "letters.tsx", "SoundingText.tsx", "WordButton.tsx"]) {
+      expect(read(name), name).not.toMatch(/\.play\(|useEffect\(/);
     }
   });
 
   it("keeps one audio object, so that a new clip stops the one that plays", () => {
-    const hook = readFileSync(files.find((f) => f.endsWith("use-syllable-audio.ts"))!, "utf8");
-    expect(hook.match(/new Audio\(/g)?.length).toBe(1);
-    expect(hook).toMatch(/audio\.pause\(\);/);
+    const player = read("audio-player.ts");
+    expect(player.match(/new Audio\(/g)?.length).toBe(1);
+    expect(player).toMatch(/this\.audio\?\.pause\(\);/);
+    expect(files.filter((f) => /new Audio\(/.test(readFileSync(f, "utf8"))).map((f) => f.split(/[\\/]/).pop())).toEqual(["audio-player.ts"]);
   });
 });

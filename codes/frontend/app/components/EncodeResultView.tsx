@@ -1,4 +1,7 @@
+import { useId } from "react";
 import { InfoTip } from "~/components/InfoTip";
+import { SoundControl } from "~/components/SoundControl";
+import { SoundingText } from "~/components/SoundingText";
 import { LontaraText } from "~/components/LontaraText";
 import { OmittedList } from "~/components/OmittedList";
 import { LookupView } from "~/components/LookupView";
@@ -15,6 +18,7 @@ import { percent } from "~/lib/reader";
  */
 export function EncodeResultView({ word, index }: { word: EncodeWord; index: number }) {
   const t = useT();
+  const group = useId();
   return (
     <article className="result-card">
       <header className="result-head">
@@ -35,7 +39,10 @@ export function EncodeResultView({ word, index }: { word: EncodeWord; index: num
         <>
           <section className="block">
             <h4 className="block-title t-label">{t("encode.lontara")}</h4>
-            <LontaraText text={word.lontara} large />
+            <span className="sound-row">
+              <SoundingText group={group} text={word.lontara} large />
+              <SoundControl id={group} parts={[{ group, text: word.lontara }]} />
+            </span>
           </section>
           <LookupView lookup={word.lookup} />
 

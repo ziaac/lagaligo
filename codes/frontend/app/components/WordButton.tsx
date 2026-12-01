@@ -1,6 +1,8 @@
 import type { CSSProperties, KeyboardEvent } from "react";
+import { SoundingText } from "~/components/SoundingText";
 import { WordMarker, useMarkerTip } from "~/components/WordMarker";
 import { useT } from "~/i18n/context";
+import { useSounding } from "~/lib/audio-player";
 import { tierKey } from "~/lib/reasons";
 import { isMark, type ViewerLine, type ViewerWord } from "~/lib/viewer";
 
@@ -24,6 +26,8 @@ export const wordDomId = (variant: "box" | "list", id: string) => `${variant}-${
 export function WordButton({ word, line, index, variant, style, showText, focusable, selected, onOpen, onKeyDown }: Props) {
   const t = useT();
   const tip = useMarkerTip();
+  // A syllable of this word sounds: the box is lit, and so is the syllable in its text.
+  const sounding = useSounding(word.id);
   const reading = word.reading;
   const name = isMark(word)
     ? t("viewer.mark.name", { line: line.number, n: index + 1 })
@@ -34,6 +38,7 @@ export function WordButton({ word, line, index, variant, style, showText, focusa
   if (word.box_approximate) classes.push("is-approximate");
   if (selected) classes.push("is-selected");
   if (word.split) classes.push(`is-split-${word.split}`);
+  if (sounding >= 0) classes.push("is-sounding");
   return (
     <button
       type="button"
@@ -47,11 +52,7 @@ export function WordButton({ word, line, index, variant, style, showText, focusa
       onClick={() => onOpen(word)}
       onKeyDown={(event) => onKeyDown(event, word)}
     >
-      {showText && word.lontara ? (
-        <span className="word-text lontara" lang="bug">
-          {word.lontara}
-        </span>
-      ) : null}
+      {showText && word.lontara ? <SoundingText group={word.id} text={word.lontara} className="word-text lontara" /> : null}
       {reading ? <WordMarker tier={reading.marker_tier} /> : null}
       {reading ? (
         <span className="word-tip" aria-hidden="true">

@@ -1,56 +1,20 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { letterAudioUrl } from "./api";
+import { useCallback } from "react";
+import { player, usePlayerState } from "./audio-player";
+import { singleSequence } from "./syllables";
 
 export interface SyllableAudio {
-  /** The key of the clip that plays now, or null. */
+  /** The key of the cell that sounds now (one cell, or a cell of a row that plays), or null. */
   playing: string | null;
   /** The key of the last clip that could not be played, or null. The page says so under the table. */
   failed: string | null;
-  /** Starts the clip of a key. It stops the one that plays. It is called from a press and from nowhere else. */
+  /** Plays the clip of one cell. It stops what plays. It is called from the press of a cell and from nowhere else. */
   play: (key: string) => void;
 }
 
-/**
- * The one place that plays a clip. It owns a single audio element, so a new clip always stops the one before it, and a
- * second press on the same cell plays it again from the start. Nothing here starts by itself: `play` is only called from the
- * press of a cell. A clip that cannot be loaded or played is logged with its cause and shown under the table.
- */
+/** The cells of the table, over the one player of the app: a cell plays alone, a row plays its cells one after the other. */
 export function useSyllableAudio(): SyllableAudio {
-  const element = useRef<HTMLAudioElement | null>(null);
-  const [playing, setPlaying] = useState<string | null>(null);
-  const [failed, setFailed] = useState<string | null>(null);
-  const play = useCallback((key: string) => {
-    if (!element.current) {
-      const audio = new Audio();
-      audio.preload = "none";
-      audio.addEventListener("ended", () => setPlaying(null));
-      audio.addEventListener("error", () => {
-        console.error("the clip could not be loaded", audio.currentSrc, audio.error);
-        setPlaying(null);
-        setFailed(audio.dataset.key ?? null);
-      });
-      element.current = audio;
-    }
-    const audio = element.current;
-    audio.pause();
-    audio.dataset.key = key;
-    audio.src = letterAudioUrl(key);
-    audio.currentTime = 0;
-    setFailed(null);
-    setPlaying(key);
-    audio.play().catch((error: unknown) => {
-      // A newer press interrupts this one. That is not a failure of this clip.
-      if (audio.dataset.key !== key || (error instanceof DOMException && error.name === "AbortError")) return;
-      console.error("the clip could not be played", key, error);
-      setPlaying(null);
-      setFailed(key);
-    });
-  }, []);
-  useEffect(
-    () => () => {
-      element.current?.pause();
-    },
-    [],
-  );
-  return { playing, failed, play };
+  const state = usePlayerState();
+  const play = useCallback((key: string) => player.play(singleSequence(key, "")), []);
+  const inTable = state.sequenceId?.startsWith("cell:") || state.sequenceId?.startsWith("row:");
+  return { playing: state.status === "playing" && inTable ? (state.item?.group ?? null) : null, failed: state.failed?.key ?? null, play };
 }

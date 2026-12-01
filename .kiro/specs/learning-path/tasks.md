@@ -52,3 +52,10 @@ Order of the owner: the verses first, then the Reader (rename, edition translati
 - [ ] 6. Close
   - [ ] 6.1 Update `product.md` and the README (name, scope, what the Reader does not do). Search for the old name and report. _8.6_
   - [ ] 6.2 The spec "submission" stays pending until the owner asks for it.
+- [ ] 7. Changes of the owner on 2026-12-02 (not in the first spec)
+  - [x] 7.1 Search from Indonesian or English, the meaning of each result, and the order that puts a whole gloss item above a phrase (`docs/meaning-search.md`).
+  - [x] 7.2 A stem of one vowel is never offered by the affix finder (Latin side; the Lontara side will use the same function).
+  - [x] 7.3 Thin scroll indicator instead of the native scrollbars, the viewer pans by dragging, and the menu of a word does not block the page behind it.
+  - [x] 7.4 The page is called "Words and sentences" (EN) and "Kata dan kalimat" (ID). The home page lists letters and sounds first, then words and sentences, then the manuscript. The logo says "Reborn" without capital letters spread out.
+  - [x] 7.5 Sound of the syllables on the words page, in the table (a play button for each row) and in the menu of the manuscript page, with the syllable and the box lit while it sounds (`docs/syllable-sound.md`).
+  - **Gate: report with screenshots, then push.**

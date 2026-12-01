@@ -2,11 +2,14 @@ import { Link } from "react-router";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { InfoTip } from "~/components/InfoTip";
 import { SkeletonLetters } from "~/components/Skeleton";
+import { SoundNote } from "~/components/SoundControl";
 import { SoundSource } from "~/components/SoundSource";
 import { SyllableTable } from "~/components/SyllableTable";
 import { TierIcon } from "~/components/TierIcon";
 import { useLang, useT } from "~/i18n/context";
 import { t as translate } from "~/i18n";
+import { seedIndex } from "~/lib/letters-index";
+import { buildIndex } from "~/lib/syllables";
 import { useLetters } from "~/lib/use-letters";
 import { useSyllableAudio } from "~/lib/use-syllable-audio";
 import type { Route } from "./+types/letters";
@@ -22,6 +25,8 @@ export default function Letters() {
   const lang = useLang();
   const state = useLetters();
   const audio = useSyllableAudio();
+  // The table of this page is the table that the play buttons need. A second request is not necessary.
+  if (state.kind === "ready") seedIndex(buildIndex(state.data));
   return (
     <>
       <Breadcrumbs items={[{ label: t("nav.home"), to: `/${lang}` }, { label: t("nav.letters") }]} />
@@ -42,6 +47,7 @@ export default function Letters() {
       ) : null}
       {state.kind === "ready" ? (
         <>
+          <SoundNote />
           <SyllableTable data={state.data} playing={audio.playing} onPlay={audio.play} />
           {audio.failed ? (
             <p className="notice notice-warn" role="status">

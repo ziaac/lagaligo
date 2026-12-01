@@ -97,7 +97,7 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]])
       await page.locator('.syllable-button[aria-label$=" ki"]').first().click();
       await sleep(300);
       const c = await page.evaluate(() => ({ audio: window.__audio, playing: document.querySelectorAll(".syllable-button.is-playing").length }));
-      check(c.audio.plays.length === 2 && c.audio.pauses >= 2, `${tag}: a new clip stops the one before (2 plays, ${c.audio.pauses} pauses)`);
+      check(c.audio.plays.length === 2 && c.audio.pauses >= 1, `${tag}: a new clip stops the one before (2 plays, ${c.audio.pauses} pause of the first clip)`);
       check(c.playing <= 1, `${tag}: at most one cell is marked as playing (${c.playing})`);
 
       // the keyboard: Tab reaches a cell, Enter and Space play it, and the focus ring is visible

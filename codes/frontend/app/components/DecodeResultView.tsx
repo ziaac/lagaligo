@@ -1,6 +1,9 @@
+import { useId } from "react";
 import { InfoTip } from "~/components/InfoTip";
 import { LineSummary } from "~/components/LineSummary";
 import { LontaraText } from "~/components/LontaraText";
+import { SoundControl } from "~/components/SoundControl";
+import { SoundingText } from "~/components/SoundingText";
 import { OutOfScopeNotice } from "~/components/OutOfScopeNotice";
 import { ReadingList } from "~/components/ReadingList";
 import { TierIcon } from "~/components/TierIcon";
@@ -43,11 +46,13 @@ const SEPARATOR = " \u00b7 ";
 export function DecodeResultView({ word, index }: { word: DecodeWord; index: number }) {
   const t = useT();
   const lang = useLang();
+  const group = useId();
   return (
     <article className="result-card word-card">
       <header className="result-head">
         <span className="t-label">{t("read.word.number", { n: index + 1 })}</span>
-        <LontaraText text={word.input} large />
+        <SoundingText group={group} text={word.input} large />
+        <SoundControl id={group} parts={[{ group, text: word.input }]} />
         <TierIcon tier={word.tier} />
       </header>
       {word.reason ? (

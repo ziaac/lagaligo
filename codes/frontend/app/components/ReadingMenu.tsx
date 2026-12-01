@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, type KeyboardEvent } from "react";
 import { Link } from "react-router";
 import { EdLatin } from "~/components/EdLatin";
-import { LontaraText } from "~/components/LontaraText";
+import { SoundControl, SoundNote } from "~/components/SoundControl";
+import { SoundingText } from "~/components/SoundingText";
 import { SelectionSkeleton, WordResult, useSelectionDecode } from "~/components/SelectionResult";
 import { TierBadge } from "~/components/TierBadge";
 import { VerseBox, VerseLine } from "~/components/VerseBox";
@@ -50,6 +51,8 @@ export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
   const previous = extendSelection(selection, "previous");
   const next = extendSelection(selection, "next");
   const reader = readerHref(lang, words);
+  // The words with Lontara text, in the order of the line: what the play button of the menu sounds. A whole line plays every word.
+  const playable = words.filter((w) => w.lontara).map((w) => ({ group: w.id, text: w.lontara ?? "" }));
 
   // The focus goes into the menu when it opens, and again when another word is shown while the focus is out on the page (the
   // page behind is not blocked, so a click on another word leaves the focus on that word, and Escape would not reach the menu).
@@ -119,9 +122,21 @@ export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
           </button>
         </header>
 
+        {playable.length > 0 ? (
+          <div className="menu-sound">
+            <SoundControl id={`selection:${words.map((w) => w.id).join("+")}`} parts={playable} />
+            <SoundNote />
+          </div>
+        ) : null}
         {words.length > 1 ? (
           <section className="menu-line" aria-label={t("viewer.menu.together")}>
-            <LontaraText text={words.map((w) => w.lontara ?? "").filter(Boolean).join(" ")} large />
+            <span className="menu-line-words">
+              {words
+                .filter((w) => w.lontara)
+                .map((w) => (
+                  <SoundingText key={w.id} group={w.id} text={w.lontara ?? ""} large />
+                ))}
+            </span>
             <span className="latin-chip">{[...new Set(words.map((w) => w.edition_latin).filter(Boolean))].join(" ")}</span>
           </section>
         ) : null}
@@ -138,7 +153,7 @@ export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
             ) : null}
             <dl className="menu-facts">
               <dt className="field-label">{isMark(word) ? t("viewer.menu.mark") : t(`viewer.menu.lontara.${page.transcription.status}`)}</dt>
-              <dd>{word.lontara ? <LontaraText text={word.lontara} large /> : <span className="muted">{t("viewer.reason.not_transcribed")}</span>}</dd>
+              <dd>{word.lontara ? <SoundingText group={word.id} text={word.lontara} large /> : <span className="muted">{t("viewer.reason.not_transcribed")}</span>}</dd>
               {word.edition_latin ? (
                 <>
                   <dt className="field-label">{t("viewer.menu.edition")}</dt>

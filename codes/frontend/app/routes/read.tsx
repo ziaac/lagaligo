@@ -5,6 +5,7 @@ import { InfoTip } from "~/components/InfoTip";
 import { DecodedResults } from "~/components/DecodeResultView";
 import { EncodeResultView } from "~/components/EncodeResultView";
 import { SearchResults } from "~/components/SearchResults";
+import { SoundNote } from "~/components/SoundControl";
 import { LineMatchBox } from "~/components/LineMatchBox";
 import { SkeletonResult } from "~/components/Skeleton";
 import { ReaderForm } from "~/components/ReaderForm";
@@ -56,6 +57,7 @@ export default function Reader() {
           </div>
         ) : null}
         {state.kind === "encoded" || state.kind === "decoded" ? <LineMatchBox query={query} /> : null}
+        {state.kind === "encoded" || state.kind === "decoded" || state.kind === "searched" ? <SoundNote /> : null}
         {state.kind === "encoded" ? state.words.map((word, i) => <EncodeResultView key={`${i}-${word.input}`} word={word} index={i} />) : null}
         {state.kind === "decoded" ? <DecodedResults words={state.words} /> : null}
         {state.kind === "searched" ? <SearchResults words={state.words} /> : null}

@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
-import { LontaraText } from "~/components/LontaraText";
+import { SoundControl } from "~/components/SoundControl";
+import { SoundingText } from "~/components/SoundingText";
 import { ReadingSpelling } from "~/components/ReadingSpelling";
 import { ReferenceLine } from "~/components/ReferenceLine";
 import { TierIcon } from "~/components/TierIcon";
@@ -22,6 +23,7 @@ export function SearchRow({ candidate, entries }: { candidate: SearchCandidate; 
   const lang = useLang();
   const [open, setOpen] = useState(false);
   const controls = useId();
+  const group = useId();
   const refs = references(candidate, entries);
   const glosses = glossTexts(lang, candidate, entries);
   const expandable = glosses.length > MAX_MEANINGS || refs.length > MAX_MEANINGS;
@@ -37,7 +39,8 @@ export function SearchRow({ candidate, entries }: { candidate: SearchCandidate; 
         {candidate.lontara ? (
           <span className="search-lontara">
             <span className="t-detail">{t("search.lontara")}</span>
-            <LontaraText text={candidate.lontara} large />
+            <SoundingText group={group} text={candidate.lontara} large />
+            <SoundControl id={group} parts={[{ group, text: candidate.lontara }]} />
           </span>
         ) : (
           <span className="t-detail">{t("search.lontara.none")}</span>

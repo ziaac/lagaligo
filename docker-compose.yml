@@ -129,6 +129,8 @@ services:
       - ./codes/backend/migrations:/sources/codes/backend/migrations:ro
       - ./codes/backend/src/feedback.rs:/sources/codes/backend/src/feedback.rs:ro
       - ./assets/logo:/sources/assets/logo:ro
+      - ./resources/lontara-letters/letters.csv:/sources/resources/lontara-letters/letters.csv:ro
+      - ./resources/lontara-letters/audio_manifest.csv:/sources/resources/lontara-letters/audio_manifest.csv:ro
 
 volumes:
   dbdata18:
