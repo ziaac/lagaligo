@@ -322,5 +322,6 @@
   "verse.continues_on": "Bait ini berlanjut di baris {n}.",
   "verse.continues_from": "Bait ini dimulai di baris {n}.",
   "verse.unavailable": "Bait edisi tidak dapat dimuat.",
-  "disclaimer.claims.verses": "Teks Bugis dan terjemahan Indonesia bait berasal dari edisi La Galigo menurut naskah NBG 188, jilid 1, ed. 2 (Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017), dipakai dengan lisensi CC BY-NC 4.0 sebagaimana dinyatakan oxis.org. Teks ditampilkan apa adanya. Terjemahan per bait, bukan per kata, dan tidak dibandingkan dengan ejaan Matthes atau dengan bacaan aplikasi ini. Lisensi MIT proyek ini hanya mencakup kode."
+  "disclaimer.claims.verses": "Teks Bugis dan terjemahan Indonesia bait berasal dari edisi La Galigo menurut naskah NBG 188, jilid 1, ed. 2 (Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017), dipakai dengan lisensi CC BY-NC 4.0 sebagaimana dinyatakan oxis.org. Teks ditampilkan apa adanya. Terjemahan per bait, bukan per kata, dan tidak dibandingkan dengan ejaan Matthes atau dengan bacaan aplikasi ini. Lisensi MIT proyek ini hanya mencakup kode.",
+  "verse.line": "Baris {n}:"
 }

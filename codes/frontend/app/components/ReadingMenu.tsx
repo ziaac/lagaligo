@@ -4,7 +4,7 @@ import { EdLatin } from "~/components/EdLatin";
 import { LontaraText } from "~/components/LontaraText";
 import { SelectionSkeleton, WordResult, useSelectionDecode } from "~/components/SelectionResult";
 import { TierBadge } from "~/components/TierBadge";
-import { VerseBox } from "~/components/VerseBox";
+import { VerseBox, VerseLine } from "~/components/VerseBox";
 import { useLang, useT } from "~/i18n/context";
 import {
   extendSelection,
@@ -141,6 +141,7 @@ export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
           </section>
         ))}
 
+        {!isWholeLine ? <VerseLine pageId={page.page_id} lineNumber={line.number} /> : null}
         <nav className="menu-actions" aria-label={t("viewer.menu.actions")}>
           {previous ? (
             <button type="button" className="link-button" onClick={() => onChange(previous)}>

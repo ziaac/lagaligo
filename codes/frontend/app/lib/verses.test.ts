@@ -5,10 +5,10 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
-import { VerseView } from "~/components/VerseBox";
+import { VerseLineView, VerseView } from "~/components/VerseBox";
 import { LANGS, t, type Lang } from "~/i18n";
 import { LangProvider } from "~/i18n/context";
-import { versesForLine, type VersesFile } from "./verses";
+import { lineTranslation, versesForLine, type VersesFile } from "./verses";
 
 const SOURCES = process.env.SOURCES_DIR ?? "/sources";
 const render = (lang: Lang, node: ReturnType<typeof createElement>) =>
@@ -111,5 +111,35 @@ describe("the verse view", () => {
     }
     const css = readFileSync("app/app.css", "utf8");
     expect(css).toMatch(/\.verse-id \{/);
+  });
+});
+
+describe("the small line under the meaning of a word or phrase", () => {
+  it("joins the translations of the verses of the line, each once, in order", () => {
+    expect(lineTranslation(small, 2)).toBe("satu indonesia dua indonesia");
+    expect(lineTranslation(small, 3)).toBe("dua indonesia tiga indonesia");
+    expect(lineTranslation(small, 4)).toBe("tiga indonesia");
+  });
+  it("gives the title on line 1 and nothing for a line without a verse", () => {
+    expect(lineTranslation(small, 1)).toBe("INILAH JUDUL");
+    expect(lineTranslation(small, 9)).toBeNull();
+  });
+  it("is one small muted line 'Line n: translation', in both languages, and nothing else", () => {
+    const en = render("en", createElement(VerseLineView, { file: small, lineNumber: 3 }));
+    expect(en).toBe('<p class="t-detail verse-line">Line 3: <span lang="id">dua indonesia tiga indonesia</span></p>');
+    const id = render("id", createElement(VerseLineView, { file: small, lineNumber: 3 }));
+    expect(id).toBe('<p class="t-detail verse-line">Baris 3: <span lang="id">dua indonesia tiga indonesia</span></p>');
+    expect(render("en", createElement(VerseLineView, { file: small, lineNumber: 9 }))).toBe("");
+  });
+  it("shows the translation of a real line once, as stored", () => {
+    const file = realFile();
+    const text = lineTranslation(file, 3) ?? "";
+    for (const verse of file.verses.filter((v) => v.lines.includes(3))) expect(text.split(verse.id)).toHaveLength(2);
+  });
+  it("is in the menu for a word or a phrase, and the whole line has the full verses instead", () => {
+    const menu = readFileSync("app/components/ReadingMenu.tsx", "utf8");
+    expect(menu).toMatch(/isWholeLine \? <VerseBox /);
+    expect(menu).toMatch(/!isWholeLine \? <VerseLine /);
+    expect(menu.match(/<VerseLine /g)).toHaveLength(1);
   });
 });

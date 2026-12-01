@@ -12,6 +12,18 @@ export type VersesFile = {
   text_source: { citation: string; url: string; licence: string };
 };
 
+/**
+ * The translation of a line as one text, for the small line under the meaning of a selected word or phrase: the
+ * translations of the verses that fall on the line, each once, in order, joined by a space. The title has its own
+ * translation on its own line. Null when the line has no verse. Which verse a single word belongs to is not known
+ * (the file maps verses to lines, not to words), so the whole line is given.
+ */
+export function lineTranslation(file: VersesFile, lineNumber: number): string | null {
+  const { title, verses } = versesForLine(file, lineNumber);
+  const parts = [...(title ? [title.id] : []), ...verses.map((v) => v.verse.id)];
+  return parts.length > 0 ? parts.join(" ") : null;
+}
+
 /** Where a verse goes on, when it is on more than one line. `line` is the other line. */
 export type VerseNote = { kind: "continues_on" | "continues_from"; line: number };
 export type LineVerse = { verse: Verse; notes: VerseNote[] };

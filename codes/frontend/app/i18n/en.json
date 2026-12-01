@@ -322,5 +322,6 @@
   "verse.continues_on": "This verse continues on line {n}.",
   "verse.continues_from": "This verse begins on line {n}.",
   "verse.unavailable": "The verses of the edition could not be loaded.",
-  "disclaimer.claims.verses": "The Bugis text and the Indonesian translation of the verses come from the edition La Galigo menurut naskah NBG 188, jilid 1, ed. 2 (Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017), used under CC BY-NC 4.0 as stated by oxis.org. They are shown as printed. The translation is by verse, not by word, and is not compared with the Matthes spelling or with the readings of this app. The MIT licence of this project covers code only."
+  "disclaimer.claims.verses": "The Bugis text and the Indonesian translation of the verses come from the edition La Galigo menurut naskah NBG 188, jilid 1, ed. 2 (Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017), used under CC BY-NC 4.0 as stated by oxis.org. They are shown as printed. The translation is by verse, not by word, and is not compared with the Matthes spelling or with the readings of this app. The MIT licence of this project covers code only.",
+  "verse.line": "Line {n}:"
 }

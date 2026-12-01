@@ -5,6 +5,7 @@ const BASE = process.env.BASE ?? "http://host.docker.internal:3000";
 const TAG = process.env.TAG ?? "verses";
 const lines = [
   { name: "line1", sel: ["l01w01", "l01w02", "l01w03", "l01w04", "l01w05"], title: true },
+  { name: "word", sel: ["l03w02"], word: true },
   { name: "line3", sel: ["l03w01", "l03w02", "l03w03", "l03w04", "l03w05", "l03w06", "l03w07", "l03w08", "l03w09"], title: false },
 ];
 const label = { en: "Indonesian translation (2017 edition)", id: "Terjemahan Indonesia (edisi 2017)" };
@@ -17,7 +18,16 @@ for (const width of [1100, 390]) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       await page.goto(`${BASE}/${lang}/manuscript?sel=${l.sel.join(",")}`, { waitUntil: "networkidle" });
       await page.waitForSelector(".reading-menu");
-      await page.waitForSelector(".verse-box", { timeout: 15000 });
+      await page.waitForSelector(l.word ? ".verse-line" : ".verse-box", { timeout: 15000 });
+      if (l.word) {
+        const line = await page.evaluate(() => ({ text: document.querySelector(".verse-line").innerText, count: document.querySelectorAll(".verse-line").length, boxes: document.querySelectorAll(".verse-box").length, size: getComputedStyle(document.querySelector(".verse-line")).fontSize, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth }));
+        const tagw = `${lang} ${width}px word`;
+        check(line.text.startsWith(lang === "en" ? "Line 3:" : "Baris 3:") && line.count === 1 && line.boxes === 0, `${tagw}: one small line "${line.text.slice(0, 40)}..." and no verse box`);
+        check(parseFloat(line.size) < 15 && !line.overflow, `${tagw}: small (${line.size}) and no sideways scroll`);
+        await page.locator(".reading-menu").screenshot({ path: `/out/${TAG}-menu-word-${lang}-${width}.png` });
+        await page.close();
+        continue;
+      }
       const info = await page.evaluate(() => ({
         text: document.querySelector(".verse-box").innerText,
         verses: document.querySelectorAll(".verse-box .verse").length,

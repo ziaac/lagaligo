@@ -106,6 +106,7 @@ a { color: var(--accent); }
 .verse p { margin: 0; }
 .verse-bugis { overflow-wrap: anywhere; }
 .verse-id { overflow-wrap: anywhere; }
+.verse-line { margin: 0; overflow-wrap: anywhere; }
 .line-match p { margin: 0; }
 .line-match-title { font-weight: 600; }
 .syllable-table { width: 100%; border-collapse: collapse; }

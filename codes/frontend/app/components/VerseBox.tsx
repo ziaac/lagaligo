@@ -2,7 +2,7 @@ import { InfoTip } from "~/components/InfoTip";
 import { SkeletonRows } from "~/components/Skeleton";
 import { useT } from "~/i18n/context";
 import { useVerses } from "~/lib/manuscript";
-import { type VersesFile, versesForLine } from "~/lib/verses";
+import { type VersesFile, lineTranslation, versesForLine } from "~/lib/verses";
 
 /**
  * The verses of the edition that fall on a line: the Bugis text, and under it the Indonesian translation in italics.
@@ -59,4 +59,23 @@ export function VerseBox({ pageId, lineNumber }: { pageId: string; lineNumber: n
   if (state.kind === "unavailable") return <p className="t-detail">{t("verse.unavailable")}</p>;
   if (state.kind !== "ok") return null;
   return <VerseView file={state.page} lineNumber={lineNumber} />;
+}
+
+/** The small muted line under the meaning of a word or a phrase: "Line 3: <translation of the verses of the line>". */
+export function VerseLineView({ file, lineNumber }: { file: VersesFile; lineNumber: number }) {
+  const t = useT();
+  const text = lineTranslation(file, lineNumber);
+  if (!text) return null;
+  return (
+    <p className="t-detail verse-line">
+      {t("verse.line", { n: lineNumber })}{" "}
+      <span lang="id">{text}</span>
+    </p>
+  );
+}
+
+/** The same, fetched. While it loads or when it is not available nothing is shown (the hook logs the cause). */
+export function VerseLine({ pageId, lineNumber }: { pageId: string; lineNumber: number }) {
+  const state = useVerses(pageId);
+  return state.kind === "ok" ? <VerseLineView file={state.page} lineNumber={lineNumber} /> : null;
 }
