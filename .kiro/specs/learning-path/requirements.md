@@ -104,6 +104,17 @@ The owner supplies `resources/manuscript/page-001.verses.json`: 43 verses in Bug
 2. THE box SHALL NOT claim that the typed words are translated word by word. It SHALL say that the translation is of the verse of the edition.
 3. A text that is only part of a line SHALL NOT match, as now.
 
+## Requirement 9: Meaning of a typed Latin word (added 2026-12-01)
+
+A Latin input is given a meaning, not only a Lontara.
+
+1. THE Reader SHALL look up every typed Latin word in the lexicon in four steps, and the first step that finds something wins: the dictionary spelling as it stands; the normalized form of the engine; the modern spelling of the dictionary reading (the approved table), q ignored; the same with marks removed and e and é taken as the same. THE level that matched SHALL be said in the result, in both languages.
+2. A typed Matthes spelling such as `lêñroñg`, `bôene`, `wårroeñg` and `gâm̃på` SHALL find its entry (mandatory test).
+3. WHEN the whole word has no entry, THE finder of Requirement 5 SHALL cut the word in its Latin form (at most one prefix and two suffixes or clitics; after a prefix that ends in a, also the stem with that vowel put back). "manre" SHALL find ânre (Spijs, p. 1061) through ma- + anre, and "meloka manre" SHALL find ló (Willen, p. 1110) and ânre (mandatory tests).
+4. THE display SHALL be the same as for a Lontara input: the meaning of the stem, the affixes with the label "convention", everything flagged, references small and muted below. A word without an entry SHALL say so.
+5. q SHALL be ignored when matching, because Matthes does not mark it. THE number of words that match only because of that SHALL be reported.
+6. THE examples of the Latin direction SHALL be words as people type them today, each with a meaning in the lexicon. The Matthes spelling SHALL show small and muted in the result, not in an example.
+7. THE rules, the results of the 218 words and the limits SHALL be in `docs/affix-rules.md`, and the Disclaimer SHALL state them with numbers that the number check compares with that document.
 ## Requirement 8: Rules that stay
 
 1. ALL texts in EN and ID with the same keys. No literal UI text in components. THE parity test SHALL pass.

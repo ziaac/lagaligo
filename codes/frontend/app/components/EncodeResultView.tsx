@@ -1,6 +1,7 @@
 import { InfoTip } from "~/components/InfoTip";
 import { LontaraText } from "~/components/LontaraText";
 import { OmittedList } from "~/components/OmittedList";
+import { LookupView } from "~/components/LookupView";
 import { OutOfScopeNotice } from "~/components/OutOfScopeNotice";
 import { TierIcon } from "~/components/TierIcon";
 import { useT } from "~/i18n/context";
@@ -26,13 +27,17 @@ export function EncodeResultView({ word, index }: { word: EncodeWord; index: num
 
       {word.reason || word.lontara === null ? (
         // A word without a result always shows a reason. If the backend sent none, the reason is "unknown".
-        <OutOfScopeNotice reason={word.reason ?? { code: "unknown" }} />
+        <>
+          <OutOfScopeNotice reason={word.reason ?? { code: "unknown" }} />
+          <LookupView lookup={word.lookup} />
+        </>
       ) : (
         <>
           <section className="block">
             <h4 className="block-title t-label">{t("encode.lontara")}</h4>
             <LontaraText text={word.lontara} large />
           </section>
+          <LookupView lookup={word.lookup} />
 
           <section className="block">
             <h4 className="block-title t-label">

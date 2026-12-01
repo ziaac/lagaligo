@@ -24,6 +24,7 @@ const DISCLAIMER_SOURCES = [
   "docs/engine-known-limits.md",
   "docs/engine-measurements.md",
   "docs/modern-spelling.md",
+  "docs/affix-rules.md",
   "resources/README.md",
   "resources/manuscript/page-001.json",
   ".kiro/steering/product.md",

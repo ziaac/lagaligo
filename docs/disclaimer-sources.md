@@ -51,6 +51,11 @@ Each statement of `/:lang/disclaimer` (keys `disclaimer.*` in `codes/frontend/ap
 | `disclaimer.claims.verses` | `resources/manuscript/page-001.json` | "citation": "La Galigo menurut naskah NBG 188, jilid 1, ed. 2. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre. Jakarta: Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017, pp. 62-64" |
 | `disclaimer.claims.verses` | `resources/manuscript/page-001.json` | "licence": "CC BY-NC 4.0 as stated by oxis.org" |
 | `disclaimer.claims.verses` | `resources/README.md` | Text and translation: the 2017 edition (see below), pp. 62 to 65; verse k of the translation pairs with verse k of the Bugis text. |
+| `disclaimer.claims.lookup` | `docs/affix-rules.md` | Of the 218 words, 101 are found as a whole word, 42 only through a stem, and 75 are not found. |
+| `disclaimer.claims.lookup` | `docs/affix-rules.md` | 51 words of the page have a q in the edition spelling (35 different words). |
+| `disclaimer.claims.lookup` | `docs/affix-rules.md` | 32 of them find an entry (20 as a whole word, 12 through a stem). |
+| `disclaimer.claims.lookup` | `docs/affix-rules.md` | A match is not a meaning of the word in the manuscript. |
+| `disclaimer.claims.lookup` | `docs/affix-rules.md` | Every rule is a convention: no reader of Lontara reviewed it. |
 | `disclaimer.markers.proven` | `.kiro/steering/product.md` | Proven: a fact the code checks itself. |
 | `disclaimer.markers.flagged` | `.kiro/steering/product.md` | Flagged: supported by something that has not been audited, or depends on a mapping that is not validated. |
 | `disclaimer.markers.out_of_scope` | `.kiro/steering/product.md` | Out of scope: the method cannot say. |

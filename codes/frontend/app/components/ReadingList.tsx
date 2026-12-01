@@ -10,7 +10,13 @@ import { readingText, splitReadings } from "~/lib/reading";
  * always said, outside the button, because a cut must never be silent. Used by the word card and by the menu of the
  * manuscript page, so that both show the same thing.
  */
-export function ReadingList({ word, initiallyOpen = false }: { word: DecodeWord; initiallyOpen?: boolean }) {
+export function ReadingList({
+  word,
+  initiallyOpen = false,
+}: {
+  word: Pick<DecodeWord, "candidates" | "entries" | "truncated" | "total_candidates">;
+  initiallyOpen?: boolean;
+}) {
   const t = useT();
   const [open, setOpen] = useState(initiallyOpen);
   const listId = useId();

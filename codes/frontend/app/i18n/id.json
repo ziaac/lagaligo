@@ -325,5 +325,17 @@
   "disclaimer.claims.verses": "Teks Bugis dan terjemahan Indonesia bait berasal dari edisi La Galigo menurut naskah NBG 188, jilid 1, ed. 2 (Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017), dipakai dengan lisensi CC BY-NC 4.0 sebagaimana dinyatakan oxis.org. Teks ditampilkan apa adanya. Terjemahan per bait, bukan per kata, dan tidak dibandingkan dengan ejaan Matthes atau dengan bacaan aplikasi ini. Lisensi MIT proyek ini hanya mencakup kode.",
   "verse.line": "Baris {n}:",
   "read.note": "Halaman ini menunjukkan bagaimana teks Lontara dapat dibaca. Halaman ini tidak menerjemahkan kalimat.",
-  "read.note.tip": "Lontara tidak menulis setiap bunyi, sehingga satu teks punya beberapa bacaan. Setiap bacaan disertai buktinya. Arti sebuah kata hanya muncul bila ada entri leksikon yang mendukung bacaan itu. Leksikonnya kamus Belanda Matthes (1874), dibaca oleh model dan belum diaudit manusia, jadi arti yang tampil adalah arti kata, tidak pernah arti kalimat."
+  "read.note.tip": "Lontara tidak menulis setiap bunyi, sehingga satu teks punya beberapa bacaan. Setiap bacaan disertai buktinya. Arti sebuah kata hanya muncul bila ada entri leksikon yang mendukung bacaan itu. Leksikonnya kamus Belanda Matthes (1874), dibaca oleh model dan belum diaudit manusia, jadi arti yang tampil adalah arti kata, tidak pernah arti kalimat.",
+  "lookup.title": "Arti di kamus",
+  "lookup.level.matthes": "Ditemukan dengan ejaan kamus.",
+  "lookup.level.matthes_folded": "Ditemukan dengan ejaan kamus, tanda diabaikan.",
+  "lookup.level.modern": "Ditemukan dengan ejaan modern, q diabaikan.",
+  "lookup.level.modern_loose": "Ditemukan dengan ejaan modern, q diabaikan dan e dengan é dianggap sama.",
+  "lookup.none": "Tidak ada entri kamus untuk ejaan ini.",
+  "lookup.unavailable": "Kamus tidak dapat dibaca, jadi arti tidak ditampilkan.",
+  "split.title": "Ditemukan lewat kata dasar",
+  "split.convention": "konvensi",
+  "split.tip": "Kata ini dipecah dengan aturan menjadi kata dasar dan imbuhan. Tabel imbuhan adalah konvensi yang belum ditinjau pembaca Lontara, dan arti yang tampil adalah arti kata dasarnya. Kata dasar punya bukti kamus, yang dibaca oleh model dan belum diaudit manusia.",
+  "split.hidden": "{n} cara memecah kata ini lagi tidak ditampilkan.",
+  "disclaimer.claims.lookup": "Kata Latin yang diketik dicari di leksikon menurut ejaannya, lalu menurut ejaan modern dengan q diabaikan. Bila kata utuh tidak punya entri, kata itu dipecah dengan tabel imbuhan dan kata dasarnya dicari. Setiap aturan adalah konvensi: belum ada pembaca Lontara yang meninjaunya. Dari 218 kata halaman demo, diketik seperti ejaan edisi, 101 kata punya entri sebagai kata utuh, 42 hanya lewat kata dasar, dan 75 tidak punya. 51 kata memuat q, dan 32 di antaranya ditemukan hanya karena q diabaikan. Kecocokan bukan arti kata itu di naskah. Rincian: docs/affix-rules.md."
 }

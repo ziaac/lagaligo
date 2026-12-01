@@ -46,6 +46,38 @@ export interface EncodeAlternative {
   share: number;
 }
 
+/** How a typed Latin spelling was matched to the dictionary. The first level that finds something wins. */
+export type MatchLevel = "matthes" | "matthes_folded" | "modern" | "modern_loose";
+
+/** One piece of a cut word: a prefix or a tail (suffix or clitic) and every rule that has this form. */
+export interface AffixPiece {
+  position: "prefix" | "tail";
+  form: string;
+  rules: { rule_id: string; kind: "prefix" | "suffix" | "clitic"; meaning_en: string; meaning_id: string; source: string; status: string }[];
+}
+
+export interface LookupSplit {
+  pieces: AffixPiece[];
+  stem: string;
+  /** True when the vowel that the prefix took was put back in front of the stem (ma + anre is written manre). */
+  carrier: boolean;
+  level: MatchLevel;
+  candidates: Candidate[];
+  tier: Tier;
+}
+
+/** What a typed Latin word means: the entries of the whole word, or the splits with a stem that has entries. */
+export interface Lookup {
+  status: "ok" | "unavailable";
+  level?: MatchLevel | null;
+  candidates?: Candidate[];
+  truncated?: boolean;
+  splits_status?: "ok" | "not_needed" | "capped";
+  splits?: LookupSplit[];
+  splits_total?: number;
+  entries?: Record<string, EntryInfo>;
+}
+
 export interface EncodeWord {
   input: string;
   tier: Tier;
@@ -54,6 +86,7 @@ export interface EncodeWord {
   omitted: Omitted[];
   alternatives: EncodeAlternative[];
   reason: Reason | null;
+  lookup?: Lookup;
 }
 
 export interface Evidence {

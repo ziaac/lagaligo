@@ -5,9 +5,13 @@ import { ModeSwitch } from "~/components/ModeSwitch";
 import { useT } from "~/i18n/context";
 import { MAX_CHARS, MAX_WORDS, type Mode, type Query, suggestedMode } from "~/lib/reader";
 
-/** Real words of the lexicon, written with escapes so that no file encoding can change them. */
+/**
+ * Examples. Latin: words as people type them today (the modern spelling), each with a meaning in the lexicon (a test checks
+ * this against the lexicon). The Matthes spelling shows small in the result, not here. Lontara: real words of the lexicon,
+ * written with escapes so that no file encoding can change them.
+ */
 export const EXAMPLES: Record<Mode, string[]> = {
-  latin: ["l\u00ea\u00f1ro\u00f1g", "b\u00f4ene", "w\u00e5rroe\u00f1g", "g\u00e2m\u0303p\u00e5"],
+  latin: ["manre", "meloka manre", "mata", "lalo"],
   lontara: ["\u1a12\u1a19\u1a0b\u1a1a", "\u1a05\u1a18\u1a0a\u1a19", "\u1a13\u1a1b\u1a11\u1a18", "\u1a01\u1a07\u1a1b"],
 };
 

@@ -325,5 +325,17 @@
   "disclaimer.claims.verses": "The Bugis text and the Indonesian translation of the verses come from the edition La Galigo menurut naskah NBG 188, jilid 1, ed. 2 (Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017), used under CC BY-NC 4.0 as stated by oxis.org. They are shown as printed. The translation is by verse, not by word, and is not compared with the Matthes spelling or with the readings of this app. The MIT licence of this project covers code only.",
   "verse.line": "Line {n}:",
   "read.note": "This page shows how a Lontara text can be read. It does not translate sentences.",
-  "read.note.tip": "Lontara does not write every sound, so one text has several readings. Each reading comes with its evidence. The meaning of a word appears only when a lexicon entry supports that reading. The lexicon is the Dutch dictionary of Matthes (1874), read by models and not audited by a person, so a meaning is the meaning of a word, never of a sentence."
+  "read.note.tip": "Lontara does not write every sound, so one text has several readings. Each reading comes with its evidence. The meaning of a word appears only when a lexicon entry supports that reading. The lexicon is the Dutch dictionary of Matthes (1874), read by models and not audited by a person, so a meaning is the meaning of a word, never of a sentence.",
+  "lookup.title": "Meaning in the lexicon",
+  "lookup.level.matthes": "Found with the spelling of the dictionary.",
+  "lookup.level.matthes_folded": "Found with the spelling of the dictionary, marks ignored.",
+  "lookup.level.modern": "Found with the modern spelling, q ignored.",
+  "lookup.level.modern_loose": "Found with the modern spelling, q ignored and e and é taken as the same.",
+  "lookup.none": "No lexicon entry was found for this spelling.",
+  "lookup.unavailable": "The lexicon could not be read, so no meaning is shown.",
+  "split.title": "Found through the stem",
+  "split.convention": "convention",
+  "split.tip": "This word was cut by rule into a stem and affixes. The table of affixes is a convention that no reader of Lontara has reviewed, and the meaning shown is the meaning of the stem. The stem has lexicon evidence, which was read by models and not audited by a person.",
+  "split.hidden": "{n} more ways to cut this word are not shown.",
+  "disclaimer.claims.lookup": "A Latin word that a person types is looked up in the lexicon by its spelling, then by the modern spelling with q ignored. When the whole word has no entry, it is cut by a table of affixes and the stem is looked up. Every rule is a convention: no reader of Lontara reviewed it. On the 218 words of the demo page, typed as the edition spells them, 101 words had an entry as a whole word, 42 only through a stem, and 75 had none. 51 words have a q, and 32 of them were found only because the q is ignored. A match is not a meaning of the word in the manuscript. Details: docs/affix-rules.md."
 }

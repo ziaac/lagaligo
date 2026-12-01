@@ -107,6 +107,15 @@ a { color: var(--accent); }
 .verse-bugis { overflow-wrap: anywhere; }
 .verse-id { overflow-wrap: anywhere; }
 .verse-line { margin: 0; overflow-wrap: anywhere; }
+.lookup { gap: 0.5rem; }
+.lookup-note { margin: 0; }
+.split-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.split { display: grid; gap: 0.3rem; padding-top: 0.6rem; border-top: 1px solid var(--hairline); }
+.split:first-child { border-top: 0; padding-top: 0; }
+.split p { margin: 0; }
+.split-head { display: flex; align-items: center; gap: 0.4rem; }
+.split-cut { overflow-wrap: anywhere; }
+.split-stem { font-size: 1.2rem; }
 .line-match p { margin: 0; }
 .reader-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .line-match-title { font-weight: 600; }

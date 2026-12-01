@@ -17,10 +17,11 @@ Order of the owner: the verses first, then the Reader (rename, edition translati
   - **Gate: report with screenshots.**
 
 - [ ] 2. The Reader: name, route, honesty, translation of the line (Requirements 1 and 7)
-  - [ ] 2.1 "Before" screenshots of the Reader from production for the example line (tag `lp-before`). _8.2_
-  - [ ] 2.2 Rename route, files, keys and texts; redirect with the query; `readerHref`; i18n test for the old names; search the repository for the old name and list what changed. _1.1 to 1.3, 1.6_
-  - [ ] 2.3 The visible note of what the Reader does and does not do, in both languages. Main result order: reading with the modern spelling first. _1.4, 1.5_
-  - [ ] 2.4 The line match box shows the verses of the line with `VerseBox` and the link. Tests: a whole line matches and shows the verses, a part of a line does not, Latin mode, a verse on two lines. _7_
+  - [x] 2.1 "Before" screenshots of the Reader from production for the example line (tag `lp-before`). _8.2_
+  - [x] 2.2 Rename route, files, keys and texts; redirect with the query; `readerHref`; i18n test for the old names; search the repository for the old name and list what changed. _1.1 to 1.3, 1.6_
+  - [x] 2.3 The visible note of what the Reader does and does not do, in both languages. Main result order: reading with the modern spelling first. _1.4, 1.5_
+  - [x] 2.4 The line match box shows the verses of the line with `VerseBox` and the link. Tests: a whole line matches and shows the verses, a part of a line does not, Latin mode, a verse on two lines. _7_
+  - [x] 2.6 Meaning of a typed Latin word (Requirement 9): the four levels, the Latin cut with the carried vowel, the lookup in the API, the display, the modern examples, `docs/affix-rules.md`, the Disclaimer claim. The Latin side of 3.1 to 3.3 is done by this task; the Lontara side stays in task 3. _9, 5_
   - [ ] 2.5 All tests, browser checks, screenshots, push, deploy proof. _8_
 
 - [ ] 3. Prefix, suffix and clitic finder (Requirement 5)
