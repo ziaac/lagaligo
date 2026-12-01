@@ -164,6 +164,12 @@ fn is_plain(c: char) -> bool {
     matches!(c, 'b' | 'd' | 'f' | 'g' | 'h' | 'k' | 'l' | 'm' | 'n' | 'p' | 'r' | 's' | 't' | 'u' | 'w' | 'y')
 }
 
+/// The loose spelling of a word, for matching: lower case, marks removed (â is a, ñ is n, é is e), q removed. Matthes
+/// does not mark the glottal stop, and Lontara does not tell e from é, so neither counts when a word is looked up.
+pub fn loose_key(text: &str) -> String {
+    text.nfd().filter(|c| !unicode_normalization::char::is_combining_mark(*c)).collect::<String>().to_lowercase().chars().filter(|&c| c != 'q').collect()
+}
+
 /// Converts with the embedded table.
 pub fn to_modern(latin: &str) -> Result<Modern, ModernError> {
     ModernTable::embedded().to_modern(latin)

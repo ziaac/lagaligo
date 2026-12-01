@@ -188,7 +188,7 @@ pub fn modern_spelling(latin: &str) -> Option<String> {
     }
 }
 
-fn candidate_json(candidate: &Candidate, rows: &HashMap<(String, i32), ReadingRow>) -> Value {
+pub(crate) fn candidate_json(candidate: &Candidate, rows: &HashMap<(String, i32), ReadingRow>) -> Value {
     let evidence: Vec<Value> = candidate
         .evidence
         .iter()
@@ -349,7 +349,7 @@ fn evidence_readings(rows: &[ReadingRow]) -> (Vec<EvidenceReading>, usize) {
 
 // ------------------------------------------------------------------ handlers
 
-pub async fn encode_handler(request: Request) -> Response {
+pub async fn encode_handler(State(state): State<AppState>, request: Request) -> Response {
     let body: EncodeRequest = match read_json(request).await {
         Ok(body) => body,
         Err(code) => return error_response(code),
@@ -361,7 +361,23 @@ pub async fn encode_handler(request: Request) -> Response {
     if let Err(code) = check_word_count(words.len()) {
         return error_response(code);
     }
-    let results: Vec<Value> = words.iter().map(|w| encode_json(&encode(w))).collect();
+    // What the words mean: the lexicon entries of the typed spelling, or of a stem and its affixes. A failure to read the
+    // lexicon is said in the answer and logged, and the encoding is still given.
+    let index = state.latin_index.get_or_try_init(|| crate::latin_lookup::LatinIndex::load(&state.pool)).await;
+    if let Err(error) = &index {
+        tracing::error!(error = %error, "the Latin index of the lexicon could not be built");
+    }
+    let results: Vec<Value> = words
+        .iter()
+        .map(|w| {
+            let mut value = encode_json(&encode(w));
+            value["lookup"] = match &index {
+                Ok(index) => crate::latin_lookup::lookup_json(index, w),
+                Err(_) => json!({ "status": "unavailable" }),
+            };
+            value
+        })
+        .collect();
     Json(json!({ "words": results })).into_response()
 }
 

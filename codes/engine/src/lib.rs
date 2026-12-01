@@ -12,6 +12,7 @@ pub mod evidence;
 pub mod letters;
 pub mod lexicon;
 pub mod lontara;
+pub mod lookup;
 pub mod mapping;
 pub mod modern;
 mod segment;
@@ -29,7 +30,11 @@ pub use evidence::{
 pub use lexicon::{DerivedReading, MAX_OUTCOMES, derive_reading};
 pub use lontara::{LontaraSyllable, MAX_SYLLABLES, parse_word, split_words};
 pub use mapping::{MappingTable, Position, RuleStatus};
-pub use modern::{Modern, ModernError, ModernRule, ModernStep, ModernTable, to_modern};
+pub use modern::{Modern, ModernError, ModernRule, ModernStep, ModernTable, loose_key, to_modern};
+pub use lookup::{
+    AffixError, AffixKind, AffixRule, AffixSettings, AffixTable, Find, Found, MatchLevel, Piece, Proposal, ReadingKeys, Split,
+    SplitsStatus, WordKeys, WordLookup, find_word, lookup_keys, lookup_word, propose_splits, reading_keys, vowel_groups, word_keys,
+};
 pub use types::{
     Alternative, AlternativeSource, EncodeResult, Omitted, OmittedKind, OutOfScopeReason, SymbolKind, SyllableOut, Tier,
 };

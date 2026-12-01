@@ -318,3 +318,107 @@ async fn an_unknown_route_and_a_wrong_method_are_not_answered_with_data() {
     assert_eq!(status, 404);
     db.cleanup().await;
 }
+// ---------------------------------------------------------------- what a typed Latin word means
+async fn lookup_of(addr: &str, text: &str) -> Value {
+    let (status, body) = post_json(addr, "/api/encode", &json!({ "text": text })).await;
+    assert_eq!(status, 200);
+    word(&body)["lookup"].clone()
+}
+
+#[tokio::test]
+async fn a_typed_matthes_spelling_finds_its_entry_as_it_stands_and_the_encoding_is_still_given() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    let (_, body) = post_json(&addr, "/api/encode", &json!({ "text": "l\u{ea}\u{f1}ro\u{f1}g" })).await;
+    assert_eq!(word(&body)["lontara"], LENRONG);
+    let lookup = &word(&body)["lookup"];
+    assert_eq!(lookup["status"], "ok");
+    assert_eq!(lookup["level"], "matthes");
+    let first = &lookup["candidates"][0];
+    assert_eq!(first["evidence"][0]["entry_id"], "kb_0002_L_001");
+    assert_eq!(first["tier"], "flagged", "a lexicon finding is always flagged");
+    assert_eq!(first["modern"], "l\u{e9}nrong", "the modern spelling of the dictionary reading, next to the Matthes spelling");
+    assert_eq!(lookup["entries"]["kb_0002_L_001"]["headword_nl"], "Aal");
+    assert_eq!(lookup["entries"]["kb_0002_L_001"]["printed_page"], 914);
+    assert_eq!(lookup["splits_status"], "not_needed");
+    db.cleanup().await;
+}
+
+#[tokio::test]
+async fn the_modern_spelling_with_a_q_or_a_plain_e_finds_the_entry_and_the_level_says_how() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    // bôene is bune in the modern spelling (the table writes the sign e as e with an acute: buné). q does not count.
+    for (typed, levels) in [("bunéq", ["modern"]), ("buneq", ["modern_loose"]), ("bune", ["modern_loose"])] {
+        let lookup = lookup_of(&addr, typed).await;
+        assert_eq!(lookup["candidates"][0]["evidence"][0]["entry_id"], "kb_0002_L_002", "{typed}");
+        assert!(levels.contains(&lookup["level"].as_str().unwrap()), "{typed}: {}", lookup["level"]);
+    }
+    // A spelling of Matthes with other marks is found through the folded form.
+    let lookup = lookup_of(&addr, "boene").await;
+    assert!(["matthes_folded", "matthes"].contains(&lookup["level"].as_str().unwrap()), "{}", lookup["level"]);
+    db.cleanup().await;
+}
+
+#[tokio::test]
+async fn a_word_without_an_entry_is_cut_into_a_prefix_a_stem_and_clitics_with_flagged_meanings() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    // ma + bune: the stem bune is in the fixture (Aalbes), the word as a whole is not.
+    let lookup = lookup_of(&addr, "mabune").await;
+    assert!(lookup["level"].is_null());
+    assert!(lookup["candidates"].as_array().unwrap().is_empty());
+    assert_eq!(lookup["splits_status"], "ok");
+    let split = &lookup["splits"][0];
+    assert_eq!(split["stem"], "bune");
+    assert_eq!(split["carrier"], false);
+    assert_eq!(split["tier"], "flagged");
+    assert_eq!(split["pieces"][0]["position"], "prefix");
+    assert_eq!(split["pieces"][0]["form"], "ma");
+    assert_eq!(split["pieces"][0]["rules"][0]["status"], "flagged");
+    assert_eq!(split["pieces"][0]["rules"][0]["source"], "convention");
+    assert!(split["pieces"][0]["rules"][0]["meaning_id"].as_str().unwrap().len() > 3);
+    assert_eq!(split["candidates"][0]["evidence"][0]["entry_id"], "kb_0002_L_002");
+    assert_eq!(lookup["entries"]["kb_0002_L_002"]["headword_nl"], "Aalbes");
+    // a clitic after the stem
+    let lookup = lookup_of(&addr, "bunena").await;
+    let pieces: Vec<String> = lookup["splits"][0]["pieces"].as_array().unwrap().iter().map(|p| p["form"].as_str().unwrap().to_string()).collect();
+    assert_eq!(pieces, ["na"]);
+    assert_eq!(lookup["splits"][0]["pieces"][0]["position"], "tail");
+    db.cleanup().await;
+}
+
+#[tokio::test]
+async fn a_word_that_is_found_as_it_is_is_not_split() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    let lookup = lookup_of(&addr, "bune").await;
+    assert!(lookup["splits"].as_array().unwrap().is_empty());
+    assert_eq!(lookup["splits_status"], "not_needed");
+    db.cleanup().await;
+}
+
+#[tokio::test]
+async fn an_unknown_word_says_that_nothing_was_found_and_never_makes_up_a_meaning() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    let lookup = lookup_of(&addr, "zzzz").await;
+    assert_eq!(lookup["status"], "ok");
+    assert!(lookup["level"].is_null());
+    assert!(lookup["candidates"].as_array().unwrap().is_empty());
+    assert!(lookup["splits"].as_array().unwrap().is_empty());
+    assert_eq!(lookup["entries"], json!({}));
+    db.cleanup().await;
+}
+
+#[tokio::test]
+async fn the_encoding_is_still_given_when_the_lexicon_cannot_be_read() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    sqlx::query("ALTER TABLE lexicon_readings RENAME TO lexicon_readings_gone").execute(&db.pool).await.unwrap();
+    let (status, body) = post_json(&addr, "/api/encode", &json!({ "text": "l\u{ea}\u{f1}ro\u{f1}g" })).await;
+    assert_eq!(status, 200);
+    assert_eq!(word(&body)["lontara"], LENRONG);
+    assert_eq!(word(&body)["lookup"]["status"], "unavailable");
+    db.cleanup().await;
+}

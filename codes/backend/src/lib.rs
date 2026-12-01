@@ -3,6 +3,7 @@
 pub mod api;
 pub mod feedback;
 pub mod import;
+pub mod latin_lookup;
 pub mod lexicon;
 pub mod manuscript;
 pub mod marker;
@@ -31,6 +32,8 @@ pub struct AppState {
     /// Read the client address from the header the frontend proxy sets. Only safe when the backend is reachable
     /// from the proxy alone.
     pub trust_client_addr: bool,
+    /// The Latin index of the lexicon, built from the database on the first lookup (after the import).
+    pub latin_index: Arc<tokio::sync::OnceCell<latin_lookup::LatinIndex>>,
 }
 
 impl AppState {
@@ -42,6 +45,7 @@ impl AppState {
             manuscript: Arc::new(manuscript::LoadResult::Absent { reason: "not loaded".to_string() }),
             feedback_key: feedback::HashKey::random(),
             trust_client_addr: false,
+            latin_index: Arc::new(tokio::sync::OnceCell::new()),
         }
     }
 

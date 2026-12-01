@@ -17,7 +17,7 @@ path = "src/main.rs"
 [dependencies]
 lagaligo-engine = { path = "../engine" }
 axum = "=0.8.9"
-tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "net", "signal", "time", "io-util"] }
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "net", "signal", "time", "io-util", "sync"] }
 # Runtime queries only. The query! and query_as! macros are banned (they need a database at build time).
 sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "postgres", "migrate", "macros"] }
 serde = { version = "=1.0.229", features = ["derive"] }
