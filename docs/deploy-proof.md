@@ -73,3 +73,9 @@ Feedback on production (release check 10.4):
 
 - Forged header test at 01:49 UTC: 7 invalid requests (`{}` body, nothing stored), each with another forged first `X-Forwarded-For` entry (198.51.100.11 to .17) and another forged `x-client-addr` (203.0.113.51 to .57). Requests 1 to 5 got 400 `invalid_json`, requests 6 and 7 got 429 `rate_limited` with `retry_after_seconds` 3599. That is the budget of 5 per hour of one address. If a forged value had been used as the key, every request would have had its own key and none would have been limited. The forged values were ignored.
 - Box of line l02 on production: `GET /api/manuscript/pages/nbg188-part1-p001/text` gives `box` [242, 521, 1991, 175] for `l02`, so the box starts at x0 = 242 (page width 2717 px). Lines l01 to l06 start at x0 = 617, 242, 220, 180, 225, 217.
+
+## Verses of the edition on production (learning-path task 1.7), build `f975c68`
+
+- Backend: `/api/health` gives `build_id` `f975c68`. `GET /api/manuscript/pages/nbg188-part1-p001/verses` gives 43 verses with the title on line 1. `GET /api/manuscript` cites the edition with "pp. 62-65".
+- Frontend: the served bundle `i18n-B5AKf3sp.js` contains "Indonesian translation (2017 edition)" and "Terjemahan Indonesia (edisi 2017)".
+- Real-browser checks against production, all with 0 problems: `ui-check`, `viewer-check`, `check-menus` (218 menus, 212 with readings, 6 out of scope), `privacy-check`, `shoot` (the feedback submit part is off unless `SUBMIT_FEEDBACK=1`), and `verse-shots` (whole line 1 and 3, one word, EN and ID, 1100 and 390 px).

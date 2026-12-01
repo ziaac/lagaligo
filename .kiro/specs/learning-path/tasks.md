@@ -13,7 +13,7 @@ Order of the owner: the verses first, then the Reader (rename, edition translati
   - [x] 1.4 `lib/verses.ts` with tests (one line, two lines with notes, title, no verse). _6.3, 6.5_
   - [x] 1.5 `VerseBox` and its use in the menu of the manuscript page, keys in EN and ID, the label in both languages without machine translation, the (i). Render tests in both languages. _6.3, 6.4, 6.6_
   - [x] 1.6 Disclaimer: claim key `disclaimer.claims.verses`, citation and licence, rows in `docs/disclaimer-sources.md`, `check-disclaimer-sources.ps1` and the number check. _6.7_
-  - [ ] 1.7 Browser checks (`viewer-check`, `check-menus`) with the verses, screenshots EN and ID at 1100 and 390 px, all tests, push, deploy proof (a new value in the health or API output and a new string in the bundle), the checks on production. _8.2, 8.3_
+  - [x] 1.7 Browser checks (`viewer-check`, `check-menus`) with the verses, screenshots EN and ID at 1100 and 390 px, all tests, push, deploy proof (a new value in the health or API output and a new string in the bundle), the checks on production. _8.2, 8.3_
   - **Gate: report with screenshots.**
 
 - [ ] 2. The Reader: name, route, honesty, translation of the line (Requirements 1 and 7)
