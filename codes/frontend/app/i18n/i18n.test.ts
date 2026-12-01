@@ -67,7 +67,7 @@ describe("resolveLanguage", () => {
 
 describe("switchPath", () => {
   it("swaps the language prefix and keeps the query", () => {
-    expect(switchPath("/en/translate", "?text=abc", "id")).toBe("/id/translate?text=abc");
+    expect(switchPath("/en/read", "?text=abc", "id")).toBe("/id/read?text=abc");
   });
   it("works on the language home", () => {
     expect(switchPath("/id", "", "en")).toBe("/en");

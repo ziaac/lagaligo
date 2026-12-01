@@ -22,7 +22,7 @@ import {
   parseSelection,
   selectionFeedbackHref,
   selectionParam,
-  translatorHref,
+  readerHref,
   wholeLine,
   type MarkerReason,
   type ViewerPage,
@@ -160,13 +160,13 @@ describe("links of the menu", () => {
     expect(decodeTexts([page.lines[1].words[1], page.lines[1].words[2]])).toEqual([]);
   });
 
-  it("open the translator in Lontara mode in the same language", () => {
-    const href = translatorHref("id", wholeLine(page.lines[1]).words)!;
+  it("open the Lontara reader in Lontara mode in the same language", () => {
+    const href = readerHref("id", wholeLine(page.lines[1]).words)!;
     const url = new URL(href, "http://x");
-    expect(url.pathname).toBe("/id/translate");
+    expect(url.pathname).toBe("/id/read");
     expect(url.searchParams.get("mode")).toBe("lontara");
     expect(url.searchParams.get("text")).toBe("\u1a00a1 JOINED");
-    expect(translatorHref("en", [page.lines[1].words[1]])).toBeUndefined();
+    expect(readerHref("en", [page.lines[1].words[1]])).toBeUndefined();
   });
 
   it("open the Feedback page with the ids, and the report action with the kind line_reading", () => {

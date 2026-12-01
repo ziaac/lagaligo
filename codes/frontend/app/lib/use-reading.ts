@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { type ApiErrorCode, ApiError, type DecodeWord, type EncodeWord, decodeText, encodeText } from "./api";
-import type { Query } from "./translate";
+import type { Query } from "./reader";
 
-export type TranslationState =
+export type ReadingState =
   | { kind: "idle" }
   | { kind: "loading" }
   | { kind: "encoded"; words: EncodeWord[] }
@@ -13,8 +13,8 @@ export type TranslationState =
  * Asks the backend for the reading of the text in the URL. A new query cancels the one before. The state is
  * `loading` while the answer is on its way, so that the page can show a skeleton of the result.
  */
-export function useTranslation(query: Query): TranslationState {
-  const [state, setState] = useState<TranslationState>({ kind: "idle" });
+export function useReading(query: Query): ReadingState {
+  const [state, setState] = useState<ReadingState>({ kind: "idle" });
   const { mode, text } = query;
 
   useEffect(() => {

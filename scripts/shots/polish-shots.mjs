@@ -1,5 +1,5 @@
 // Screenshots for the before and after comparison of the ui-polish spec. TAG (before or after) goes into the file
-// names. Pages: home, translator decode (the first Lontara example) and encode, both languages, 1100 and 390 px.
+// names. Pages: home, reader decode (the first Lontara example) and encode, both languages, 1100 and 390 px.
 // Run inside the Playwright image (polish-shots.ps1). Nothing is stored.
 import { chromium } from "playwright";
 
@@ -15,11 +15,11 @@ const line1 = (await textRes.json()).page.lines[0].words.map((w) => w.lontara).j
 // The example of the owner for revision 2: the opening line, five words.
 const LINE = encodeURIComponent(line1);
 const pages = [
-  { name: "decode-line", path: `/translate?mode=lontara&text=${LINE}`, wait: ".result-card" },
+  { name: "decode-line", path: `/read?mode=lontara&text=${LINE}`, wait: ".result-card" },
   { name: "home", path: "", wait: "main" },
-  { name: "decode", path: `/translate?mode=lontara&text=${DECODE}`, wait: ".reading-list" },
-  { name: "decode-user", path: `/translate?mode=lontara&text=${USER}`, wait: ".result-card" },
-  { name: "encode", path: `/translate?mode=latin&text=${ENCODE}`, wait: ".result-card" },
+  { name: "decode", path: `/read?mode=lontara&text=${DECODE}`, wait: ".reading-list" },
+  { name: "decode-user", path: `/read?mode=lontara&text=${USER}`, wait: ".result-card" },
+  { name: "encode", path: `/read?mode=latin&text=${ENCODE}`, wait: ".result-card" },
 ];
 const browser = await chromium.launch();
 for (const width of [1100, 390]) {

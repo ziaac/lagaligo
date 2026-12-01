@@ -1,4 +1,4 @@
-/** The state of the translator page lives in the URL: ?mode=latin|lontara&text=... so that a link can be shared. */
+/** The state of the Lontara reader page lives in the URL: ?mode=latin|lontara&text=... so that a link can be shared. */
 
 export type Mode = "latin" | "lontara";
 

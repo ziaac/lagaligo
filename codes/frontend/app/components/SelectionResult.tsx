@@ -6,12 +6,12 @@ import { ReadingList } from "~/components/ReadingList";
 import { SkeletonRows } from "~/components/Skeleton";
 import { useLang, useT } from "~/i18n/context";
 import { ApiError, decodeText, type DecodeWord } from "~/lib/api";
-import { decodeTexts, translatorHref, type ViewerWord } from "~/lib/viewer";
+import { decodeTexts, readerHref, type ViewerWord } from "~/lib/viewer";
 
 
 type State = { kind: "loading" } | { kind: "ok"; words: DecodeWord[] } | { kind: "error"; code: string };
 
-/** Reads the Engine answer for the words of a selection, with the same endpoint as the translator. */
+/** Reads the Engine answer for the words of a selection, with the same endpoint as the Lontara reader. */
 export function useSelectionDecode(words: ViewerWord[]): { state: State; retry: () => void } {
   const texts = decodeTexts(words);
   const key = texts.join(" ");
@@ -36,7 +36,7 @@ export function useSelectionDecode(words: ViewerWord[]): { state: State; retry: 
   return { state, retry: () => setAttempt((n) => n + 1) };
 }
 
-/** The Engine readings of one word of the selection, shown with the components of the translator. */
+/** The Engine readings of one word of the selection, shown with the components of the Lontara reader. */
 export function WordResult({ word, decoded }: { word: ViewerWord; decoded: DecodeWord | undefined }) {
   const t = useT();
   const lang = useLang();
@@ -44,7 +44,7 @@ export function WordResult({ word, decoded }: { word: ViewerWord; decoded: Decod
   if (word.kind === "mark") return <p className="muted">{t("viewer.mark.no_reading")}</p>;
   if (!reading?.decoded_text) return <p className="notice notice-oos">{t("viewer.reason.not_transcribed")}</p>;
   if (!decoded) return <p className="notice notice-warn">{t("viewer.result.missing")}</p>;
-  const href = translatorHref(lang, [word]);
+  const href = readerHref(lang, [word]);
   return (
     <div className="word-result">
       {reading.joined_with ? (

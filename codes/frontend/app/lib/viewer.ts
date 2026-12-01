@@ -7,7 +7,7 @@ import type { Reason, Tier } from "./api";
 import { feedbackHref, type FeedbackKind } from "./feedback";
 import { MAX_CONTEXT_WORDS } from "./limits";
 import type { PageSource, TextSource, Transcription } from "./manuscript";
-import { buildQuery } from "./translate";
+import { buildQuery } from "./reader";
 
 export type MarkerReason = "engine" | "draft_text" | "edition_aligned" | "uncertain_word" | "not_transcribed";
 export const MARKER_REASONS: MarkerReason[] = ["engine", "draft_text", "edition_aligned", "uncertain_word", "not_transcribed"];
@@ -133,11 +133,11 @@ export function decodeTexts(words: ViewerWord[]): string[] {
   return texts;
 }
 
-/** The translator in Lontara mode with the texts of the selection, in the same language. */
-export function translatorHref(lang: Lang, words: ViewerWord[]): string | undefined {
+/** The Lontara reader in Lontara mode with the texts of the selection, in the same language. */
+export function readerHref(lang: Lang, words: ViewerWord[]): string | undefined {
   const texts = decodeTexts(words);
   if (texts.length === 0) return undefined;
-  return `/${lang}/translate?${buildQuery({ mode: "lontara", text: texts.join(" ") }).toString()}`;
+  return `/${lang}/read?${buildQuery({ mode: "lontara", text: texts.join(" ") }).toString()}`;
 }
 
 /** The Feedback page with the place of the selection. */

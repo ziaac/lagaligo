@@ -1,4 +1,4 @@
-// Takes screenshots of the translator for a visual check. Run inside the Playwright image (see scripts/shots/shoot.ps1).
+// Takes screenshots of the Lontara reader for a visual check. Run inside the Playwright image (see scripts/shots/shoot.ps1).
 // BASE is the address of the app as seen from the container.
 import fs from "node:fs";
 import { chromium } from "playwright";
@@ -32,10 +32,10 @@ function foreignMessages(pageLang, text) {
 let mixed = 0;
 const browser = await chromium.launch();
 const shots = [
-  { name: "en-decode", url: `/en/translate?mode=lontara&text=${encodeURIComponent(LONTARA_AAL)}`, wait: ".reading-list" },
-  { name: "id-decode", url: `/id/translate?mode=lontara&text=${encodeURIComponent(LONTARA_AAL)}`, wait: ".reading-list" },
-  { name: "en-encode", url: `/en/translate?mode=latin&text=${encodeURIComponent("l\u00ea\u00f1ro\u00f1g g\u00e2m\u0303p\u00e5 fa")}`, wait: ".result-card" },
-  { name: "id-fixed", url: `/id/translate?mode=lontara&text=${encodeURIComponent("\u1a00\u1a17\u1a08\u1a17 \u1a0b\u1a1a")}`, wait: ".result-card" },
+  { name: "en-decode", url: `/en/read?mode=lontara&text=${encodeURIComponent(LONTARA_AAL)}`, wait: ".reading-list" },
+  { name: "id-decode", url: `/id/read?mode=lontara&text=${encodeURIComponent(LONTARA_AAL)}`, wait: ".reading-list" },
+  { name: "en-encode", url: `/en/read?mode=latin&text=${encodeURIComponent("l\u00ea\u00f1ro\u00f1g g\u00e2m\u0303p\u00e5 fa")}`, wait: ".result-card" },
+  { name: "id-fixed", url: `/id/read?mode=lontara&text=${encodeURIComponent("\u1a00\u1a17\u1a08\u1a17 \u1a0b\u1a1a")}`, wait: ".result-card" },
   { name: "en-home", url: "/en", wait: ".home-actions" },
   { name: "id-home", url: "/id", wait: ".home-actions" },
   { name: "en-disclaimer", url: "/en/disclaimer", wait: ".doc-citation" },
@@ -72,10 +72,10 @@ for (const { name, url, wait } of shots) {
   await page.close();
 }
 
-// the tooltip: hover the first (i) on the translator page
+// the tooltip: hover the first (i) on the reader page
 {
   const page = await browser.newPage({ viewport: { width: 1100, height: 700 } });
-  await page.goto(`${BASE}/en/translate?mode=lontara&text=${encodeURIComponent(LONTARA_AAL)}`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/en/read?mode=lontara&text=${encodeURIComponent(LONTARA_AAL)}`, { waitUntil: "networkidle" });
   await page.waitForSelector(".reading-list");
   await page.locator(".tier-icon-button").first().hover();
   await page.screenshot({ path: `${OUT}/en-tooltip.png` });
@@ -89,7 +89,7 @@ for (const { name, url, wait } of shots) {
 // narrow screens: no page may scroll sideways at 390 px
 let overflows = 0;
 for (const { name, url, wait } of [
-  { name: "en-narrow", url: `/en/translate?mode=lontara&text=${encodeURIComponent(LONTARA_AAL)}`, wait: ".reading-list" },
+  { name: "en-narrow", url: `/en/read?mode=lontara&text=${encodeURIComponent(LONTARA_AAL)}`, wait: ".reading-list" },
   { name: "en-disclaimer-narrow", url: "/en/disclaimer", wait: ".doc-citation" },
   { name: "id-disclaimer-narrow", url: "/id/disclaimer", wait: ".doc-citation" },
   { name: "en-privacy-narrow", url: "/en/privacy", wait: ".doc-section" },

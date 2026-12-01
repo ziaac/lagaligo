@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="t d">
   <title id="t">La Galigo Reborn architecture</title>
-  <desc id="d">A browser calls the frontrouter service over HTTPS. The frontrouter serves the viewer, translator, disclaimer, privacy and feedback pages and forwards API calls, with the client address, to the backrust service on the internal network. The backrust service holds the pure Rust engine, decides the marker of every word in one function, reads the lexicon from the dbpg PostgreSQL database and writes feedback there. The lexicon file is imported into dbpg, and the demo page file and its image are validated at start.</desc>
+  <desc id="d">A browser calls the frontrouter service over HTTPS. The frontrouter serves the viewer, Lontara reader, disclaimer, privacy and feedback pages and forwards API calls, with the client address, to the backrust service on the internal network. The backrust service holds the pure Rust engine, decides the marker of every word in one function, reads the lexicon from the dbpg PostgreSQL database and writes feedback there. The lexicon file is imported into dbpg, and the demo page file and its image are validated at start.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#e0883b"/>
@@ -30,7 +30,7 @@
   <text class="title" x="377" y="162" text-anchor="middle">frontrouter</text>
   <text class="sub" x="377" y="184" text-anchor="middle">React Router, Node</text>
   <text class="sub" x="377" y="214" text-anchor="middle">manuscript viewer</text>
-  <text class="sub" x="377" y="232" text-anchor="middle">translator, disclaimer,</text>
+  <text class="sub" x="377" y="232" text-anchor="middle">Lontara reader, disclaimer,</text>
   <text class="sub" x="377" y="250" text-anchor="middle">privacy, reader feedback</text>
   <text class="sub" x="377" y="268" text-anchor="middle">English and Indonesian</text>
   <text class="sub" x="377" y="296" text-anchor="middle">forwards /api with the</text>

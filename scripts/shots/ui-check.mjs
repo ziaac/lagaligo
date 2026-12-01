@@ -1,5 +1,5 @@
 // Real-browser check of the ui-polish spec: the home page, the status dialog, the tier icon (hover, keyboard focus,
-// tap), no thick lines and no data note on the translator page, type styles, and no sideways scroll at 390 px.
+// tap), no thick lines and no data note on the reader page, type styles, and no sideways scroll at 390 px.
 // Run inside the Playwright image (ui-check.ps1). BASE is the address of the app. Nothing is stored.
 import fs from "node:fs";
 import { chromium, devices } from "playwright";
@@ -31,13 +31,13 @@ for (const [lang, t] of [["en", en], ["id", id]]) {
   check(!m.siteName && m.switch, `${lang}: no site name in the header of the home page, the language switch is there`);
   check(!m.facts, `${lang}: no status card on the home page`);
   const buttons = await page.locator(".home-actions a").allInnerTexts();
-  check(JSON.stringify(buttons) === JSON.stringify([t["home.translate"], t["home.learn"]]), `${lang}: the two buttons are "${buttons.join('" and "')}"`);
+  check(JSON.stringify(buttons) === JSON.stringify([t["home.reader"], t["home.learn"]]), `${lang}: the two buttons are "${buttons.join('" and "')}"`);
   await page.screenshot({ path: `${OUT}/ui-home-${lang}.png` });
   await page.close();
 }
 {
   const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
-  await page.goto(`${BASE}/en/translate`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/en/read`, { waitUntil: "networkidle" });
   check((await page.locator(".site-name").count()) === 1, "the header of another page keeps the site name");
   await page.close();
 }
@@ -45,7 +45,7 @@ for (const [lang, t] of [["en", en], ["id", id]]) {
 // 2. Status dialog: opens from the footer, Escape and the close button close it, the focus goes back.
 {
   const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
-  await page.goto(`${BASE}/en/translate`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/en/read`, { waitUntil: "networkidle" });
   const opener = page.getByRole("button", { name: en["nav.status"] });
   await opener.click();
   const dialog = page.locator("[role=dialog]");
@@ -82,7 +82,7 @@ for (const [lang, t] of [["en", en], ["id", id]]) {
 // 3. Tier icon: hover, keyboard focus and tap each show the meaning; the aria-label holds it.
 {
   const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
-  await page.goto(`${BASE}/en/translate?mode=lontara&text=${DECODE}`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/en/read?mode=lontara&text=${DECODE}`, { waitUntil: "networkidle" });
   await page.waitForSelector(".reading-list");
   const icon = page.locator(".result-head .tier-icon-button");
   const body = page.locator(".result-head .tier-icon-body");
@@ -105,7 +105,7 @@ for (const [lang, t] of [["en", en], ["id", id]]) {
 {
   const context = await browser.newContext({ ...devices["iPhone 13"], viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  await page.goto(`${BASE}/en/translate?mode=lontara&text=${DECODE}`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/en/read?mode=lontara&text=${DECODE}`, { waitUntil: "networkidle" });
   await page.waitForSelector(".reading-list");
   const icon = page.locator(".result-head .tier-icon-button");
   const body = page.locator(".result-head .tier-icon-body");
@@ -119,11 +119,11 @@ for (const [lang, t] of [["en", en], ["id", id]]) {
   await context.close();
 }
 
-// 4. The translator page: no thick line, no data note, type styles, no sideways scroll, (i) count.
+// 4. The reader page: no thick line, no data note, type styles, no sideways scroll, (i) count.
 for (const [lang, t] of [["en", en], ["id", id]]) {
   for (const width of [1100, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
-    await page.goto(`${BASE}/${lang}/translate?mode=lontara&text=${DECODE}`, { waitUntil: "networkidle" });
+    await page.goto(`${BASE}/${lang}/read?mode=lontara&text=${DECODE}`, { waitUntil: "networkidle" });
     await page.waitForSelector(".reading-list");
     const m = await page.evaluate(() => {
       const thick = [];
@@ -159,7 +159,7 @@ for (const [lang, t] of [["en", en], ["id", id]]) {
         lontara: one(".result-head .lontara")?.fontSize,
       };
     });
-    check(m.thick.length === 0, `${lang} ${width}px: no border thicker than 1 px on the translator page${m.thick.length ? " (" + m.thick.slice(0, 4).join("; ") + ")" : ""}`);
+    check(m.thick.length === 0, `${lang} ${width}px: no border thicker than 1 px on the reader page${m.thick.length ? " (" + m.thick.slice(0, 4).join("; ") + ")" : ""}`);
     check(!m.toConfirm, `${lang} ${width}px: no "(to confirm)" on the page`);
     check(!m.overflow, `${lang} ${width}px: no sideways scroll`);
     check(m.tierNames === 0 && m.tierIcons === m.expectedIcons, `${lang} ${width}px: the tier is an icon (${m.tierIcons} icons, expected ${m.expectedIcons}: head, letters with a note, one per reading; ${m.tierNames} names)`);

@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import { InfoTip } from "~/components/InfoTip";
 import { ModeSwitch } from "~/components/ModeSwitch";
 import { useT } from "~/i18n/context";
-import { MAX_CHARS, MAX_WORDS, type Mode, type Query, suggestedMode } from "~/lib/translate";
+import { MAX_CHARS, MAX_WORDS, type Mode, type Query, suggestedMode } from "~/lib/reader";
 
 /** Real words of the lexicon, written with escapes so that no file encoding can change them. */
 export const EXAMPLES: Record<Mode, string[]> = {
@@ -12,10 +12,10 @@ export const EXAMPLES: Record<Mode, string[]> = {
 };
 
 /**
- * The input of the translator: the direction, the text, examples, and a hint when the text does not fit the
+ * The input of the Lontara reader: the direction, the text, examples, and a hint when the text does not fit the
  * direction. It does not run anything itself. It hands the query to the page, which puts it in the URL.
  */
-export function TranslatorForm({ query, onSubmit }: { query: Query; onSubmit: (query: Query) => void }) {
+export function ReaderForm({ query, onSubmit }: { query: Query; onSubmit: (query: Query) => void }) {
   const t = useT();
   const [mode, setMode] = useState<Mode>(query.mode);
   const [text, setText] = useState(query.text);
@@ -33,35 +33,35 @@ export function TranslatorForm({ query, onSubmit }: { query: Query; onSubmit: (q
   };
 
   return (
-    <form className="translator-form" onSubmit={submit}>
+    <form className="reader-form" onSubmit={submit}>
       <ModeSwitch mode={mode} onChange={setMode} />
-      <label className="field-label" htmlFor="translator-text">
-        {t("translate.input.label")} <InfoTip text={t("translate.input.tip", { words: MAX_WORDS, chars: MAX_CHARS })} />
+      <label className="field-label" htmlFor="reader-text">
+        {t("read.input.label")} <InfoTip text={t("read.input.tip", { words: MAX_WORDS, chars: MAX_CHARS })} />
       </label>
       <textarea
-        id="translator-text"
+        id="reader-text"
         className={mode === "lontara" ? "text-input lontara" : "text-input"}
         lang={mode === "lontara" ? "bug" : undefined}
         rows={3}
         value={text}
         spellCheck={false}
         autoComplete="off"
-        placeholder={t(mode === "lontara" ? "translate.input.placeholder.lontara" : "translate.input.placeholder.latin")}
+        placeholder={t(mode === "lontara" ? "read.input.placeholder.lontara" : "read.input.placeholder.latin")}
         onChange={(event) => setText(event.target.value)}
       />
       {hint ? (
         <p className="notice notice-warn" role="note">
-          {t(hint === "lontara" ? "translate.hint.use_lontara" : "translate.hint.use_latin")}{" "}
+          {t(hint === "lontara" ? "read.hint.use_lontara" : "read.hint.use_latin")}{" "}
           <button type="button" className="link-button" onClick={() => setMode(hint)}>
-            {t("translate.hint.switch")}
+            {t("read.hint.switch")}
           </button>
         </p>
       ) : null}
       <div className="form-row">
         <button type="submit" className="primary-button">
-          {t("translate.submit")}
+          {t("read.submit")}
         </button>
-        <span className="field-label">{t("translate.examples")}</span>
+        <span className="field-label">{t("read.examples")}</span>
         <ul className="example-list">
           {EXAMPLES[mode].map((example) => (
             <li key={example}>

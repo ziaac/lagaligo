@@ -10,7 +10,7 @@ import {
   extendSelection,
   isMark,
   selectionFeedbackHref,
-  translatorHref,
+  readerHref,
   wholeLine,
   type Selection,
   type ViewerPage,
@@ -46,7 +46,7 @@ export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
       : t("viewer.menu.title.words", { line: line.number, from: Math.min(...positions), to: Math.max(...positions) });
   const previous = extendSelection(selection, "previous");
   const next = extendSelection(selection, "next");
-  const translator = translatorHref(lang, words);
+  const reader = readerHref(lang, words);
 
   useEffect(() => {
     panel.current?.querySelector<HTMLElement>(".menu-close")?.focus();
@@ -158,7 +158,7 @@ export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
               {t("viewer.menu.whole_line")}
             </button>
           ) : null}
-          {translator ? <Link to={translator}>{t("viewer.menu.translator")}</Link> : null}
+          {reader ? <Link to={reader}>{t("viewer.menu.reader")}</Link> : null}
           <Link to={selectionFeedbackHref(lang, page, selection)}>{t("viewer.menu.feedback")}</Link>
           <Link to={selectionFeedbackHref(lang, page, selection, "line_reading")}>{t("viewer.menu.report")}</Link>
         </nav>

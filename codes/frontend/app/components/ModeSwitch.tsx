@@ -1,5 +1,5 @@
 import { useT } from "~/i18n/context";
-import type { Mode } from "~/lib/translate";
+import type { Mode } from "~/lib/reader";
 
 const MODES: Mode[] = ["latin", "lontara"];
 
@@ -7,7 +7,7 @@ const MODES: Mode[] = ["latin", "lontara"];
 export function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (mode: Mode) => void }) {
   const t = useT();
   return (
-    <div className="mode-switch" role="radiogroup" aria-label={t("translate.mode.label")}>
+    <div className="mode-switch" role="radiogroup" aria-label={t("read.mode.label")}>
       {MODES.map((m) => (
         <button
           key={m}
@@ -17,7 +17,7 @@ export function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (mode: Mo
           className={mode === m ? "mode-option is-current" : "mode-option"}
           onClick={() => onChange(m)}
         >
-          {t(`translate.mode.${m}`)}
+          {t(`read.mode.${m}`)}
         </button>
       ))}
     </div>

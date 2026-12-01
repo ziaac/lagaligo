@@ -4,7 +4,7 @@
  */
 import type { Lang } from "~/i18n";
 import { MAX_CONTEXT_WORDS } from "./limits";
-import type { Mode } from "./translate";
+import type { Mode } from "./reader";
 
 /** The stored text of a page as the text endpoint gives it (no Engine reading). */
 export type PageTextWord = { id: string; kind?: "word" | "mark"; lontara: string | null; edition_latin?: string; split?: "start" | "end" };

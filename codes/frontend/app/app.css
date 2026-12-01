@@ -50,7 +50,7 @@ a { color: var(--accent); }
 .link-button { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
 .text-input { display: block; width: 100%; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 0.4rem; padding: 0.7rem 0.85rem; font: 1.1rem system-ui, sans-serif; resize: vertical; }
 .text-input.lontara { font-size: 1.6rem; line-height: 1.6; }
-.translator-form { display: grid; gap: 0.75rem; background: var(--panel); border: 1px solid var(--hairline); border-radius: 0.5rem; padding: 1rem 1.25rem; }
+.reader-form { display: grid; gap: 0.75rem; background: var(--panel); border: 1px solid var(--hairline); border-radius: 0.5rem; padding: 1rem 1.25rem; }
 .form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .example-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; }
 .example-button { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 0.4rem; padding: 0.25rem 0.6rem; cursor: pointer; font-size: 1rem; }
@@ -108,6 +108,7 @@ a { color: var(--accent); }
 .verse-id { overflow-wrap: anywhere; }
 .verse-line { margin: 0; overflow-wrap: anywhere; }
 .line-match p { margin: 0; }
+.reader-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .line-match-title { font-weight: 600; }
 .syllable-table { width: 100%; border-collapse: collapse; }
 .syllable-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: 0.75rem; padding: 0.25rem 0.5rem; border-bottom: 1px solid var(--hairline); }
@@ -139,7 +140,7 @@ a { color: var(--accent); }
 .notice-oos { display: grid; gap: 0.25rem; }
 .notice-oos::before { background: var(--bad); }
 
-/* Type: one style per kind of text, used everywhere on the translator page. */
+/* Type: one style per kind of text, used everywhere on the Lontara reader page. */
 .t-lontara { font-family: "Noto Sans Buginese", "Noto Serif", serif; font-size: 2rem; line-height: 1.4; }
 .t-latin { font-weight: 650; overflow-wrap: anywhere; }
 .t-gloss { font-style: italic; }

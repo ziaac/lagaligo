@@ -6,7 +6,7 @@ import { TierIcon } from "~/components/TierIcon";
 import { useT } from "~/i18n/context";
 import type { EncodeWord } from "~/lib/api";
 import { inheritedTier } from "~/lib/reasons";
-import { percent } from "~/lib/translate";
+import { percent } from "~/lib/reader";
 
 /**
  * The result of writing one Latin word in Lontara: the Lontara and its level, the syllables with the rule behind
@@ -17,7 +17,7 @@ export function EncodeResultView({ word, index }: { word: EncodeWord; index: num
   return (
     <article className="result-card">
       <header className="result-head">
-        <span className="t-label">{t("translate.word.number", { n: index + 1 })}</span>
+        <span className="t-label">{t("read.word.number", { n: index + 1 })}</span>
         <span className="t-latin latin-large" lang="und">
           {word.input}
         </span>

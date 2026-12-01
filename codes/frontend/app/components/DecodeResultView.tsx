@@ -46,7 +46,7 @@ export function DecodeResultView({ word, index }: { word: DecodeWord; index: num
   return (
     <article className="result-card word-card">
       <header className="result-head">
-        <span className="t-label">{t("translate.word.number", { n: index + 1 })}</span>
+        <span className="t-label">{t("read.word.number", { n: index + 1 })}</span>
         <LontaraText text={word.input} large />
         <TierIcon tier={word.tier} />
       </header>

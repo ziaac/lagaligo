@@ -16,7 +16,7 @@ import {
   tierKey,
   tierTipKey,
 } from "./reasons";
-import { buildQuery, hasLontara, parseQuery, percent, suggestedMode } from "./translate";
+import { buildQuery, hasLontara, parseQuery, percent, suggestedMode } from "./reader";
 
 describe("pickGloss", () => {
   const both = { gloss_en: "eel", gloss_id: "belut", gloss_unsure: false };

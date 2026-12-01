@@ -153,14 +153,14 @@ describe("home page", () => {
       expect(html).toContain(`src="${LOGO_PATH}"`);
       expect(html).toContain(`alt="${t(lang, "home.logo.alt")}"`);
       expect(html).toContain(t(lang, "home.claim_source"));
-      expect(html).toContain(`href="/${lang}/translate"`);
+      expect(html).toContain(`href="/${lang}/read"`);
       expect(html).toContain(`href="/${lang}/manuscript"`);
-      expect(html).toContain(`>${t(lang, "home.translate")}<`);
+      expect(html).toContain(`>${t(lang, "home.reader")}<`);
       expect(html).toContain(`>${t(lang, "home.learn")}<`);
       expect(html).not.toContain("facts");
     }
-    expect(t("en", "home.translate")).toBe("Translate");
-    expect(t("id", "home.translate")).toBe("Terjemahan");
+    expect(t("en", "home.reader")).toBe("Lontara reader");
+    expect(t("id", "home.reader")).toBe("Pembaca Lontara");
     expect(t("en", "home.learn")).toBe("Learn from the manuscript");
     expect(t("id", "home.learn")).toBe("Belajar dari Naskah");
   });
