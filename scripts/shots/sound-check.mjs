@@ -204,11 +204,20 @@ for (const width of [1100, 390]) {
   check(after - mid <= 1 && (await page.locator(".is-sounding").count()) === 0, `${tag}: the stop ends the line in the middle (${mid} to ${after} clips)`);
 
   // a single word: the box and the syllable are lit while it sounds
-  await page.keyboard.press("Escape").catch(() => undefined);
-  await page.locator(".word-box").nth(3).click({ force: true });
-  await page.waitForSelector(".reading-menu");
+  // Close the menu of the line for sure, then open a word that is not under the menu (a forced click on a box behind the menu
+  // would land on the menu, which is what made this step flaky on production).
+  await page.locator(".menu-close").click();
+  await page.waitForSelector(".reading-menu", { state: "detached" });
+  const word = await page.evaluate(() => {
+    const boxes = [...document.querySelectorAll(".word-box")].filter((b) => b.querySelector(".word-text"));
+    const left = boxes.find((b) => { const r = b.getBoundingClientRect(); return r.right < window.innerWidth * 0.45 && r.top > 0 && r.bottom < window.innerHeight; });
+    return left?.dataset.word ?? null;
+  });
+  check(word !== null, `${tag}: a word with text is on screen left of where the menu opens (${word})`);
+  await page.locator(`.word-box[data-word="${word}"]`).click();
+  await page.waitForFunction((id) => document.querySelector(".reading-menu h2")?.textContent?.includes("word"), word);
   await page.locator(".menu-sound .sound-button").click();
-  await sleep(700);
+  await page.waitForFunction(() => document.querySelectorAll(".word-button.is-sounding").length > 0, null, { timeout: 10000 }).catch(() => undefined);
   const lit = await page.evaluate(() => ({ boxes: document.querySelectorAll(".word-button.is-sounding").length, text: document.querySelectorAll(".menu-facts .syllable-lit, .menu-line .syllable-lit").length }));
   check(lit.boxes === 1 && lit.text >= 1, `${tag}: while a word sounds its box and its syllable in the menu are lit (${lit.boxes} box, ${lit.text} syllable)`);
   await page.screenshot({ path: `/out/${TAG}-manuscript-sounding.png` });
