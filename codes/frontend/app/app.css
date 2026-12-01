@@ -150,7 +150,7 @@ a { color: var(--accent); }
 .notice-oos { display: grid; gap: 0.25rem; }
 .notice-oos::before { background: var(--bad); }
 
-/* Type: one style per kind of text, used everywhere on the Lontara reader page. */
+/* Type: one style per kind of text, used everywhere on the Words and sentences page. */
 .t-lontara { font-family: "Noto Sans Buginese", "Noto Serif", serif; font-size: 2rem; line-height: 1.4; }
 .t-latin { font-weight: 650; overflow-wrap: anywhere; }
 .t-gloss { font-style: italic; }
@@ -233,6 +233,9 @@ a { color: var(--accent); }
 .ms-skeleton { display: grid; gap: 0.75rem; }
 .ms-skeleton-page { height: 60vh; }
 .menu-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.35); }
+/* The menu of a word lets the wheel, the touch and the drag through to the manuscript behind it. Only the panel takes events. */
+.menu-backdrop.is-passive { pointer-events: none; }
+.menu-backdrop.is-passive .reading-menu { pointer-events: auto; }
 .reading-menu { position: fixed; top: 1rem; right: 1rem; bottom: 1rem; width: min(30rem, calc(100vw - 2rem)); overflow: auto; overscroll-behavior: contain; display: grid; align-content: start; gap: 0.9rem; background: var(--panel); border-top: 3px solid var(--accent); border-radius: 0 0 0.5rem 0.5rem; padding: 1rem 1.1rem; box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.5); }
 .reading-menu * { min-width: 0; overflow-wrap: anywhere; }
 .menu-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }

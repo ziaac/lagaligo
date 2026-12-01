@@ -144,7 +144,10 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]])
         await viewer.locator(".word-box").first().click();
         await viewer.waitForSelector(".reading-menu", { timeout: 15000 });
         check(true, `${tag}: a click on a word still opens its menu`);
+        // Escape closes the menu only when the focus is inside it, so wait until the menu has taken the focus.
+        await viewer.waitForFunction(() => document.activeElement?.closest(".reading-menu") !== null);
         await viewer.keyboard.press("Escape");
+        await viewer.waitForSelector(".reading-menu", { state: "detached" });
         // the wheel and the keyboard
         const frame2 = await viewer.locator(".ms-frame").boundingBox();
         await viewer.mouse.move(frame2.x + frame2.width / 2, frame2.y + 80);

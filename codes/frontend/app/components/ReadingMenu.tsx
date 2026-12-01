@@ -24,11 +24,14 @@ type Props = {
 };
 
 const FOCUSABLE = "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])";
+/** What answers its own click. A click on one of these never closes the menu, a click on empty space does. */
+const OWN_CLICK = "button, a[href], input, select, textarea, label, summary, [role='button'], [role='radio']";
 
 /**
  * The menu of a word, a phrase, or a line: the derived Lontara, the Latin of the edition, and the Engine readings,
  * each with its own label, and the actions. A side panel on wide screens, a sheet at the bottom on narrow ones.
- * Focus stays inside while it is open, and Escape closes it.
+ * Focus stays inside while it is open, and Escape closes it. The menu does not block the page behind it: the wheel, the touch
+ * and a drag move the manuscript while the menu is open, and a click on empty space closes the menu.
  */
 export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
   const t = useT();
@@ -48,9 +51,35 @@ export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
   const next = extendSelection(selection, "next");
   const reader = readerHref(lang, words);
 
+  // The focus goes into the menu when it opens, and again when another word is shown while the focus is out on the page (the
+  // page behind is not blocked, so a click on another word leaves the focus on that word, and Escape would not reach the menu).
   useEffect(() => {
-    panel.current?.querySelector<HTMLElement>(".menu-close")?.focus();
+    if (!panel.current?.contains(document.activeElement)) panel.current?.querySelector<HTMLElement>(".menu-close")?.focus();
+  }, [selection]);
+  // The wheel over the menu moves the menu and nothing behind it. At the end of the menu a browser may pass the wheel to the page
+  // (Firefox does), so the wheel is stopped there.
+  useEffect(() => {
+    const element = panel.current;
+    if (!element) return;
+    const onWheel = (event: WheelEvent) => {
+      const atTop = element.scrollTop <= 0;
+      const atBottom = element.scrollTop + element.clientHeight >= element.scrollHeight - 1;
+      if ((event.deltaY < 0 && atTop) || (event.deltaY > 0 && atBottom)) event.preventDefault();
+    };
+    element.addEventListener("wheel", onWheel, { passive: false });
+    return () => element.removeEventListener("wheel", onWheel);
   }, []);
+  // The backdrop only dims the page and lets every gesture through, so the click outside is caught here. A click on a control
+  // (a word, a line number, a button) is that control's own business, so that a click on another word shows that word.
+  useEffect(() => {
+    const onDocumentClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element) || panel.current?.contains(target) || target.closest(OWN_CLICK)) return;
+      onClose();
+    };
+    document.addEventListener("click", onDocumentClick);
+    return () => document.removeEventListener("click", onDocumentClick);
+  }, [onClose]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Escape") {
@@ -73,7 +102,7 @@ export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
   };
 
   return (
-    <div className="menu-backdrop" onClick={onClose}>
+    <div className="menu-backdrop is-passive">
       <div
         ref={panel}
         className="reading-menu"

@@ -132,3 +132,39 @@ describe("the viewer that pans by dragging", () => {
     expect(viewer).toMatch(/className="ms-frame"[^>]*tabIndex=\{0\}/);
   });
 });
+
+describe("scrolling while the menu of a word is open", () => {
+  const menu = readFileSync(new URL("../components/ReadingMenu.tsx", import.meta.url), "utf8");
+  const dialog = readFileSync(new URL("../components/StatusDialog.tsx", import.meta.url), "utf8");
+
+  it("lets the wheel, the touch and the drag through the dimmed backdrop to the manuscript, and only the panel takes events", () => {
+    expect(css).toMatch(/\.menu-backdrop\.is-passive \{ pointer-events: none; \}/);
+    expect(css).toMatch(/\.menu-backdrop\.is-passive \.reading-menu \{ pointer-events: auto; \}/);
+    expect(menu).toContain('className="menu-backdrop is-passive"');
+  });
+
+  it("closes the menu by a click on empty space, not by a click on a control, and cleans up its listener", () => {
+    expect(menu).toContain('document.addEventListener("click", onDocumentClick)');
+    expect(menu).toContain('document.removeEventListener("click", onDocumentClick)');
+    expect(menu).toMatch(/target\.closest\(OWN_CLICK\)/);
+    expect(menu).not.toMatch(/menu-backdrop[^>]*onClick/);
+  });
+
+  it("moves the focus into the menu again when another word is shown, so that Escape reaches the menu", () => {
+    expect(menu).toMatch(/contains\(document\.activeElement\)\) panel\.current\?\.querySelector<HTMLElement>\("\.menu-close"\)\?\.focus\(\);\s*\}, \[selection\]\)/);
+  });
+
+  it("stops the wheel at the ends of the menu, because a browser may pass it to the page", () => {
+    expect(menu).toContain('addEventListener("wheel", onWheel, { passive: false })');
+    expect(menu).toContain('removeEventListener("wheel", onWheel)');
+  });
+
+  it("keeps the panel scrolling inside itself without handing the scroll to the page", () => {
+    expect(css).toMatch(/\.reading-menu \{[^}]*overflow: auto; overscroll-behavior: contain;/);
+  });
+
+  it("keeps the status dialog blocking, as a dialog that asks for an answer", () => {
+    expect(dialog).toContain('className="menu-backdrop"');
+    expect(dialog).not.toContain("is-passive");
+  });
+});
