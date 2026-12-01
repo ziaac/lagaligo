@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { WordButton } from "~/components/WordButton";
 import { useLang, useT } from "~/i18n/context";
+import { useDragPan } from "~/lib/use-drag-pan";
 import { boxStyle, orderedLines, type ViewerLine, type ViewerPage, type ViewerWord } from "~/lib/viewer";
 
 export type ViewProps = {
@@ -22,6 +23,8 @@ export function PageViewer({ page, imageUrl, zoom, onImageError, ...view }: View
   const lang = useLang();
   const [loaded, setLoaded] = useState(false);
   const canvas = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  useDragPan(frame);
   // Fit every shown text into its box: measure it once the font is loaded and shrink it where it is wider. The size is
   // in units of the canvas width, so the same factor holds at every zoom level.
   useEffect(() => {
@@ -47,7 +50,7 @@ export function PageViewer({ page, imageUrl, zoom, onImageError, ...view }: View
   }, [view.showText, page]);
   const canvasStyle = { width: `${zoom}%`, aspectRatio: `${page.image.width} / ${page.image.height}` } as CSSProperties;
   return (
-    <div className="ms-frame" role="group" aria-label={t("viewer.image.label")}>
+    <div ref={frame} className="ms-frame" role="group" tabIndex={0} aria-label={t("viewer.image.label")}>
       <div ref={canvas} className={["ms-canvas", loaded ? "" : "is-loading", view.showText ? "text-shown" : "text-hidden"].filter(Boolean).join(" ")} style={canvasStyle}>
         <img
           className="ms-image"
@@ -56,6 +59,7 @@ export function PageViewer({ page, imageUrl, zoom, onImageError, ...view }: View
           width={page.image.width}
           height={page.image.height}
           decoding="async"
+          draggable={false}
           onLoad={() => setLoaded(true)}
           onError={() => {
             console.error("the page image could not be loaded", imageUrl);

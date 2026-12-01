@@ -204,7 +204,7 @@ a { color: var(--accent); }
 .legend-box { display: inline-block; width: 1.1rem; height: 0.8rem; border: 1px dashed var(--accent); }
 .word-marker { display: inline-flex; align-items: center; justify-content: center; }
 .word-marker .tier-mark { width: 0.6rem; height: 0.6rem; }
-.ms-frame { position: relative; overflow: auto; max-height: 82vh; background: var(--panel); border-top: 3px solid var(--line); border-radius: 0 0 0.5rem 0.5rem; }
+.ms-frame { cursor: grab; position: relative; overflow: auto; max-height: 82vh; background: var(--panel); border-top: 3px solid var(--line); border-radius: 0 0 0.5rem 0.5rem; }
 .ms-canvas { position: relative; container-type: inline-size; }
 .ms-canvas.is-loading { background: linear-gradient(90deg, var(--line), #4a4160, var(--line)); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
 .ms-image { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -299,3 +299,53 @@ a { color: var(--accent); }
   /* On a narrow screen the explanation is a sheet at the bottom of the screen, so it always fits. */
   .info-tip-body { position: fixed; top: auto; bottom: 1rem; left: 1rem; right: 1rem; width: auto; max-width: none; }
 }
+
+/* Scrollbars: the native ones are hidden everywhere. A thin indicator (ScrollIndicators) takes their place. */
+html, body, * { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.ms-frame.is-grabbing { cursor: grabbing; user-select: none; }
+.ms-image { -webkit-user-drag: none; user-select: none; }
+.ms-frame.is-grabbing .word-box { cursor: grabbing; }
+.sb-layer { position: fixed; inset: 0; z-index: 1000; pointer-events: none; --sb-bar: var(--muted); }
+.sb-track { position: fixed; width: 12px; height: 12px; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s linear 0.3s; pointer-events: none; }
+.sb-track[hidden] { display: none; }
+.sb-y { width: 12px; }
+.sb-x { height: 12px; }
+.sb-layer.is-visible .sb-track { opacity: 1; visibility: visible; transition: opacity 0.12s ease, visibility 0s; }
+.sb-thumb { position: absolute; left: 0; top: 0; pointer-events: auto; touch-action: none; cursor: default; }
+.sb-y .sb-thumb { width: 12px; }
+.sb-x .sb-thumb { height: 12px; }
+.sb-bar { position: absolute; background: var(--sb-bar); opacity: 0.7; border-radius: 2px; }
+.sb-y .sb-bar { top: 0; bottom: 0; right: 2px; width: 4px; }
+.sb-x .sb-bar { left: 0; right: 0; bottom: 2px; height: 4px; }
+.sb-thumb:hover .sb-bar, .sb-layer.is-dragging .sb-bar { opacity: 1; }
+.ms-frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .sb-track, .sb-layer.is-visible .sb-track { transition: none; }
+}
+
+/* Letters and sounds */
+.letter-scroll { overflow-x: auto; margin-top: 1rem; }
+.letter-grid { border-collapse: separate; border-spacing: 0.3rem; width: 100%; table-layout: fixed; }
+.letter-grid th, .letter-grid td { padding: 0; font-weight: 400; text-align: center; }
+.letter-head { position: sticky; left: 0; z-index: 2; background: var(--bg); width: 3.4rem; display: table-cell; }
+.letter-head .t-detail { display: block; font-size: 0.7rem; }
+.letter-head .lontara { font-size: 1.4rem; }
+.syllable-cell { position: relative; }
+.syllable-button { display: grid; justify-items: center; align-content: center; gap: 0; width: 100%; min-height: 3.4rem; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 0.4rem; padding: 0.15rem 0.1rem; cursor: pointer; font: inherit; }
+.syllable-button .lontara { font-size: 1.5rem; line-height: 1.3; }
+.syllable-roman { font-size: 0.75rem; line-height: 1; }
+.syllable-button:hover { border-color: var(--accent); }
+.syllable-button.is-playing { background: var(--accent); color: #1b1208; }
+.syllable-button.is-playing .t-detail { color: #1b1208; }
+.syllable-button:disabled { cursor: default; opacity: 0.5; }
+.syllable-cell .tier-icon { position: absolute; top: -0.2rem; right: -0.2rem; }
+.syllable-cell .tier-icon-button { width: 1.1rem; height: 1.1rem; }
+.syllable-cell .tier-icon-button .tier-mark { width: 0.5rem; height: 0.5rem; }
+.letter-grid td:nth-child(n+5) .info-tip-body { left: auto; right: 0; }
+.letters-unconfirmed, .letters-source { margin-top: 1.25rem; }
+.letters-source { display: grid; gap: 0.5rem; }
+.letters-source p { margin: 0; }
+.skeleton-letters { display: grid; gap: 0.3rem; margin-top: 1rem; }
+.skeleton-letter-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; }
+.skeleton-letter-cell { height: 3.4rem; }

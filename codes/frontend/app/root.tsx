@@ -1,6 +1,7 @@
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useParams } from "react-router";
 import { isLang, t, DEFAULT_LANG } from "~/i18n";
 import type { Route } from "./+types/root";
+import { ScrollIndicators } from "~/components/ScrollIndicators";
 import "./app.css";
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -15,6 +16,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
+        <ScrollIndicators />
         <ScrollRestoration />
         <Scripts />
       </body>
