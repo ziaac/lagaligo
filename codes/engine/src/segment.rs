@@ -112,8 +112,18 @@ pub(crate) struct Analysis<'t> {
     pub final_rule: Option<&'t FinalRule>,
 }
 
-/// Validates a Latin word against the Mapping table. The first piece without a rule is named in the error.
+/// The spelling of Matthes. The vowel u is written oe there, so a plain u has no rule in the table.
 pub(crate) fn analyze<'t>(table: &'t MappingTable, input: &str) -> Result<Analysis<'t>, OutOfScopeReason> {
+    analyze_with(table, input, false)
+}
+
+/// The vowel nucleus that a plain `u` stands for: the spelling of the sign u in the table.
+const SIGN_U_NUCLEUS: &str = "oe";
+
+/// Validates a Latin word against the Mapping table. The first piece without a rule is named in the error.
+/// With `typed_u` a plain `u` is read as the sign u (it takes the rules of `oe`), which is how a person types the vowel today.
+/// The lexicon is read without it: Matthes never writes u, so a `u` in a dictionary reading is not a spelling to trust.
+pub(crate) fn analyze_with<'t>(table: &'t MappingTable, input: &str, typed_u: bool) -> Result<Analysis<'t>, OutOfScopeReason> {
     let count = input.chars().count();
     if count == 0 {
         return Err(OutOfScopeReason::EmptyInput);
@@ -135,8 +145,9 @@ pub(crate) fn analyze<'t>(table: &'t MappingTable, input: &str) -> Result<Analys
         let run_rules = table
             .cluster_rules(position, &run_folded)
             .ok_or_else(|| OutOfScopeReason::UnmappedSymbol { kind: SymbolKind::Run, symbol: run_text.clone() })?;
+        let vowel_key = if typed_u && nucleus == "u" { SIGN_U_NUCLEUS } else { nucleus.as_str() };
         let vowel_rules = table
-            .vowel_rules(nucleus)
+            .vowel_rules(vowel_key)
             .ok_or_else(|| OutOfScopeReason::UnmappedSymbol { kind: SymbolKind::Vowel, symbol: nucleus.clone() })?;
         syllables.push(SyllableAnalysis { run_text, run_folded, nucleus: nucleus.clone(), run_rules, vowel_rules });
     }

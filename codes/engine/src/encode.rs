@@ -7,7 +7,7 @@
 
 use crate::letters::syllable_text;
 use crate::mapping::{MappingTable, RuleStatus};
-use crate::segment::analyze;
+use crate::segment::analyze_with;
 use crate::types::{
     Alternative, AlternativeSource, EncodeResult, Omitted, OmittedKind, OutOfScopeReason, SyllableOut, Tier,
 };
@@ -44,7 +44,8 @@ fn syllable_key(letter: &str, sign: &str) -> String {
 }
 
 fn try_encode(table: &MappingTable, input: &str) -> Result<EncodeResult, OutOfScopeReason> {
-    let analysis = analyze(table, input)?;
+    // A person types the vowel u as u. Matthes writes it oe, and that still works.
+    let analysis = analyze_with(table, input, true)?;
 
     let mut syllables: Vec<SyllableOut> = Vec::new();
     let mut omitted: Vec<Omitted> = Vec::new();
@@ -146,7 +147,7 @@ fn replace_one(texts: &[String], index: usize, replacement: &str) -> String {
 /// and serves as the oracle for the forward check of candidates. None when the word is out of scope or when there
 /// are more than `limit` outcomes.
 pub fn encode_all(table: &MappingTable, input: &str, limit: usize) -> Option<Vec<String>> {
-    let analysis = analyze(table, input).ok()?;
+    let analysis = analyze_with(table, input, true).ok()?;
     let mut results: Vec<String> = vec![String::new()];
     for s in &analysis.syllables {
         let mut options: Vec<&str> = Vec::new();
@@ -314,10 +315,55 @@ mod tests {
     #[test]
     fn unmapped_pieces_are_named() {
         assert_eq!(encode("fa").reason, Some(R::UnmappedSymbol { kind: SymbolKind::Run, symbol: "f".into() }));
-        // plain u has no rule (the data writes the sign u as oe)
-        assert_eq!(encode("ku").reason, Some(R::UnmappedSymbol { kind: SymbolKind::Vowel, symbol: "u".into() }));
         // a mark on a consonant that the table does not fold
         assert!(matches!(encode("k\u{326}a").reason, Some(R::UnmappedSymbol { kind: SymbolKind::Mark, .. })));
+    }
+
+    // A vowel that stands alone, at the start of a word or after another vowel, is written with the letter A and a sign.
+    const A: &str = "\u{1a15}";
+    const MA: &str = "\u{1a06}";
+    const SIGN_I: &str = "\u{1a17}";
+    const SIGN_U: &str = "\u{1a18}";
+    const SIGN_E: &str = "\u{1a19}";
+    const SIGN_O: &str = "\u{1a1a}";
+
+    #[test]
+    fn a_plain_u_is_the_sign_u_as_people_type_it() {
+        assert_eq!(lontara("mau"), format!("{MA}{A}{SIGN_U}"));
+        assert_eq!(lontara("ku"), "\u{1a00}\u{1a18}");
+        // the spelling of Matthes still works and gives the same Lontara
+        assert_eq!(lontara("soera"), lontara("sura"));
+        assert_eq!(lontara("mao\u{e8}"), lontara("mau"));
+    }
+
+    #[test]
+    fn a_vowel_at_the_start_or_after_another_vowel_takes_the_letter_a() {
+        assert_eq!(lontara("ai"), format!("{A}{A}{SIGN_I}"));
+        assert_eq!(lontara("mai"), format!("{MA}{A}{SIGN_I}"));
+        assert_eq!(lontara("mao"), format!("{MA}{A}{SIGN_O}"));
+        assert_eq!(lontara("mae"), format!("{MA}{A}{SIGN_E}"));
+        assert_eq!(lontara("mua"), format!("{MA}{SIGN_U}{A}"));
+        assert_eq!(lontara("mia"), format!("{MA}{SIGN_I}{A}"));
+        assert_eq!(lontara("ua"), format!("{A}{SIGN_U}{A}"));
+        assert_eq!(lontara("ia"), format!("{A}{SIGN_I}{A}"));
+        assert_eq!(lontara("ao"), format!("{A}{A}{SIGN_O}"));
+        assert_eq!(lontara("ae"), format!("{A}{A}{SIGN_E}"));
+    }
+
+    #[test]
+    fn the_sign_u_through_a_plain_u_is_flagged_like_the_sign_u_of_matthes() {
+        assert_eq!(encode("mau").tier, encode("maoe").tier);
+        assert_eq!(encode("mau").syllables.len(), 2, "ma and A with the sign u");
+        assert_eq!(encode("mau").syllables[1].vowel_rule, encode("maoe").syllables[1].vowel_rule);
+        assert_eq!(encode("mau").syllables[1].nucleus, "u");
+        assert_eq!(encode("mau").syllables[1].letter, "A");
+    }
+
+    #[test]
+    fn a_plain_u_is_not_trusted_in_the_lexicon_normal_form() {
+        // The lexicon is read without the typed-u rule: Matthes never writes u.
+        assert!(crate::canonical_latin("k\u{e2}unass\u{e1}").is_err());
+        assert!(crate::canonical_latin("mau").is_err());
     }
 
     #[test]
