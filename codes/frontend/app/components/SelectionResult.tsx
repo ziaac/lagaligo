@@ -11,7 +11,7 @@ import { decodeTexts, readerHref, type ViewerWord } from "~/lib/viewer";
 
 type State = { kind: "loading" } | { kind: "ok"; words: DecodeWord[] } | { kind: "error"; code: string };
 
-/** Reads the Engine answer for the words of a selection, with the same endpoint as the Lontara reader. */
+/** Reads the Engine answer for the words of a selection, with the same endpoint as the Words and sentences page. */
 export function useSelectionDecode(words: ViewerWord[]): { state: State; retry: () => void } {
   const texts = decodeTexts(words);
   const key = texts.join(" ");
@@ -36,7 +36,7 @@ export function useSelectionDecode(words: ViewerWord[]): { state: State; retry: 
   return { state, retry: () => setAttempt((n) => n + 1) };
 }
 
-/** The Engine readings of one word of the selection, shown with the components of the Lontara reader. */
+/** The Engine readings of one word of the selection, shown with the components of the Words and sentences page. */
 export function WordResult({ word, decoded }: { word: ViewerWord; decoded: DecodeWord | undefined }) {
   const t = useT();
   const lang = useLang();

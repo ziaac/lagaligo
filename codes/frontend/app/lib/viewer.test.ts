@@ -160,7 +160,7 @@ describe("links of the menu", () => {
     expect(decodeTexts([page.lines[1].words[1], page.lines[1].words[2]])).toEqual([]);
   });
 
-  it("open the Lontara reader in Lontara mode in the same language", () => {
+  it("open the Words and sentences page in Lontara mode in the same language", () => {
     const href = readerHref("id", wholeLine(page.lines[1]).words)!;
     const url = new URL(href, "http://x");
     expect(url.pathname).toBe("/id/read");

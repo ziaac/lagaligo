@@ -14,7 +14,7 @@
 | Today | After |
 |---|---|
 | `routes/translate.tsx`, `/:lang/translate` | `routes/read.tsx`, `/:lang/read`. A route `translate` stays only as a redirect (301) that keeps the query. |
-| keys `translate.*`, `nav.translator`, `home.translate` | keys `read.*`, `nav.reader`, `home.reader` (the values change to "Lontara reader" and "Pembaca Lontara") |
+| keys `translate.*`, `nav.translator`, `home.translate` | keys `read.*`, `nav.reader`, `home.reader` (the values are "Words and sentences" and "Kata dan kalimat", after a second rename by the owner on 2026-12-02; the first names were "Lontara reader" and "Pembaca Lontara") |
 | `translatorHref` in `lib/viewer.ts` | `readerHref`, same query |
 
 - A test reads both language files and fails when a UI string names the tool "translator", "penerjemah" or "terjemahan" (the word "translation" and "terjemahan" stay allowed for the edition translation: the test allows them only in keys under `verse.` and `match.`).
@@ -26,10 +26,10 @@
             [ logo with name ]
    UNESCO sentence (as now)
    [1 Letters and sounds] [2 Reading rules] [3 Read the La Galigo manuscript]
-                 Lontara reader (small link)
+                 Words and sentences (small link)
 ```
 - `routes/home.tsx`: three `StepCard` components (`ol` of `li`), each with `step-number`, title, one line, and a link. Step 1 has no link while `LETTERS_READY` is false (a constant that the letters task sets to true). It shows "Coming soon". No other file decides it.
-- At 390 px the cards stack. The cards use the existing `.result-card` surface, not a card in a card. The "Lontara reader" link is a `link-button`.
+- At 390 px the cards stack. The cards use the existing `.result-card` surface, not a card in a card. The "Words and sentences" link is a `link-button`.
 - The header nav gets the three steps and the Reader, in the same order. The footer stays (disclaimer, privacy, feedback, status dialog).
 
 ## 4. Letters and sounds (Requirement 3), specified only

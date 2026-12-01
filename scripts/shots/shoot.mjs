@@ -1,4 +1,4 @@
-// Takes screenshots of the Lontara reader for a visual check. Run inside the Playwright image (see scripts/shots/shoot.ps1).
+// Takes screenshots of the Words and sentences page for a visual check. Run inside the Playwright image (see scripts/shots/shoot.ps1).
 // BASE is the address of the app as seen from the container.
 import fs from "node:fs";
 import { chromium } from "playwright";

@@ -4,7 +4,7 @@ Learn to read Lontara (the Bugis script) with the help of a deterministic orthog
 
 Live: https://lagaligo.zia.ac (English at `/en`, Indonesian at `/id`)
 
-Status: both specs are built and deployed: the orthography engine with the Lontara reader, and the manuscript viewer for one page of the Leiden manuscript NBG-Boeg 188.
+Status: both specs are built and deployed: the orthography engine with the Words and sentences page, and the manuscript viewer for one page of the Leiden manuscript NBG-Boeg 188.
 
 ## What it does
 
@@ -73,7 +73,7 @@ These numbers use the same readings from which the mapping table was derived. Th
 |---|---|
 | `codes/engine` | Pure Rust library: letters, mapping table, `encode`, `decode`, evidence ranking, property-based tests |
 | `codes/backend` | Rust service `backrust`: API, PostgreSQL schema, lexicon import, page validator, markers, feedback |
-| `codes/frontend` | React Router app `frontrouter`: viewer, Lontara reader, disclaimer, privacy and feedback pages, two languages |
+| `codes/frontend` | React Router app `frontrouter`: viewer, Words and sentences, letters and sounds, disclaimer, privacy and feedback pages, two languages |
 | `resources/` | Prepared materials, read only (lexicon, letter table, audio, glyphs, font, demo page and its image) |
 | `scripts/` | Test, measurement and screenshot scripts, and the scripts that prepared the data |
 | `docs/` | Mapping study, measurements, known limits, versions, deploy proof, data documents |

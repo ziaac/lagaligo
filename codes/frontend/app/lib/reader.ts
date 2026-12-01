@@ -1,5 +1,5 @@
 /**
- * The state of the Lontara reader page lives in the URL: ?mode=latin|lontara|search&text=... so that a link can be shared.
+ * The state of the Words and sentences page lives in the URL: ?mode=latin|lontara|search&text=... so that a link can be shared.
  * latin: Bugis words in Latin letters to Lontara. lontara: Lontara to Bugis in Latin letters. search: words of the language of
  * the person (Indonesian on /id, English on /en) to the Bugis words of the lexicon.
  */

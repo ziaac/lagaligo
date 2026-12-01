@@ -133,7 +133,7 @@ export function decodeTexts(words: ViewerWord[]): string[] {
   return texts;
 }
 
-/** The Lontara reader in Lontara mode with the texts of the selection, in the same language. */
+/** The Words and sentences page in Lontara mode with the texts of the selection, in the same language. */
 export function readerHref(lang: Lang, words: ViewerWord[]): string | undefined {
   const texts = decodeTexts(words);
   if (texts.length === 0) return undefined;

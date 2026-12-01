@@ -133,15 +133,16 @@ def main() -> int:
     big, small = latin_font(LATIN_BOLD, 250), latin_font(LATIN_REG, 120)
     tx = M + 90
     d.text((tx, 330), "La Galigo", font=big, fill=INK, anchor="ls")
-    spaced = "R E B O R N"
-    d.text((tx + 6, 500), spaced, font=small, fill=ACCENT, anchor="ls")
+    # Plain "Reborn": no capital letters spread out with spaces (the app has no letter spacing anywhere).
+    sub = "Reborn"
+    d.text((tx + 6, 500), sub, font=small, fill=ACCENT, anchor="ls")
     im.save(OUT / "la-galigo-logo.png")
     (OUT / "la-galigo-logo.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W // 2}" height="{H // 2}" role="img" '
         f'aria-label="La Galigo Reborn"><title>La Galigo Reborn</title><style>{font_css()}'
         f'.l{{font-family:"Segoe UI",Arial,sans-serif}}</style>{mark_svg_body(M)}'
         f'<text class="l" x="{tx}" y="330" font-size="250" font-weight="700" fill="{INK}">La Galigo</text>'
-        f'<text class="l" x="{tx + 6}" y="500" font-size="120" fill="{ACCENT}">{spaced}</text></svg>', encoding="utf-8")
+        f'<text class="l" x="{tx + 6}" y="500" font-size="120" fill="{ACCENT}">{sub}</text></svg>', encoding="utf-8")
     for f in sorted(OUT.iterdir()):
         print(f.name, f"{f.stat().st_size / 1024:.0f} KB")
     return 0

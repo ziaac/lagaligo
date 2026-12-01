@@ -1,4 +1,4 @@
-// Checks and screenshots of the search by meaning and of the three modes of the Lontara reader, in both languages at 1100
+// Checks and screenshots of the search by meaning and of the three modes of the Words and sentences page, in both languages at 1100
 // and 390 px. TAG goes in the file names. Every line prints ok or FAIL, and the last line counts the problems.
 import { chromium } from "playwright";
 const BASE = process.env.BASE ?? "http://host.docker.internal:3000";

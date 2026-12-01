@@ -9,7 +9,7 @@ import { type VersesFile, lineTranslation, versesForLine } from "~/lib/verses";
  * The translation is shown as printed. It stays Indonesian in the English UI and is never translated by a machine.
  * It is per verse, not per word, and it is not compared with the Matthes spelling or with the readings of the app.
  * A verse on two lines appears on both, with a small note. Used by the menu of the manuscript page and by the box of the
- * Lontara reader, so that both show the same thing.
+ * Words and sentences page, so that both show the same thing.
  */
 export function VerseView({ file, lineNumber }: { file: VersesFile; lineNumber: number }) {
   const t = useT();

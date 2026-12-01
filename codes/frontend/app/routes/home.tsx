@@ -16,11 +16,11 @@ export default function Home() {
       <p className="home-claim">{t("home.claim")}</p>
       <p className="home-source t-detail">{t("home.claim_source")}</p>
       <div className="home-actions">
-        <Link className="primary-button" to={`/${lang}/read`}>
-          {t("home.reader")}
-        </Link>
         <Link className="primary-button" to={`/${lang}/letters`}>
           {t("home.letters")}
+        </Link>
+        <Link className="primary-button" to={`/${lang}/read`}>
+          {t("home.reader")}
         </Link>
         <Link className="primary-button" to={`/${lang}/manuscript`}>
           {t("home.learn")}

@@ -29,7 +29,7 @@ export function examplesOf(mode: Mode, lang: Lang): string[] {
   return mode === "search" ? SEARCH_EXAMPLES[lang] : EXAMPLES[mode];
 }
 /**
- * The input of the Lontara reader: the direction, the text, examples, and a hint when the text does not fit the
+ * The input of the Words and sentences page: the direction, the text, examples, and a hint when the text does not fit the
  * direction. It does not run anything itself. It hands the query to the page, which puts it in the URL.
  */
 export function ReaderForm({ query, onSubmit }: { query: Query; onSubmit: (query: Query) => void }) {

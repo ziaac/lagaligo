@@ -3,7 +3,7 @@ import { isLang } from "~/i18n";
 import type { Route } from "./+types/translate-redirect";
 
 /**
- * The page "translate" is now "read" (the Lontara reader). The old address answers with a permanent redirect and keeps
+ * The page "translate" is now "read" (the Words and sentences page). The old address answers with a permanent redirect and keeps
  * the query, so that a shared link (`?mode=lontara&text=...`) still opens the same text.
  */
 export function loader({ params, request }: Route.LoaderArgs) {

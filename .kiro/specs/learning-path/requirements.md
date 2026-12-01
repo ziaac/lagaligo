@@ -8,7 +8,7 @@ This spec replaces the unfinished revision of the translator view. The finished 
 
 ## Glossary
 
-- **Reader**: the page that was called "Translator". New name: "Lontara reader" (EN), "Pembaca Lontara" (ID). Route `/:lang/read`.
+- **Reader**: the page that was called "Translator". New name: "Words and sentences" (EN), "Kata dan kalimat" (ID). Route `/:lang/read`.
 - **Reading**: one way to write a Lontara word in Latin. Lontara has many readings for one word, because it does not write final or doubled consonants.
 - **Stem**: the word without its affixes. **Affix**: a prefix, a suffix or a clitic. **Carrier letter**: the letter A (ᨕ) that holds a vowel when no consonant is written before it.
 - **Verse**: one verse (bait) of the edition: the Bugis text and its Indonesian translation, as in `resources/manuscript/page-001.verses.json`.
@@ -17,7 +17,7 @@ This spec replaces the unfinished revision of the translator view. The finished 
 
 ## Requirement 1: Name and honesty of the Reader
 
-1. THE page called "Translator" SHALL be renamed "Lontara reader" (EN) and "Pembaca Lontara" (ID) everywhere a person reads it: navigation, breadcrumb, page title, home page, buttons, footer, feedback context and the README. The route SHALL be `/:lang/read`.
+1. THE page called "Translator" SHALL be renamed "Words and sentences" (EN) and "Kata dan kalimat" (ID) (first "Lontara reader" and "Pembaca Lontara", renamed again by the owner on 2026-12-02) everywhere a person reads it: navigation, breadcrumb, page title, home page, buttons, footer, feedback context and the README. The route SHALL be `/:lang/read`.
 2. THE old route `/:lang/translate` SHALL redirect (permanent) to `/:lang/read` and keep the query (`mode`, `text`). Shared links SHALL keep working. A test SHALL cover the redirect with a query.
 3. THE words "translator", "penerjemah" and "terjemahan" SHALL NOT name the tool anywhere in the UI. "Terjemahan" and "translation" remain correct where they name the Indonesian translation of the edition.
 4. THE Reader SHALL say in a visible place (not only in a document), in both languages, what it does: it shows how a Lontara text can be read, with the evidence for each reading. It does not give the meaning of a sentence. The dictionary meaning of a word appears only when lexicon evidence supports a reading.
@@ -31,7 +31,7 @@ This spec replaces the unfinished revision of the translator view. The finished 
    2. "Reading rules" ("Aturan membaca")
    3. "Read the La Galigo manuscript" ("Baca naskah La Galigo")
 2. EACH step SHALL show its number, a short title and one short line. The three SHALL be visibly a sequence (numbers, and the same order on every width). At 390 px they SHALL stack.
-3. A small link "Lontara reader" ("Pembaca Lontara") SHALL be below the steps as a free tool, not as a fourth step.
+3. A small link "Words and sentences" ("Kata dan kalimat") SHALL be below the steps as a free tool, not as a fourth step.
 4. THE status SHALL stay in the dialog opened from the footer. The home page SHALL NOT show a status card.
 5. WHILE the page "Letters and sounds" is not built, step 1 SHALL be shown but not linked, with the label "Coming soon" ("Segera hadir"). It SHALL NOT link to a page that does not exist.
 6. NO uppercase and no letter spacing. All texts in EN and ID.
@@ -53,7 +53,7 @@ THIS requirement is specified now and built only after the owner has reviewed th
    1. final consonants are not written;
    2. doubled consonants are not written;
    3. prenasalized letters (ngka, mpa, nra, nca) are single letters.
-2. EVERY example SHALL be a clickable word that opens the Lontara reader with that word (`/:lang/read?mode=lontara&text=...`).
+2. EVERY example SHALL be a clickable word that opens the Words and sentences page with that word (`/:lang/read?mode=lontara&text=...`).
 3. THE examples SHALL be words of the demo page `page-001.json`, so that the list of readings is understood as a lesson and not as a failure. Example: the word pammulanna of the first line, whose Lontara has 16 readings, SHALL be used to show that one Lontara word has many readings and that the evidence of the lexicon and the line of the manuscript help to choose.
 4. A test SHALL check for every example: its Lontara is a word of `page-001.json`; the fact that the rule claims is true in the engine output (for example that some reading of the word has an omitted final or doubled consonant of the kind named). A test SHALL fail when an example no longer shows its rule.
 5. FOR rule 3, THE page SHALL be honest about the limit: a word that begins with a prenasalized letter has no reading in the Reader yet (out of scope). THE page SHALL show one such word from the demo page as an example of what "out of scope" looks like, and one word with a prenasalized letter inside the word that the Reader does read.

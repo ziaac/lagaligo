@@ -1,4 +1,4 @@
-/** Tests of the Lontara reader: the new name, the redirect of the old address, the visible note, the box of a line. */
+/** Tests of the Words and sentences page: the new name, the redirect of the old address, the visible note, the box of a line. */
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
@@ -18,10 +18,10 @@ const render = (lang: Lang, node: ReturnType<typeof createElement>, url = `/${la
   renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [url] }, createElement(LangProvider, { value: lang }, node)));
 
 describe("the name of the page", () => {
-  it("is the Lontara reader in both languages, in every place that names it", () => {
+  it("is Words and sentences in both languages, in every place that names it", () => {
     for (const key of ["nav.reader", "read.title", "home.reader", "viewer.menu.reader", "viewer.result.full"] as const) {
-      expect(t("en", key), key).toMatch(/Lontara reader/);
-      expect(t("id", key), key).toMatch(/Pembaca Lontara/);
+      expect(t("en", key), key).toMatch(/Words and sentences/);
+      expect(t("id", key), key).toMatch(/Kata dan kalimat/);
     }
   });
   it("is never called a translator in the UI", () => {

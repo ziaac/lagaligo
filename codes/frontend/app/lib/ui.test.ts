@@ -156,11 +156,14 @@ describe("home page", () => {
       expect(html).toContain(`href="/${lang}/read"`);
       expect(html).toContain(`href="/${lang}/manuscript"`);
       expect(html).toContain(`>${t(lang, "home.reader")}<`);
+      // the order of the three ways in: letters and sounds first, then words and sentences, then the manuscript
+      const order = ["letters", "read", "manuscript"].map((page) => html.indexOf(`href="/${lang}/${page}"`));
+      expect(order.every((n) => n > 0) && order[0] < order[1] && order[1] < order[2]).toBe(true);
       expect(html).toContain(`>${t(lang, "home.learn")}<`);
       expect(html).not.toContain("facts");
     }
-    expect(t("en", "home.reader")).toBe("Lontara reader");
-    expect(t("id", "home.reader")).toBe("Pembaca Lontara");
+    expect(t("en", "home.reader")).toBe("Words and sentences");
+    expect(t("id", "home.reader")).toBe("Kata dan kalimat");
     expect(t("en", "home.learn")).toBe("Learn from the manuscript");
     expect(t("id", "home.learn")).toBe("Belajar dari Naskah");
   });
