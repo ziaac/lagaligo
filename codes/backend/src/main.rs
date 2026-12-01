@@ -2,6 +2,7 @@ use std::{env, process::ExitCode, time::Duration};
 
 use lagaligo_backend::import::{ImportError, run_import_file};
 use lagaligo_backend::feedback::HashKey;
+use lagaligo_backend::letters::{self, LettersState};
 use lagaligo_backend::manuscript::{self, LoadResult};
 use lagaligo_backend::{AppState, BUILD_ID_FILE, migrate, pick_build_id, router};
 use sqlx::postgres::PgPoolOptions;
@@ -71,6 +72,9 @@ async fn main() -> ExitCode {
     let manuscript_dir = env::var("MANUSCRIPT_DIR").unwrap_or_else(|_| "/app/data/manuscript".to_string());
     let manuscript = manuscript::load(std::path::Path::new(&manuscript_dir));
     log_manuscript(&manuscript);
+    let letters_dir = env::var("LETTERS_DIR").unwrap_or_else(|_| "/app/data/letters".to_string());
+    let letters = letters::load(std::path::Path::new(&letters_dir));
+    log_letters(&letters);
 
     let listener = match TcpListener::bind(("0.0.0.0", port)).await {
         Ok(l) => l,
@@ -97,7 +101,7 @@ async fn main() -> ExitCode {
     let trust_client_addr = env::var("TRUST_CLIENT_ADDR").map(|v| v == "true").unwrap_or(false);
     tracing::info!(trust_client_addr, "feedback client address source");
 
-    let app = router(AppState::new(pool, build_id).with_manuscript(manuscript).with_feedback(feedback_key, trust_client_addr));
+    let app = router(AppState::new(pool, build_id).with_manuscript(manuscript).with_letters(letters).with_feedback(feedback_key, trust_client_addr));
     if let Err(err) = axum::serve(listener, app.into_make_service_with_connect_info::<std::net::SocketAddr>())
         .with_graceful_shutdown(shutdown_signal())
         .await
@@ -148,6 +152,25 @@ async fn healthcheck(port: u16) -> ExitCode {
 
 async fn shutdown_signal() {
     let _ = tokio::signal::ctrl_c().await;
+}
+
+/// What was loaded for the letters and sounds page, or why it is not available. Problems are named, never skipped.
+fn log_letters(state: &LettersState) {
+    match state {
+        LettersState::Valid(loaded) => {
+            tracing::info!(clips = loaded.clips.len(), "letters and clips loaded");
+            for problem in &loaded.problems {
+                tracing::error!(problem = %problem, "a clip of the letters page is not available");
+            }
+        }
+        LettersState::Absent { reason } => tracing::warn!(reason = %reason, "no letters and clips, the letters page is unavailable"),
+        LettersState::Invalid { problems } => {
+            for problem in problems {
+                tracing::error!(problem = %problem, "the letters manifest is invalid");
+            }
+            tracing::error!(count = problems.len(), "the letters manifest is invalid, the letters page is unavailable");
+        }
+    }
 }
 
 fn log_manuscript(result: &LoadResult) {

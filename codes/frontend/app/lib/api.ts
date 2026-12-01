@@ -184,6 +184,7 @@ export const API_ERROR_CODES = [
   "empty_text",
   "too_many_words",
   "invalid_max_candidates",
+  "letters_unavailable",
   "network",
   "server",
   "unknown",
@@ -255,4 +256,60 @@ export function searchText(text: string, lang: "id" | "en", signal?: AbortSignal
 }
 export function decodeText(text: string, signal?: AbortSignal) {
   return post<{ words: DecodeWord[] }>("/api/decode", { text }, signal);
+}
+/** One syllable of the letters and sounds page. The tier is the one that the engine gives. */
+export interface LetterCell {
+  key: string;
+  text: string;
+  /** The Lontara letter name, such as KA or NGKA. */
+  consonant: string;
+  vowel: string;
+  roman: string;
+  /** letters.csv marks the romanization as not confirmed by a reader of Lontara. */
+  roman_unconfirmed: boolean;
+  sign: string;
+  tier: Tier;
+  /** False when the clip is missing or does not match the manifest. The cell is then shown without sound. */
+  audio: boolean;
+}
+export interface LetterSpeaker {
+  speaker_code: string;
+  audio_source: string;
+  reviewed: boolean;
+  reviewer: string;
+  review_date: string;
+  review_note: string;
+  clips: number;
+}
+export interface LettersData {
+  vowels: string[];
+  consonants: string[];
+  syllables: LetterCell[];
+  speakers: LetterSpeaker[];
+  clips: number;
+  clipped: number;
+}
+/** The address of the clip of a syllable. The browser loads it only when a person presses the cell. */
+export function letterAudioUrl(key: string): string {
+  return `/api/letters/audio/${key}`;
+}
+export async function fetchLetters(signal?: AbortSignal): Promise<LettersData> {
+  let response: Response;
+  try {
+    response = await fetch("/api/letters", { headers: { accept: "application/json" }, signal });
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    console.error("api request failed", "/api/letters", error);
+    throw new ApiError("network");
+  }
+  let payload: unknown = null;
+  try {
+    payload = await response.json();
+  } catch (error) {
+    console.error("api answer is not JSON", "/api/letters", response.status, error);
+  }
+  if (response.ok && payload && typeof payload === "object" && "syllables" in payload) return payload as LettersData;
+  const code = (payload as { error?: { code?: string } } | null)?.error?.code;
+  if (response.status >= 500 && code !== "letters_unavailable") throw new ApiError("server");
+  throw new ApiError(normalizeErrorCode(code));
 }

@@ -25,6 +25,9 @@ COPY resources/lontara-letters/letters.csv resources/lontara-letters/letters.csv
 COPY resources/lexicon/lexicon.jsonl resources/lexicon/lexicon.jsonl
 # The demo page (supplied by the owner): the validator tests read the real Page file and image.
 COPY resources/manuscript resources/manuscript
+# The syllable clips and their manifest (supplied by the owner): the letters tests read the real folder.
+COPY resources/lontara-letters/audio_manifest.csv resources/lontara-letters/audio_manifest.csv
+COPY resources/lontara-letters/audio resources/lontara-letters/audio
 CMD ["cargo", "test", "--locked", "-p", "lagaligo-backend"]
 
 FROM chef AS builder
@@ -56,8 +59,12 @@ COPY resources/lexicon/lexicon.jsonl /app/data/lexicon.jsonl
 # The demo page and its image (supplied by the owner). The backend validates them at start.
 COPY resources/manuscript/page-001.json resources/manuscript/page-001.verses.json resources/manuscript/page-001.jpg /app/data/manuscript/
 # Optional override. Normally empty: the backend then reads /app/build_id (written above).
+# The syllable clips (138 files, 10.7 MB) and their manifest, for the letters and sounds page. The backend checks every clip
+# against the SHA-256 of the manifest at start. Dokploy Watch Paths of backrust must also have resources/lontara-letters/**.
+COPY resources/lontara-letters/audio_manifest.csv /app/data/letters/audio_manifest.csv
+COPY resources/lontara-letters/audio /app/data/letters/audio
 ARG BUILD_ID=
-ENV BUILD_ID=${BUILD_ID} PORT=8080 LEXICON_AUTO_IMPORT=true MANUSCRIPT_DIR=/app/data/manuscript
+ENV BUILD_ID=${BUILD_ID} PORT=8080 LEXICON_AUTO_IMPORT=true MANUSCRIPT_DIR=/app/data/manuscript LETTERS_DIR=/app/data/letters
 USER app
 EXPOSE 8080
 HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=3 \

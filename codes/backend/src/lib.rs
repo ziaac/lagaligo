@@ -4,6 +4,7 @@ pub mod api;
 pub mod feedback;
 pub mod import;
 pub mod latin_lookup;
+pub mod letters;
 pub mod lexicon;
 pub mod manuscript;
 pub mod marker;
@@ -34,6 +35,8 @@ pub struct AppState {
     pub trust_client_addr: bool,
     /// The Latin index of the lexicon, built from the database on the first lookup (after the import).
     pub latin_index: Arc<tokio::sync::OnceCell<latin_lookup::LatinIndex>>,
+    /// The syllables with their clips, loaded and checked at start. They never change while the service runs.
+    pub letters: Arc<letters::LettersState>,
 }
 
 impl AppState {
@@ -46,7 +49,13 @@ impl AppState {
             feedback_key: feedback::HashKey::random(),
             trust_client_addr: false,
             latin_index: Arc::new(tokio::sync::OnceCell::new()),
+            letters: Arc::new(letters::LettersState::Absent { reason: "not loaded".to_string() }),
         }
+    }
+
+    pub fn with_letters(mut self, letters: letters::LettersState) -> AppState {
+        self.letters = Arc::new(letters);
+        self
     }
 
     pub fn with_feedback(mut self, key: feedback::HashKey, trust_client_addr: bool) -> AppState {
@@ -109,6 +118,8 @@ pub fn router(state: AppState) -> Router {
         .route("/api/encode", post(api::encode_handler))
         .route("/api/decode", post(api::decode_handler))
         .route("/api/search", post(api::search_handler))
+        .route("/api/letters", get(letters::letters_handler))
+        .route("/api/letters/audio/{key}", get(letters::audio_handler))
         .route("/api/feedback", post(feedback::feedback_handler))
         .route("/api/manuscript", get(viewer::index_handler))
         .route("/api/manuscript/pages/{page_id}", get(viewer::page_handler))

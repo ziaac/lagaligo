@@ -38,6 +38,13 @@ export function isImagePath(pathname: string): boolean {
   return IMAGE_PATH.test(pathname);
 }
 
+/** The other path whose answer is not JSON: the clip of a syllable. The key is lower case letters and an underscore. */
+const AUDIO_PATH = /^\/api\/letters\/audio\/[a-z_]{1,16}$/;
+
+export function isAudioPath(pathname: string): boolean {
+  return AUDIO_PATH.test(pathname);
+}
+
 /**
  * Forwards /api/* to the backend over the internal network.
  * Only the method, path, query, a small JSON body, and the client address (from X-Forwarded-For, see
@@ -56,7 +63,9 @@ export async function forwardToBackend(request: Request): Promise<Response> {
 
   const incoming = new URL(request.url);
   const target = new URL(incoming.pathname + incoming.search, base);
+  const audio = request.method === "GET" && isAudioPath(incoming.pathname);
   const image = request.method === "GET" && isImagePath(incoming.pathname);
+  const binary = image || audio;
 
   let body: string | undefined;
   if (request.method === "POST") {
@@ -66,7 +75,7 @@ export async function forwardToBackend(request: Request): Promise<Response> {
     }
   }
 
-  const headers: Record<string, string> = { accept: image ? "image/jpeg, image/png" : "application/json" };
+  const headers: Record<string, string> = { accept: image ? "image/jpeg, image/png" : audio ? "audio/wav" : "application/json" };
   if (body !== undefined) {
     headers["content-type"] = "application/json";
   }
@@ -74,10 +83,17 @@ export async function forwardToBackend(request: Request): Promise<Response> {
   if (address) {
     headers[CLIENT_ADDR_HEADER] = address;
   }
-  if (image) {
+  if (binary) {
     const etag = request.headers.get("if-none-match");
     if (etag) {
       headers["if-none-match"] = etag;
+    }
+  }
+  if (audio) {
+    // A browser may ask for a part of a clip.
+    const range = request.headers.get("range");
+    if (range) {
+      headers["range"] = range;
     }
   }
 
@@ -91,8 +107,8 @@ export async function forwardToBackend(request: Request): Promise<Response> {
     const out = new Headers({ "cache-control": "no-store" });
     const type = upstream.headers.get("content-type");
     out.set("content-type", type ?? "application/json");
-    if (image) {
-      for (const name of ["cache-control", "etag"]) {
+    if (binary) {
+      for (const name of audio ? ["cache-control", "etag", "content-range", "accept-ranges"] : ["cache-control", "etag"]) {
         const value = upstream.headers.get(name);
         if (value) {
           out.set(name, value);

@@ -43,9 +43,9 @@ Order of the owner: the verses first, then the Reader (rename, edition translati
   - **Gate: report with screenshots.**
 
 - [ ] 5. Letters and sounds (Requirement 3). BLOCKED until the owner has reviewed the audio.
-  - [ ] 5.1 Backend `GET /api/letters` and `GET /api/letters/audio/{key}` from a fixed key list, the tests of design 4, Dockerfile copy, the Watch Path note to the owner. _3.2, 3.5_
-  - [ ] 5.2 `routes/letters.tsx`, `SyllableTable`, `SyllableButton`, `useSyllableAudio`, flagged icons for e, ae and "Tappu", the source of the sound. _3.1, 3.3, 3.4, 3.6_
-  - [ ] 5.3 Set `LETTERS_READY` so step 1 links to the page. Browser check with audio played in a real browser (the clip loads, one clip at a time). _2.5_
+  - [x] 5.1 Backend `GET /api/letters` and `GET /api/letters/audio/{key}` from a fixed key list, the tests of design 4, Dockerfile copy, the Watch Path note to the owner. _3.2, 3.5_
+  - [x] 5.2 `routes/letters.tsx`, `SyllableTable`, `SyllableButton`, `useSyllableAudio`, flagged icons for e, ae and "Tappu", the source of the sound. _3.1, 3.3, 3.4, 3.6_
+  - [x] 5.3 Set `LETTERS_READY` so step 1 links to the page. Browser check with audio played in a real browser (the clip loads, one clip at a time). _2.5_
   - [ ] 5.4 All tests, browser checks, screenshots, push, deploy proof. _8_
   - **Gate: report.**
 

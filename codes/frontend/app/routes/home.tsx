@@ -19,6 +19,9 @@ export default function Home() {
         <Link className="primary-button" to={`/${lang}/read`}>
           {t("home.reader")}
         </Link>
+        <Link className="primary-button" to={`/${lang}/letters`}>
+          {t("home.letters")}
+        </Link>
         <Link className="primary-button" to={`/${lang}/manuscript`}>
           {t("home.learn")}
         </Link>

@@ -31,7 +31,7 @@ for (const [lang, t] of [["en", en], ["id", id]]) {
   check(!m.siteName && m.switch, `${lang}: no site name in the header of the home page, the language switch is there`);
   check(!m.facts, `${lang}: no status card on the home page`);
   const buttons = await page.locator(".home-actions a").allInnerTexts();
-  check(JSON.stringify(buttons) === JSON.stringify([t["home.reader"], t["home.learn"]]), `${lang}: the two buttons are "${buttons.join('" and "')}"`);
+  check(JSON.stringify(buttons) === JSON.stringify([t["home.reader"], t["home.letters"], t["home.learn"]]), `${lang}: the three buttons are "${buttons.join('" and "')}"`);
   await page.screenshot({ path: `${OUT}/ui-home-${lang}.png` });
   await page.close();
 }

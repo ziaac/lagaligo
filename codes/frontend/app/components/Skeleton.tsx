@@ -34,3 +34,17 @@ export function SkeletonResult() {
     </div>
   );
 }
+/** The shape of the letters table: a row of vowel heads and rows of cells. */
+export function SkeletonLetters() {
+  return (
+    <div className="skeleton-letters" aria-hidden="true">
+      {Array.from({ length: 8 }, (_, row) => (
+        <div key={row} className="skeleton-letter-row">
+          {Array.from({ length: 7 }, (_, cell) => (
+            <span key={cell} className="skeleton-bar skeleton-letter-cell" />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CLIENT_ADDR_HEADER, clientAddress, forwardToBackend, isImagePath } from "~/proxy.server";
+import { CLIENT_ADDR_HEADER, clientAddress, forwardToBackend, isAudioPath, isImagePath } from "~/proxy.server";
 
 type Call = { url: string; init: RequestInit };
 
@@ -101,6 +101,37 @@ describe("forwardToBackend", () => {
     expect(sent()["if-none-match"]).toBeUndefined();
   });
 
+  it("passes a clip as audio with its etag and cache headers, and forwards If-None-Match and Range", async () => {
+    answer = () =>
+      new Response(new Uint8Array([1, 2, 3]), {
+        status: 206,
+        headers: { "content-type": "audio/wav", etag: '"abc"', "cache-control": "public, max-age=86400", "content-range": "bytes 0-2/10", "accept-ranges": "bytes" },
+      });
+    const response = await forwardToBackend(
+      new Request("http://site.test/api/letters/audio/ka_ae", { headers: { "if-none-match": '"abc"', range: "bytes=0-2", cookie: "lang=id" } }),
+    );
+    expect(calls[0].url).toBe("http://backend.test:8080/api/letters/audio/ka_ae");
+    expect(sent()["if-none-match"]).toBe('"abc"');
+    expect(sent()["range"]).toBe("bytes=0-2");
+    expect(sent()["accept"]).toBe("audio/wav");
+    expect(sent()["cookie"]).toBeUndefined();
+    expect(response.status).toBe(206);
+    expect(response.headers.get("content-type")).toBe("audio/wav");
+    expect(response.headers.get("etag")).toBe('"abc"');
+    expect(response.headers.get("cache-control")).toBe("public, max-age=86400");
+    expect(response.headers.get("content-range")).toBe("bytes 0-2/10");
+    expect(response.headers.get("accept-ranges")).toBe("bytes");
+  });
+
+  it("answers 304 for a clip without a body, and does not forward Range for other paths", async () => {
+    answer = () => new Response(null, { status: 304, headers: { etag: '"abc"' } });
+    const response = await forwardToBackend(new Request("http://site.test/api/letters/audio/ka_a"));
+    expect(response.status).toBe(304);
+    calls = [];
+    await forwardToBackend(new Request("http://site.test/api/letters", { headers: { range: "bytes=0-2" } }));
+    expect(sent()["range"]).toBeUndefined();
+  });
+
   it("refuses a body over 8192 bytes before calling the backend", async () => {
     const response = await forwardToBackend(new Request("http://site.test/api/feedback", { method: "POST", body: "x".repeat(8193) }));
     expect(response.status).toBe(413);
@@ -114,5 +145,14 @@ describe("isImagePath", () => {
     expect(isImagePath("/api/manuscript/pages/nbg188-part1-p001")).toBe(false);
     expect(isImagePath("/api/manuscript/pages/../image")).toBe(false);
     expect(isImagePath("/api/manuscript/pages/a/b/image")).toBe(false);
+  });
+});
+describe("isAudioPath", () => {
+  it("matches only the clip of a key, never a path with a slash, a dot or a capital", () => {
+    expect(isAudioPath("/api/letters/audio/ka_ae")).toBe(true);
+    expect(isAudioPath("/api/letters/audio/ngka_a")).toBe(true);
+    for (const bad of ["/api/letters/audio/", "/api/letters/audio/..", "/api/letters/audio/ka_a.wav", "/api/letters/audio/KA_A", "/api/letters/audio/ka_a/x", "/api/letters", "/api/letters/audio/%2e%2e"]) {
+      expect(isAudioPath(bad), bad).toBe(false);
+    }
   });
 });

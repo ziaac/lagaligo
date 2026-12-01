@@ -123,6 +123,14 @@ impl TestDb {
         addr
     }
 
+    /// Serves with the letters and clips of a folder.
+    pub async fn serve_with_letters(&self, dir: &std::path::Path) -> String {
+        let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
+        let addr = listener.local_addr().expect("addr").to_string();
+        let state = AppState::new(self.pool.clone(), "test-build".into()).with_letters(lagaligo_backend::letters::load(dir));
+        serve_state(listener, state);
+        addr
+    }
     /// Serves with a manuscript page and the feedback settings.
     pub async fn serve_feedback(&self, dir: &std::path::Path, key: &[u8], trust_client_addr: bool) -> String {
         let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");

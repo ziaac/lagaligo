@@ -3,7 +3,7 @@ import { type RouteConfig, index, route } from "@react-router/dev/routes";
 const PROXY = "routes/api-proxy.tsx";
 
 /** The pages under /:lang. Used below and by the route test. */
-export const LANG_PAGES = ["read", "manuscript", "disclaimer", "privacy", "feedback"] as const;
+export const LANG_PAGES = ["read", "letters", "manuscript", "disclaimer", "privacy", "feedback"] as const;
 /** Pages that were renamed. Each answers with a permanent redirect to the new page and keeps the query (shared links). */
 export const RETIRED_PAGES = { translate: "read" } as const;
 
