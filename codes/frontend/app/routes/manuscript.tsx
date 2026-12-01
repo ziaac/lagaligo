@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from "react";
-import { useSearchParams } from "react-router";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
+import { PageNav } from "~/components/PageNav";
 import { ListView, PageViewer } from "~/components/PageViewer";
 import { ReadingMenu } from "~/components/ReadingMenu";
 import { TextToggle } from "~/components/TextToggle";
@@ -8,7 +9,8 @@ import { ViewerLegend } from "~/components/ViewerLegend";
 import { wordDomId } from "~/components/WordButton";
 import { useLang, useT } from "~/i18n/context";
 import { t as translate } from "~/i18n";
-import { useManuscriptIndex } from "~/lib/manuscript";
+import { useManuscriptIndex, type VolumeEntry } from "~/lib/manuscript";
+import { neighbours, noTextReason, pageHref, pageNumber, statusKey } from "~/lib/volume";
 import {
   ZOOM_LEVELS,
   countMarkers,
@@ -27,20 +29,16 @@ import type { Route } from "./+types/manuscript";
 
 export function meta({ params }: Route.MetaArgs) {
   const lang = params.lang === "id" ? "id" : "en";
-  return [{ title: `${translate(lang, "viewer.title")} | ${translate(lang, "site.name")}` }];
+  const n = (params as { n?: string }).n ?? "1";
+  return [{ title: `${translate(lang, "viewer.page.title", { n })} | ${translate(lang, "site.name")}` }];
 }
 
 type PageState = { kind: "loading" } | { kind: "ok"; answer: PageAnswer } | { kind: "unavailable"; code: string };
 
 /** Reads the page with the marker of every word. The tiers are used as received. */
-function usePageAnswer(pageId: string | undefined, indexCode: string | undefined): PageState {
+function usePageAnswer(pageId: string): PageState {
   const [state, setState] = useState<PageState>({ kind: "loading" });
   useEffect(() => {
-    if (indexCode) {
-      setState({ kind: "unavailable", code: indexCode });
-      return;
-    }
-    if (!pageId) return;
     const controller = new AbortController();
     fetch(`/api/manuscript/pages/${encodeURIComponent(pageId)}`, { signal: controller.signal, headers: { accept: "application/json" } })
       .then(async (response) => {
@@ -54,17 +52,138 @@ function usePageAnswer(pageId: string | undefined, indexCode: string | undefined
         setState({ kind: "unavailable", code: "backend_unreachable" });
       });
     return () => controller.abort();
-  }, [pageId, indexCode]);
+  }, [pageId]);
   return state;
 }
 
 const NARROW = "(max-width: 600px)";
 
+function PageSkeleton() {
+  return (
+    <div className="ms-skeleton" aria-hidden="true">
+      <span className="skeleton-bar skeleton-strip" />
+      <span className="skeleton-bar ms-skeleton-page" />
+    </div>
+  );
+}
+
+/**
+ * The manuscript page: one page of volume 1 at a time, chosen by the number in the address (`/manuscript/:n`, `/manuscript` is
+ * page 1). Above the page: its number, whether a person compared it with the scan, the citation of the edition, and the way to
+ * the page before and after. A page without text shows its scan alone and says why.
+ */
 export default function Manuscript() {
   const t = useT();
   const lang = useLang();
+  const params = useParams();
+  const navigate = useNavigate();
   const index = useManuscriptIndex();
-  const pageState = usePageAnswer(index.kind === "ok" ? index.page.page_id : undefined, index.kind === "unavailable" ? index.code : undefined);
+  const pages = index.kind === "ok" ? index.pages : [];
+  const total = pages.length;
+  const n = index.kind === "ok" ? pageNumber(params.n, total) : null;
+  const entry: VolumeEntry | undefined = n === null ? undefined : pages[n - 1];
+  const go = useCallback((to: number) => navigate(pageHref(lang, to)), [navigate, lang]);
+
+  // The left and right arrows open the page before and after, unless the focus is on the page image, in a field, in a menu or
+  // in the list of words, where the arrows already have a meaning.
+  useEffect(() => {
+    if (n === null) return;
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      const target = event.target as Element | null;
+      if (target?.closest("input, textarea, select, [contenteditable], .ms-frame, .ms-list, .reading-menu, .status-dialog, .menu-backdrop")) return;
+      if (document.querySelector(".reading-menu")) return;
+      const { previous, next } = neighbours(n, total);
+      const to = event.key === "ArrowLeft" ? previous : next;
+      if (to !== null) {
+        event.preventDefault();
+        go(to);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [n, total, go]);
+
+  const home = { label: t("nav.home"), to: `/${lang}` };
+  const crumbs =
+    n !== null && n > 1
+      ? [home, { label: t("viewer.title"), to: pageHref(lang, 1) }, { label: t("viewer.page.crumb", { n }) }]
+      : [home, { label: t("viewer.title") }];
+  return (
+    <>
+      <Breadcrumbs items={crumbs} />
+      <h1>{n !== null ? t("viewer.page.title", { n }) : t("viewer.title")}</h1>
+      {index.kind === "loading" ? <PageSkeleton /> : null}
+      {index.kind === "unavailable" ? (
+        <p className="notice notice-warn" role="alert">
+          {t("viewer.unavailable", { code: index.code })}
+        </p>
+      ) : null}
+      {index.kind === "ok" && n === null ? (
+        <p className="notice notice-warn" role="alert">
+          {t("viewer.notfound", { n: params.n ?? "", total })}
+        </p>
+      ) : null}
+      {index.kind === "ok" && entry && n !== null ? (
+        <>
+          <p className="page-status t-detail">{t(statusKey(entry))}</p>
+          {entry.text_source ? <p className="page-citation t-detail">{t("viewer.citation", { citation: entry.text_source.citation })}</p> : null}
+          <PageNav n={n} total={total} onGo={go} />
+          {entry.status === "ok" ? <PageWithText key={entry.page_id} pageId={entry.page_id} /> : null}
+          {entry.status === "no_text" ? <PageWithoutText key={entry.page_id} entry={entry} /> : null}
+          {entry.status === "invalid" ? (
+            <p className="notice notice-warn" role="alert">
+              {t("viewer.page.invalid")}
+            </p>
+          ) : null}
+        </>
+      ) : null}
+    </>
+  );
+}
+
+/** A page without text: its scan, loaded only for this page, and the reason why there is no text. */
+function PageWithoutText({ entry }: { entry: VolumeEntry }) {
+  const t = useT();
+  const lang = useLang();
+  const [failed, setFailed] = useState(false);
+  return (
+    <section className="notext-page">
+      <p className="notice notice-fixed" role="note">
+        {t("viewer.notext.title")}
+      </p>
+      <p className="t-detail notext-reason">{noTextReason(lang, entry.reason)}</p>
+      {failed ? (
+        <p className="notice notice-warn" role="alert">
+          {t("viewer.image.failed")}
+        </p>
+      ) : entry.image_url ? (
+        <div className="ms-frame notext-frame">
+          <img
+            className="notext-image"
+            src={entry.image_url}
+            alt={t("viewer.notext.alt", { n: entry.n })}
+            width={entry.image?.width}
+            height={entry.image?.height}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            onError={() => {
+              console.error("the scan could not be loaded", entry.image_url);
+              setFailed(true);
+            }}
+          />
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+/** A page with text: the scan with its words, the view, the zoom, the derived text, and the menu of a selection. */
+function PageWithText({ pageId }: { pageId: string }) {
+  const t = useT();
+  const pageState = usePageAnswer(pageId);
   const [params, setParams] = useSearchParams();
   const [view, setView] = useState<"image" | "list">("image");
   const [zoomIndex, setZoomIndex] = useState(0);
@@ -167,14 +286,7 @@ export default function Manuscript() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: t("nav.home"), to: `/${lang}` }, { label: t("viewer.title") }]} />
-      <h1>{t("viewer.title")}</h1>
-      {pageState.kind === "loading" ? (
-        <div className="ms-skeleton" aria-hidden="true">
-          <span className="skeleton-bar skeleton-strip" />
-          <span className="skeleton-bar ms-skeleton-page" />
-        </div>
-      ) : null}
+      {pageState.kind === "loading" ? <PageSkeleton /> : null}
       {pageState.kind === "unavailable" ? (
         <p className="notice notice-warn" role="alert">
           {t("viewer.unavailable", { code: pageState.code })}

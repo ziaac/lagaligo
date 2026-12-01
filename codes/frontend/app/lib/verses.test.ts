@@ -15,7 +15,7 @@ const render = (lang: Lang, node: ReturnType<typeof createElement>) =>
   renderToStaticMarkup(createElement(MemoryRouter, null, createElement(LangProvider, { value: lang }, node)));
 
 function realFile(): VersesFile {
-  const path = join(SOURCES, "resources/manuscript/page-001.verses.json");
+  const path = join(SOURCES, "resources/manuscript/vol1/page-001.verses.json");
   if (!existsSync(path)) throw new Error(`the verses file is not mounted at ${path}`);
   return JSON.parse(readFileSync(path, "utf8")) as VersesFile;
 }
@@ -64,9 +64,9 @@ describe("the real verses of the demo page", () => {
     for (let line = 2; line <= 22; line++) expect(versesForLine(file, line).verses.length, `line ${line}`).toBeGreaterThan(0);
     expect(versesForLine(file, 1).title?.bugis).toBe("IA NAÉ PAMMULANNA SUREQ GALIGOÉ");
   });
-  it("shows each of the 18 verses on two lines on both lines, with a note on each", () => {
+  it("shows each of the 19 verses on two lines on both lines, with a note on each (18 with the first page file)", () => {
     const two = file.verses.filter((v) => v.lines.length === 2);
-    expect(two).toHaveLength(18);
+    expect(two).toHaveLength(19);
     for (const verse of two) {
       expect(versesForLine(file, verse.lines[0]).verses.find((v) => v.verse.n === verse.n)?.notes[0].kind).toBe("continues_on");
       expect(versesForLine(file, verse.lines[1]).verses.find((v) => v.verse.n === verse.n)?.notes[0].kind).toBe("continues_from");

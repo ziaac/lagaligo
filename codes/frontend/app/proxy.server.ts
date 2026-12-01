@@ -75,7 +75,7 @@ export async function forwardToBackend(request: Request): Promise<Response> {
     }
   }
 
-  const headers: Record<string, string> = { accept: image ? "image/jpeg, image/png" : audio ? "audio/wav" : "application/json" };
+  const headers: Record<string, string> = { accept: image ? "image/jpeg, image/png, image/webp" : audio ? "audio/wav" : "application/json" };
   if (body !== undefined) {
     headers["content-type"] = "application/json";
   }

@@ -20,7 +20,7 @@ use sqlx::{PgPool, Row};
 
 use crate::AppState;
 use crate::api::error_with_status;
-use crate::manuscript::LoadResult;
+use crate::volume::Volume;
 
 pub const MAX_BODY_BYTES: usize = 8192;
 pub const MESSAGE_MIN_CHARS: usize = 10;
@@ -131,7 +131,7 @@ fn has_control(text: &str, allow_newline: bool) -> bool {
     text.chars().any(|c| c.is_control() && !(allow_newline && c == '\n'))
 }
 
-fn validate(body: Body, manuscript: &LoadResult) -> Result<Entry, &'static str> {
+fn validate(body: Body, manuscript: &Volume) -> Result<Entry, &'static str> {
     if !KINDS.contains(&body.kind.as_str()) {
         return Err("invalid_kind");
     }
@@ -157,11 +157,9 @@ fn validate(body: Body, manuscript: &LoadResult) -> Result<Entry, &'static str> 
     let (page_id, line_id, word_ids) = match body.context {
         None => (None, None, None),
         Some(context) => {
-            let LoadResult::Valid(loaded) = manuscript else { return Err("invalid_context") };
+            // The context names a page of the volume that has text. Any other page is not a context.
+            let Some(loaded) = manuscript.text_page(&context.page_id) else { return Err("invalid_context") };
             let page = &loaded.page;
-            if context.page_id != page.page_id {
-                return Err("invalid_context");
-            }
             if context.word_ids.len() > MAX_CONTEXT_WORDS {
                 return Err("invalid_context");
             }

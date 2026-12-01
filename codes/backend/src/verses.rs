@@ -37,7 +37,9 @@ pub struct Verse {
 pub struct Verses {
     pub format_version: u8,
     pub page_id: String,
-    pub title: Title,
+    /// The title of the work. Only the first page of the volume has it; on the other pages it is null.
+    #[serde(default)]
+    pub title: Option<Title>,
     pub verses: Vec<Verse>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub method: Option<String>,
@@ -93,7 +95,8 @@ fn text<'a>(map: &'a Map<String, Value>, key: &str, path: &str, max: usize, out:
             out.push(error(&at, "text_too_long", format!("more than {max} characters")));
             None
         }
-        Some(Value::String(s)) if s.chars().any(|c| c.is_control()) => {
+        // A tab is white space, as the edition text was copied. Any other control character is an error.
+        Some(Value::String(s)) if s.chars().any(|c| c.is_control() && c != '\t') => {
             out.push(error(&at, "control_character", "the text has a control character"));
             None
         }
@@ -143,7 +146,13 @@ pub fn validate(value: &Value, page: &Page) -> Vec<Problem> {
             text(title, "bugis", "title", MAX_VERSE_CHARS, &mut out);
             text(title, "id", "title", MAX_VERSE_CHARS, &mut out);
         }
-        None => out.push(error("title", "missing_field", "the title is required")),
+        // The title stands only on the first page of the volume. A page without it says so with null.
+        None if matches!(root.get("title"), Some(Value::Null)) => {}
+        None => out.push(error("title", "missing_field", "the title is required, or null on a page without it")),
+    }
+    // A tab in a text is kept as one space when the verses are served. It is reported, so that it is not silent.
+    for (path, text) in texts_with_tabs(root) {
+        out.push(problem(Severity::Warning, &path, "tab_in_text", format!("a tab in the text is shown as a space: {text:?}")));
     }
 
     match root.get("verses").and_then(Value::as_array) {
@@ -215,6 +224,23 @@ pub fn validate(value: &Value, page: &Page) -> Vec<Problem> {
     out
 }
 
+fn texts_with_tabs(root: &Map<String, Value>) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    for (i, verse) in root.get("verses").and_then(Value::as_array).into_iter().flatten().enumerate() {
+        for key in ["bugis", "id"] {
+            if let Some(s) = verse.get(key).and_then(Value::as_str).filter(|s| s.contains('\t')) {
+                out.push((format!("verses[{i}].{key}"), s.to_string()));
+            }
+        }
+    }
+    out
+}
+
+/// Runs of white space (spaces and tabs) as one space, without white space at the ends.
+fn one_space(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
 /// Validates the bytes of a verses file. Returns the verses only when there is no error.
 pub fn parse(bytes: &[u8], page: &Page) -> (Option<Verses>, Vec<Problem>) {
     if bytes.starts_with(&[0xEF, 0xBB, 0xBF]) {
@@ -233,7 +259,17 @@ pub fn parse(bytes: &[u8], page: &Page) -> (Option<Verses>, Vec<Problem>) {
         return (None, problems);
     }
     match serde_json::from_value::<Verses>(value) {
-        Ok(verses) => (Some(verses), problems),
+        Ok(mut verses) => {
+            for verse in &mut verses.verses {
+                if verse.bugis.contains('\t') {
+                    verse.bugis = one_space(&verse.bugis);
+                }
+                if verse.id.contains('\t') {
+                    verse.id = one_space(&verse.id);
+                }
+            }
+            (Some(verses), problems)
+        }
         Err(e) => {
             let mut problems = problems;
             problems.push(error("", "internal_mismatch", format!("the validator accepted a file that the types reject: {e}")));

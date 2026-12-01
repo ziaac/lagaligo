@@ -193,7 +193,7 @@ fn a_short_stem_needs_evidence_of_weight_three_or_more() {
 fn the_words_of_the_demo_page_typed_as_the_edition_spells_them() {
     let index = Index::load();
     let page: serde_json::Value =
-        serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../resources/manuscript/page-001.json")).unwrap()).unwrap();
+        serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../resources/manuscript/vol1/page-001.json")).unwrap()).unwrap();
     let words: Vec<(String, String)> = page["lines"]
         .as_array()
         .unwrap()

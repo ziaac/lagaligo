@@ -26,7 +26,7 @@ const DISCLAIMER_SOURCES = [
   "docs/modern-spelling.md",
   "docs/affix-rules.md",
   "resources/README.md",
-  "resources/manuscript/page-001.json",
+  "resources/manuscript/vol1/page-001.json",
   ".kiro/steering/product.md",
   "README.md",
   "docs/disclaimer-sources.md",

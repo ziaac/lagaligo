@@ -32,7 +32,32 @@ export type PageSummary = {
   text_source?: TextSource;
 };
 
-export type IndexState = { kind: "loading" } | { kind: "ok"; page: PageSummary } | { kind: "unavailable"; code: string };
+/** One page of the volume as the index lists it. A page without text has its scan and the reason, and nothing else. */
+export type VolumeEntry = {
+  n: number;
+  page_id: string;
+  status: "ok" | "no_text" | "invalid";
+  checked: boolean;
+  image_url?: string;
+  image?: { width: number; height: number };
+  reason?: string;
+  text_source?: TextSource;
+};
+/** `page` is the first page with text: the page that the Disclaimer and the line box of the reader describe. */
+export type IndexState = { kind: "loading" } | { kind: "ok"; page: PageSummary; pages: VolumeEntry[] } | { kind: "unavailable"; code: string };
+
+function isEntry(value: unknown): value is VolumeEntry {
+  const entry = value as VolumeEntry | undefined;
+  return typeof entry?.n === "number" && typeof entry.page_id === "string" && ["ok", "no_text", "invalid"].includes(entry.status);
+}
+
+/** The pages of an index answer, in order, and its first page with text. Null when the answer is not an index. */
+export function readIndex(body: { pages?: unknown[] }): { page: PageSummary; pages: VolumeEntry[] } | null {
+  const pages = body.pages;
+  if (!Array.isArray(pages) || pages.length === 0 || !pages.every(isEntry)) return null;
+  const page = pages.find((p) => (p as VolumeEntry).status === "ok");
+  return isPageSummary(page) ? { page, pages: pages as VolumeEntry[] } : null;
+}
 
 function isPageSummary(value: unknown): value is PageSummary {
   const page = value as PageSummary | undefined;
@@ -78,9 +103,9 @@ export function useManuscriptIndex(): IndexState {
     fetch("/api/manuscript", { signal: controller.signal, headers: { accept: "application/json" } })
       .then(async (response) => {
         const body = (await response.json()) as { pages?: unknown[]; error?: { code?: string } };
-        const page = body.pages?.[0];
-        if (response.ok && isPageSummary(page)) {
-          setState({ kind: "ok", page });
+        const read = response.ok ? readIndex(body) : null;
+        if (read) {
+          setState({ kind: "ok", ...read });
         } else {
           setState({ kind: "unavailable", code: body.error?.code ?? `http_${response.status}` });
         }

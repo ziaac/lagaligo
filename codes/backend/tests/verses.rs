@@ -28,7 +28,7 @@ impl Drop for TempDir {
 }
 
 fn real_dir() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../resources/manuscript")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../resources/manuscript/vol1")
 }
 
 fn real_page() -> Page {
@@ -58,16 +58,16 @@ fn the_real_verses_file_is_accepted_with_the_known_numbers() {
     let parsed = parsed.unwrap_or_else(|| panic!("the real verses file is invalid: {problems:?}"));
     assert!(problems.is_empty());
     assert_eq!(parsed.verses.len(), 43);
-    assert_eq!(parsed.title.line, 1);
-    assert_eq!(parsed.verses.iter().filter(|v| v.lines.len() == 1).count(), 25);
-    assert_eq!(parsed.verses.iter().filter(|v| v.lines.len() == 2).count(), 18);
-    // The citation of the verses file runs to page 65, the one of the Page file to page 64. Both name the same edition.
+    assert_eq!(parsed.title.as_ref().expect("page 1 has the title").line, 1);
+    // The page of volume 1 (2026-12-02) places verse 6 on lines 4 and 5. The first page file placed it on line 4 alone (25 and 18).
+    assert_eq!(parsed.verses.iter().filter(|v| v.lines.len() == 1).count(), 24);
+    assert_eq!(parsed.verses.iter().filter(|v| v.lines.len() == 2).count(), 19);
     assert!(parsed.text_source.citation.contains("pp. 62-65"));
 }
 
 #[test]
 fn the_loader_takes_the_verses_file_for_verses_and_not_for_a_second_page() {
-    match manuscript::load(&real_dir()) {
+    match manuscript::load_file(&real_dir(), &real_dir().join("page-001.json")) {
         LoadResult::Valid(loaded) => {
             assert_eq!(loaded.page.page_id, "nbg188-part1-p001");
             assert!(matches!(loaded.verses, VersesState::Valid(_)));
@@ -204,6 +204,7 @@ async fn the_index_cites_the_pages_of_the_translation_when_the_verses_are_served
     let addr = db.serve_with_manuscript(&absent.0).await;
     let (_, body) = request(&addr, "GET", "/api/manuscript", None).await;
     let citation = body["pages"][0]["text_source"]["citation"].as_str().unwrap().to_string();
-    assert!(citation.ends_with("pp. 62-64"), "without verses the citation of the Page file: {citation}");
+    // The Page file of volume 1 cites the same pages as its verses file (the first page file said pp. 62-64).
+    assert!(citation.ends_with("pp. 62-65"), "without verses the citation of the Page file: {citation}");
     db.cleanup().await;
 }

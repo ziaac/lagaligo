@@ -23,8 +23,8 @@ COPY codes/backend codes/backend
 # Data files that the engine tests read (letters.csv equality test, lexicon measurement).
 COPY resources/lontara-letters/letters.csv resources/lontara-letters/letters.csv
 COPY resources/lexicon/lexicon.jsonl resources/lexicon/lexicon.jsonl
-# The demo page (supplied by the owner): the validator tests read the real Page file and image.
-COPY resources/manuscript resources/manuscript
+# The pages of volume 1 (supplied by the owner): the validator tests read the real files and scans.
+COPY resources/manuscript/vol1 resources/manuscript/vol1
 # The syllable clips and their manifest (supplied by the owner): the letters tests read the real folder.
 COPY resources/lontara-letters/audio_manifest.csv resources/lontara-letters/audio_manifest.csv
 COPY resources/lontara-letters/audio resources/lontara-letters/audio
@@ -56,8 +56,9 @@ COPY --from=builder /app/target/release/import_lexicon /app/import_lexicon
 COPY --from=buildid /build_id_out /app/build_id
 # The lexicon (prepared material, read only). The import is safe to run again, so it runs at every start.
 COPY resources/lexicon/lexicon.jsonl /app/data/lexicon.jsonl
-# The demo page and its image (supplied by the owner). The backend validates them at start.
-COPY resources/manuscript/page-001.json resources/manuscript/page-001.verses.json resources/manuscript/page-001.jpg /app/data/manuscript/
+# The 184 pages of volume 1 with their scans (supplied by the owner, 84 MB). The backend validates them at start and reads a
+# scan from disk when it is asked for. Dokploy Watch Paths of backrust must also have resources/manuscript/**.
+COPY resources/manuscript/vol1/ /app/data/manuscript/
 # Optional override. Normally empty: the backend then reads /app/build_id (written above).
 # The syllable clips (138 files, 10.7 MB) and their manifest, for the letters and sounds page. The backend checks every clip
 # against the SHA-256 of the manifest at start. Dokploy Watch Paths of backrust must also have resources/lontara-letters/**.

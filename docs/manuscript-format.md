@@ -1,6 +1,6 @@
 # Page file format of the manuscript viewer
 
-This file describes the Page file `resources/manuscript/page-001.json` and its image. The validator in `codes/backend/src/manuscript.rs` is the authority. The rules below are the same ones, numbered as in `.kiro/specs/manuscript-viewer/design.md` section 2.5.
+This file describes a Page file of `resources/manuscript/vol1/` (for example `page-001.json`) and its image. The pages of the volume are listed in `index.json` (see `codes/backend/src/volume.rs`); a folder without an index holds one Page file, as the fixtures of the tests do. The validator in `codes/backend/src/manuscript.rs` is the authority. The rules below are the same ones, numbered as in `.kiro/specs/manuscript-viewer/design.md` section 2.5.
 
 Check a file before handing it over: `powershell -File scripts/validate-manuscript.ps1`. It prints every problem and warning, and exits with 1 when there is an error.
 
@@ -9,10 +9,10 @@ Check a file before handing it over: `powershell -File scripts/validate-manuscri
 ```
 resources/manuscript/
   page-001.json     UTF-8, no byte order mark
-  page-001.jpg      JPEG or PNG, at most 8 MB, named in the JSON
+  page-001.jpg      JPEG, PNG or WebP, at most 8 MB, named in the JSON
 ```
 
-The demo shows exactly one page. The folder must hold exactly one `.json` file.
+A folder without `index.json` must hold exactly one `.json` Page file. A volume folder lists its pages in `index.json`: every page with its number (1, 2, 3 without a gap), its id, its status (`ok` or `no_text` with a reason), whether it was checked, and its files. An optional `review` field of a Page file says whether a person compared the lines with the scan (`checked`) and what that means (`meaning`).
 
 ## Coordinates
 

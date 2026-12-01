@@ -374,3 +374,16 @@ html, body, * { scrollbar-width: none; }
 /* The tooltip of a play button shows on hover and on keyboard focus, not after a click, where it would cover the note below. */
 .sound-control .info-tip:focus-within .info-tip-body { display: none; }
 .sound-control .info-tip:hover .info-tip-body, .sound-control .info-tip:has(:focus-visible) .info-tip-body { display: block; }
+
+/* Pages of the volume */
+.page-status, .page-citation { margin: 0.1rem 0 0; }
+.page-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0.9rem 0; }
+.page-nav-step { display: inline-block; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; }
+.page-nav-step.is-disabled { opacity: 0.45; cursor: default; }
+.page-nav-form { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.page-nav-form .mode-option { border: 1px solid var(--line); border-radius: 999px; }
+.page-nav-input { width: 4.5rem; padding: 0.3rem 0.5rem; font-size: 1rem; }
+.page-nav-wrong { flex-basis: 100%; margin: 0; }
+.notext-page { display: grid; gap: 0.6rem; }
+.notext-reason { margin: 0; }
+.notext-image { display: block; width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }

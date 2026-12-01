@@ -19,6 +19,8 @@ export default [
   route("api/*", PROXY),
   ...API_NAMES_SHARED_WITH_PAGES.map((name) => route(`api/${name}`, PROXY, { id: `api-${name}` })),
   route(":lang", "routes/lang-layout.tsx", [index("routes/home.tsx"), ...LANG_PAGES.map((page) => route(page, `routes/${page}.tsx`)),
+    // One page of the manuscript volume. /:lang/manuscript is page 1.
+    route("manuscript/:n", "routes/manuscript.tsx", { id: "manuscript-page" }),
     route("translate", "routes/translate-redirect.tsx"),
   ]),
 ] satisfies RouteConfig;

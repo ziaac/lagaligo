@@ -128,7 +128,7 @@ async fn a_valid_page_shows_ok_and_its_id_in_health() {
     let dir = folder_with(&fixture("v2.json"));
     let addr = db.serve_with_manuscript(&dir.0).await;
     let (_, health) = get(&addr, "/api/health").await;
-    assert_eq!(health["manuscript"], json!({ "status": "ok", "page_id": "fake-v2" }));
+    assert_eq!(health["manuscript"], json!({ "status": "ok", "page_id": "fake-v2", "pages": 1, "pages_with_text": 1, "pages_checked": 0 }));
     db.cleanup().await;
 }
 
@@ -350,10 +350,13 @@ async fn the_image_is_served_with_its_hash_and_answers_304_for_the_same_etag() {
     assert_eq!(status, 200);
     assert_eq!(bytes.len(), on_disk.len());
 
-    // The file on disk changes after the start: the served image stays the validated one.
+    // The file on disk changes after the start: a scan is read when it is asked for, and bytes that are not the validated ones are
+    // never served. The answer says that the page cannot be used.
     std::fs::write(dir.0.join("fake.png"), b"changed after start").unwrap();
-    let (_, _, bytes) = get_raw(&addr, "/api/manuscript/pages/fake-v2/image", &[]).await;
-    assert_eq!(bytes, on_disk);
+    let (status, _, bytes) = get_raw(&addr, "/api/manuscript/pages/fake-v2/image", &[]).await;
+    assert_eq!(status, 503);
+    assert_ne!(bytes, b"changed after start".to_vec());
+    assert!(String::from_utf8_lossy(&bytes).contains("page_invalid"));
     db.cleanup().await;
 }
 
@@ -362,7 +365,7 @@ async fn the_image_is_served_with_its_hash_and_answers_304_for_the_same_etag() {
 #[tokio::test]
 async fn the_real_page_is_served_with_a_marker_on_every_word() {
     let db = TestDb::with_fixture().await;
-    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../resources/manuscript");
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../resources/manuscript/vol1");
     let addr = db.serve_with_manuscript(&dir).await;
     let (status, body) = get(&addr, "/api/manuscript/pages/nbg188-part1-p001").await;
     assert_eq!(status, 200, "{body}");

@@ -53,7 +53,7 @@ fn modern_spelling_against_the_edition_of_the_demo_page() {
     }
 
     let page: serde_json::Value =
-        serde_json::from_str(&std::fs::read_to_string(format!("{root}/manuscript/page-001.json")).expect("page file"))
+        serde_json::from_str(&std::fs::read_to_string(format!("{root}/manuscript/vol1/page-001.json")).expect("page file"))
             .expect("page json");
     let lines = page.pointer("/lines").or_else(|| page.pointer("/page/lines")).and_then(|v| v.as_array()).expect("lines");
 

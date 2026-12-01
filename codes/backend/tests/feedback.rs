@@ -48,7 +48,7 @@ fn page_dir() -> TempDir {
 }
 
 fn real_dir() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../resources/manuscript")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../resources/manuscript/vol1")
 }
 
 fn entry(kind: &str) -> Value {

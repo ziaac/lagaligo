@@ -379,7 +379,7 @@ describe("modern spelling next to the Matthes spelling", () => {
     for (const lang of LANGS) {
       const text = t(lang, "disclaimer.claims.modern");
       expect(text, lang).toContain("docs/modern-spelling.md");
-      for (const n of ["218", "53", "109", "49", "67", "61"]) expect(text, `${lang} ${n}`).toContain(n);
+      for (const n of ["218", "54", "111", "49", "68", "61"]) expect(text, `${lang} ${n}`).toContain(n);
     }
   });
 });

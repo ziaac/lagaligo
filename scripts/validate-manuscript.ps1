@@ -1,4 +1,4 @@
-# Validates resources/manuscript/ with the same validator that the backend runs at start.
+# Validates resources/manuscript/vol1/ (every page of the index) with the same validator that the backend runs at start.
 # Prints every problem and warning. Exit code 0 means no error. Needs Docker.
 # Usage: powershell -File scripts/validate-manuscript.ps1
 $ErrorActionPreference = "Stop"

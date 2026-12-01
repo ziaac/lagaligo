@@ -4,7 +4,7 @@ Learn to read Lontara (the Bugis script) with the help of a deterministic orthog
 
 Live: https://lagaligo.zia.ac (English at `/en`, Indonesian at `/id`)
 
-Status: both specs are built and deployed: the orthography engine with the Words and sentences page, and the manuscript viewer for one page of the Leiden manuscript NBG-Boeg 188.
+Status: both specs are built and deployed: the orthography engine with the Words and sentences page, and the manuscript viewer for the 184 pages of volume 1 of the Leiden manuscript NBG-Boeg 188 (180 with the edition text, 10 of them compared with the scan by a person).
 
 ## What it does
 
@@ -74,7 +74,7 @@ These numbers use the same readings from which the mapping table was derived. Th
 | `codes/engine` | Pure Rust library: letters, mapping table, `encode`, `decode`, evidence ranking, property-based tests |
 | `codes/backend` | Rust service `backrust`: API, PostgreSQL schema, lexicon import, page validator, markers, feedback |
 | `codes/frontend` | React Router app `frontrouter`: viewer, Words and sentences, letters and sounds, disclaimer, privacy and feedback pages, two languages |
-| `resources/` | Prepared materials, read only (lexicon, letter table, audio, glyphs, font, demo page and its image) |
+| `resources/` | Prepared materials, read only (lexicon, letter table, audio, glyphs, font, the pages of volume 1 and their scans) |
 | `scripts/` | Test, measurement and screenshot scripts, and the scripts that prepared the data |
 | `docs/` | Mapping study, measurements, known limits, versions, deploy proof, data documents |
 | `.kiro/` | Steering and the specs |
@@ -83,7 +83,7 @@ Deployment: Dokploy project `lagaligo`, one Dockerfile per service (`docs/dokplo
 
 ## Data and disclosure
 
-The materials in `resources/` (the lexicon, the letter table, the syllable audio, the glyph images, and the demo page file with its image) were prepared outside Kiro, with another coding assistant. They are used as they are and are not changed by the app. How they were made is in `docs/data/`.
+The materials in `resources/` (the lexicon, the letter table, the syllable audio, the glyph images, and the page files of volume 1 with their scans) were prepared outside Kiro, with another coding assistant. They are used as they are and are not changed by the app. How they were made is in `docs/data/`.
 
 A Code Assistant was used for development acceleration and debugging.
 
@@ -93,5 +93,5 @@ Sources: the Matthes dictionary (1874) and the Leiden manuscript NBG-Boeg 188, p
 
 The MIT license covers the code only.
 
-- Text of the demo page (`resources/manuscript/page-001.json`, the fields `edition_latin` and the Lontara derived from it): CC BY-NC 4.0 as stated by oxis.org. Edition: *La Galigo menurut naskah NBG 188*, jilid 1, ed. 2. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre. Jakarta: Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017, pp. 62-64.
+- Text of the manuscript pages (`resources/manuscript/vol1/page-NNN.json` and `page-NNN.verses.json`, the fields `edition_latin`, the translation and the Lontara derived from them): CC BY-NC 4.0 as stated by oxis.org. Edition: *La Galigo menurut naskah NBG 188*, jilid 1, ed. 2. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre. Jakarta: Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017, pp. 62-64.
 - Manuscript image: public domain as stated by Leiden University Libraries.

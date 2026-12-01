@@ -3,7 +3,7 @@ use std::{env, process::ExitCode, time::Duration};
 use lagaligo_backend::import::{ImportError, run_import_file};
 use lagaligo_backend::feedback::HashKey;
 use lagaligo_backend::letters::{self, LettersState};
-use lagaligo_backend::manuscript::{self, LoadResult};
+use lagaligo_backend::volume::{self, PageContent, Volume};
 use lagaligo_backend::{AppState, BUILD_ID_FILE, migrate, pick_build_id, router};
 use sqlx::postgres::PgPoolOptions;
 use tokio::{
@@ -70,7 +70,7 @@ async fn main() -> ExitCode {
     // The demo page. A missing or invalid page never stops the service. Every problem is logged, and
     // GET /api/health shows the status.
     let manuscript_dir = env::var("MANUSCRIPT_DIR").unwrap_or_else(|_| "/app/data/manuscript".to_string());
-    let manuscript = manuscript::load(std::path::Path::new(&manuscript_dir));
+    let manuscript = volume::load(std::path::Path::new(&manuscript_dir));
     log_manuscript(&manuscript);
     let letters_dir = env::var("LETTERS_DIR").unwrap_or_else(|_| "/app/data/letters".to_string());
     let letters = letters::load(std::path::Path::new(&letters_dir));
@@ -173,33 +173,36 @@ fn log_letters(state: &LettersState) {
     }
 }
 
-fn log_manuscript(result: &LoadResult) {
-    match result {
-        LoadResult::Valid(loaded) => {
-            tracing::info!(
-                page = %loaded.page.page_id, lines = loaded.page.lines.len(), words = loaded.page.word_count(),
-                image_sha256 = %loaded.image_sha256, "manuscript page loaded"
-            );
-            for warning in &loaded.warnings {
-                tracing::warn!(problem = %warning, "manuscript page warning");
-            }
-            match &loaded.verses {
-                lagaligo_backend::verses::VersesState::Valid(v) => tracing::info!(verses = v.verses.len(), "verses of the edition loaded"),
-                lagaligo_backend::verses::VersesState::Absent => tracing::warn!("no verses file, the manuscript page shows no edition translation"),
-                lagaligo_backend::verses::VersesState::Invalid(problems) => {
-                    for problem in problems {
-                        tracing::error!(problem = %problem, "verses file is invalid");
+/// What was loaded of the volume. Every invalid page and every problem is named. A page without text is counted, not hidden.
+fn log_manuscript(volume: &Volume) {
+    match volume {
+        Volume::Valid { pages, problems } => {
+            let (text, no_text, invalid, checked) = volume::counts(volume);
+            tracing::info!(pages = pages.len(), text, no_text, invalid, checked, "manuscript volume loaded");
+            for page in pages {
+                match &page.content {
+                    PageContent::Text(loaded) => {
+                        for warning in &loaded.warnings {
+                            tracing::warn!(page = page.n, problem = %warning, "manuscript page warning");
+                        }
+                        if let lagaligo_backend::verses::VersesState::Absent = loaded.verses {
+                            tracing::warn!(page = page.n, "no verses file, this page shows no edition translation");
+                        }
                     }
-                    tracing::error!(count = problems.len(), "verses file is invalid, the verses are off");
+                    PageContent::NoText { reason, .. } => tracing::info!(page = page.n, reason = %reason, "page without text, the scan is shown alone"),
+                    PageContent::Invalid(_) => tracing::error!(page = page.n, "manuscript page is invalid and is not shown"),
                 }
             }
-        }
-        LoadResult::Absent { reason } => tracing::warn!(reason = %reason, "no manuscript page, the viewer is unavailable"),
-        LoadResult::Invalid(problems) => {
             for problem in problems {
-                tracing::error!(problem = %problem, "manuscript page is invalid");
+                tracing::error!(problem = %problem, "manuscript page problem");
             }
-            tracing::error!(count = problems.len(), "manuscript page is invalid, the viewer is unavailable");
+        }
+        Volume::Absent { reason } => tracing::warn!(reason = %reason, "no manuscript, the viewer is unavailable"),
+        Volume::Invalid(problems) => {
+            for problem in problems {
+                tracing::error!(problem = %problem, "manuscript index is invalid");
+            }
+            tracing::error!(count = problems.len(), "manuscript index is invalid, the viewer is unavailable");
         }
     }
 }

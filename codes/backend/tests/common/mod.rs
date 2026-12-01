@@ -118,7 +118,7 @@ impl TestDb {
     pub async fn serve_with_manuscript(&self, dir: &std::path::Path) -> String {
         let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
         let addr = listener.local_addr().expect("addr").to_string();
-        let state = AppState::new(self.pool.clone(), "test-build".into()).with_manuscript(manuscript::load(dir));
+        let state = AppState::new(self.pool.clone(), "test-build".into()).with_manuscript(lagaligo_backend::volume::load(dir));
         serve_state(listener, state);
         addr
     }
@@ -136,7 +136,7 @@ impl TestDb {
         let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
         let addr = listener.local_addr().expect("addr").to_string();
         let state = AppState::new(self.pool.clone(), "test-build".into())
-            .with_manuscript(manuscript::load(dir))
+            .with_manuscript(lagaligo_backend::volume::load(dir))
             .with_feedback(lagaligo_backend::feedback::HashKey::new(key.to_vec()), trust_client_addr);
         serve_state(listener, state);
         addr

@@ -10,6 +10,7 @@ pub mod manuscript;
 pub mod marker;
 pub mod verses;
 pub mod viewer;
+pub mod volume;
 
 use axum::{
     Json, Router,
@@ -27,7 +28,7 @@ pub struct AppState {
     pub pool: PgPool,
     pub build_id: String,
     /// The demo page, loaded and validated at start. It never changes while the service runs.
-    pub manuscript: Arc<manuscript::LoadResult>,
+    pub manuscript: Arc<volume::Volume>,
     /// Secret of the address hash of the feedback rate limit.
     pub feedback_key: feedback::HashKey,
     /// Read the client address from the header the frontend proxy sets. Only safe when the backend is reachable
@@ -45,7 +46,7 @@ impl AppState {
         AppState {
             pool,
             build_id,
-            manuscript: Arc::new(manuscript::LoadResult::Absent { reason: "not loaded".to_string() }),
+            manuscript: Arc::new(volume::Volume::Absent { reason: "not loaded".to_string() }),
             feedback_key: feedback::HashKey::random(),
             trust_client_addr: false,
             latin_index: Arc::new(tokio::sync::OnceCell::new()),
@@ -64,8 +65,9 @@ impl AppState {
         self
     }
 
-    pub fn with_manuscript(mut self, manuscript: manuscript::LoadResult) -> AppState {
-        self.manuscript = Arc::new(manuscript);
+    /// A volume, or one page (`manuscript::load`) as a volume of one page.
+    pub fn with_manuscript(mut self, manuscript: impl Into<volume::Volume>) -> AppState {
+        self.manuscript = Arc::new(manuscript.into());
         self
     }
 }
@@ -74,7 +76,12 @@ impl AppState {
 pub struct ManuscriptHealth {
     /// `ok`, `absent`, or `invalid`. The details of a problem are in the log, not in this answer.
     pub status: &'static str,
+    /// The first page with text.
     pub page_id: Option<String>,
+    /// Pages in the volume, pages with text, and pages that a person compared with the scan.
+    pub pages: usize,
+    pub pages_with_text: usize,
+    pub pages_checked: usize,
 }
 
 #[derive(Serialize)]
@@ -177,12 +184,13 @@ async fn health(State(state): State<AppState>) -> (StatusCode, Json<Health>) {
     }
 }
 
-fn manuscript_health(result: &manuscript::LoadResult) -> ManuscriptHealth {
+fn manuscript_health(volume: &volume::Volume) -> ManuscriptHealth {
+    let (text, _, _, checked) = volume::counts(volume);
     ManuscriptHealth {
-        status: result.status(),
-        page_id: match result {
-            manuscript::LoadResult::Valid(loaded) => Some(loaded.page.page_id.clone()),
-            _ => None,
-        },
+        status: volume.status(),
+        page_id: volume.first_text_page().map(|loaded| loaded.page.page_id.clone()),
+        pages: volume.pages().len(),
+        pages_with_text: text,
+        pages_checked: checked,
     }
 }

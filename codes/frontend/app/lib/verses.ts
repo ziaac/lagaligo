@@ -6,7 +6,8 @@ export type Verse = { n: number; bugis: string; id: string; lines: number[] };
 export type VerseTitle = { line: number; bugis: string; id: string };
 export type VersesFile = {
   page_id: string;
-  title: VerseTitle;
+  /** The title of the work. Only the first page of the volume has it. */
+  title: VerseTitle | null;
   verses: Verse[];
   method?: string;
   text_source: { citation: string; url: string; licence: string };
@@ -42,5 +43,5 @@ export function versesForLine(file: VersesFile, lineNumber: number): { title: Ve
     if (at < verse.lines.length - 1) notes.push({ kind: "continues_on", line: verse.lines[at + 1] });
     verses.push({ verse, notes });
   }
-  return { title: file.title.line === lineNumber ? file.title : null, verses };
+  return { title: file.title && file.title.line === lineNumber ? file.title : null, verses };
 }

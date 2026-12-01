@@ -40,6 +40,4 @@ resources/lontara-letters/*
 !resources/lontara-letters/audio
 !resources/manuscript
 resources/manuscript/*
-!resources/manuscript/page-001.json
-!resources/manuscript/page-001.jpg
-!resources/manuscript/page-001.verses.json
+!resources/manuscript/vol1

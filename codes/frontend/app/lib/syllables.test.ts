@@ -161,7 +161,7 @@ describe("the marks on a text", () => {
 type Page = { lines: { number: number; words: { id: string; kind?: string; lontara?: string | null }[] }[] };
 
 describe("the real page", () => {
-  const file = join(SOURCES, "resources/manuscript/page-001.json");
+  const file = join(SOURCES, "resources/manuscript/vol1/page-001.json");
   const index = buildIndex(data());
 
   it.skipIf(!existsSync(file))("sounds every word of every line, and reports the syllables that have no clip (none today)", () => {

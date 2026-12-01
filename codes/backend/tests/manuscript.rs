@@ -575,12 +575,12 @@ fn load_reports_the_status_words_used_by_health() {
 // ---------------------------------------------------------------- the real Page file
 
 fn real_dir() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../resources/manuscript")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../resources/manuscript/vol1")
 }
 
 #[test]
 fn the_real_page_file_is_accepted_and_has_the_known_numbers() {
-    let loaded = match manuscript::load(&real_dir()) {
+    let loaded = match manuscript::load_file(&real_dir(), &real_dir().join("page-001.json")) {
         LoadResult::Valid(loaded) => loaded,
         LoadResult::Invalid(problems) => panic!("the real Page file is invalid:\n{}", dump(&problems)),
         LoadResult::Absent { reason } => panic!("the real Page file is absent: {reason}"),

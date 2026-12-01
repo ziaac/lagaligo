@@ -36,23 +36,23 @@ For each word of `page-001.json` (218): decode the Lontara with the lexicon evid
 
 | Result | Words |
 |---|---|
-| Exact match | 53 |
+| Exact match | 54 |
 | Differs only by q | 14 |
 | The strongest evidence reading differs, another candidate converts to the edition | 39 |
-| No candidate converts to the edition | 3 |
-| No lexicon evidence, so no comparison | 79 |
+| No candidate converts to the edition | 4 |
+| No lexicon evidence, so no comparison | 77 |
 | Decode out of scope (word starts with a prenasalized letter, `MPA` or `NRA` or `NYCA`) | 6 |
 | Split fragment: `edition_latin` is the whole word, the Lontara is only a piece | 24 |
 | Total | 218 |
 
-53 of 218 words match exactly. Of the 109 words that have evidence and a whole Lontara word, 53 match exactly (49%) and 67 match when q is ignored (61%).
+54 of 218 words match exactly. Of the 111 words that have evidence and a whole Lontara word, 54 match exactly (49%) and 68 match when q is ignored (61%). These numbers are for the page of volume 1 (2026-12-02), which cuts the lines of page 1 again. With the first page file they were 53 of 218, and 53 and 67 of 109.
 
 Causes of the rest:
 
 - Rule wrong: none found by this test. I read every miss that has a strongest reading. Each differs from the edition in the choice of reading, not in how a piece is spelled. This is a reading of 56 cases by one person, not a proof.
 - Engine reading differs (39): the lexicon evidence prefers another reading than the one that the edition uses, for example `rônna` against `rônnang` (final ng) or `lô` against `lê`.
-- No candidate matches (3): `tangngaq` twice and `tijjang`. The engine does not generate the doubled ng or the doubled j that the edition writes.
-- Words without evidence (79): not compared. The top fixed-rule reading is shown only in the test output.
+- No candidate matches (4): `tangngaq` twice and `tijjang`: the engine does not generate the doubled ng or the doubled j that the edition writes. And `pancéq`, now a whole word across two lines: the strongest reading `panjtjê` converts to `panycé`, not to the `nc` of the edition.
+- Words without evidence (77): not compared. The top fixed-rule reading is shown only in the test output.
 - Out of scope (6): the engine has no reading for the first letter. Unrelated to this table.
 
 ## What the page confirms

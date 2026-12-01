@@ -4,11 +4,12 @@ Each statement of `/:lang/disclaimer` (keys `disclaimer.*` in `codes/frontend/ap
 
 | Key | Source | Passage |
 |---|---|---|
-| `disclaimer.app.purpose` | `.kiro/steering/product.md` | A web app for learning to read Lontara (the Bugis script) using one real page of the Leiden manuscript NBG-Boeg 188. |
+| `disclaimer.app.purpose` | `resources/README.md` | The 184 manuscript pages of volume 1 |
+| `disclaimer.app.purpose` | `resources/README.md` | 180 pages with text |
 | `disclaimer.app.engine` | `.kiro/steering/product.md` | The model never decides a reading. Only code decides. |
-| `disclaimer.data.image` | `resources/manuscript/page-001.json` | "rights": "public domain as stated by the holder at download" |
-| `disclaimer.data.text` | `resources/manuscript/page-001.json` | "licence": "CC BY-NC 4.0 as stated by oxis.org" |
-| `disclaimer.data.produced` | `resources/manuscript/page-001.json` | "produced_by": "scripts/manuscript/edition_page.py and build_page_json.py" |
+| `disclaimer.data.image` | `resources/manuscript/vol1/page-001.json` | "rights": "public domain as stated by the holder at download" |
+| `disclaimer.data.text` | `resources/manuscript/vol1/page-001.json` | "licence": "CC BY-NC 4.0 as stated by oxis.org" |
+| `disclaimer.data.produced` | `resources/manuscript/vol1/page-001.json` | "produced_by": "scripts/manuscript/build_pages.py" |
 | `disclaimer.data.method` | `resources/README.md` | cut into lines in proportion to the ink width of each line. Lontara is derived from that Latin by rule (one letter per syllable, final consonants and gemination not written, é = sign E, e = sign AE) |
 | `disclaimer.data.boxes` | `resources/README.md` | Word boxes are shares of the line, not measured. Line boundaries can be off by a few syllables. |
 | `disclaimer.data.models` | `resources/README.md` | They did not agree with each other (mean similarity 0.09 to 0.25), so no model reading is used. |
@@ -45,15 +46,15 @@ Each statement of `/:lang/disclaimer` (keys `disclaimer.*` in `codes/frontend/ap
 | `disclaimer.claims.missed` | `docs/engine-known-limits.md` | a Lontara word that begins with one of them is out of scope |
 | `disclaimer.claims.spelling` | `resources/README.md` | The Latin spelling is Matthes's own (diacritics such as the circumflex, tilde and acute), not modern Bugis spelling. |
 | `disclaimer.claims.spelling` | `.kiro/specs/manuscript-viewer/requirements.md` | THE Edition Latin SHALL NOT be compared with the Matthes spelling or with the candidates |
-| `disclaimer.claims.modern` | `docs/modern-spelling.md` | Of the 109 words that have evidence and a whole Lontara word, 53 match exactly (49%) and 67 match when q is ignored (61%). |
+| `disclaimer.claims.modern` | `docs/modern-spelling.md` | Of the 111 words that have evidence and a whole Lontara word, 54 match exactly (49%) and 68 match when q is ignored (61%). |
 | `disclaimer.claims.modern` | `docs/modern-spelling.md` | The Lontara of the page was derived from the edition's Latin by rule (`transcription.method`). A match is therefore a consistency check of the table against the edition, not an independent proof. |
 | `disclaimer.claims.modern` | `docs/modern-spelling.md` | Every rule is flagged: derived from data and convention, not reviewed by a Lontara reader. |
-| `disclaimer.claims.verses` | `resources/manuscript/page-001.json` | "citation": "La Galigo menurut naskah NBG 188, jilid 1, ed. 2. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre. Jakarta: Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017, pp. 62-64" |
-| `disclaimer.claims.verses` | `resources/manuscript/page-001.json` | "licence": "CC BY-NC 4.0 as stated by oxis.org" |
+| `disclaimer.claims.verses` | `resources/manuscript/vol1/page-001.json` | "citation": "La Galigo menurut naskah NBG 188, jilid 1, ed. 2. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre. Jakarta: Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017, pp. 62-65" |
+| `disclaimer.claims.verses` | `resources/manuscript/vol1/page-001.json` | "licence": "CC BY-NC 4.0 as stated by oxis.org" |
 | `disclaimer.claims.verses` | `resources/README.md` | Text and translation: the 2017 edition (see below), pp. 62 to 65; verse k of the translation pairs with verse k of the Bugis text. |
-| `disclaimer.claims.lookup` | `docs/affix-rules.md` | Of the 218 words, 101 are found as a whole word, 42 only through a stem, and 75 are not found. |
-| `disclaimer.claims.lookup` | `docs/affix-rules.md` | 51 words of the page have a q in the edition spelling (35 different words). |
-| `disclaimer.claims.lookup` | `docs/affix-rules.md` | 32 of them find an entry (20 as a whole word, 12 through a stem). |
+| `disclaimer.claims.lookup` | `docs/affix-rules.md` | Of the 218 words, 101 are found as a whole word, 40 only through a stem, and 77 are not found. |
+| `disclaimer.claims.lookup` | `docs/affix-rules.md` | 50 words of the page have a q in the edition spelling (35 different words; |
+| `disclaimer.claims.lookup` | `docs/affix-rules.md` | 31 of them find an entry (20 as a whole word, 11 through a stem). |
 | `disclaimer.claims.lookup` | `docs/affix-rules.md` | A match is not a meaning of the word in the manuscript. |
 | `disclaimer.claims.lookup` | `docs/affix-rules.md` | Every rule is a convention: no reader of Lontara reviewed it. |
 | `disclaimer.markers.proven` | `.kiro/steering/product.md` | Proven: a fact the code checks itself. |

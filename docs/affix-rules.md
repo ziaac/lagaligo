@@ -68,13 +68,13 @@ Each word is typed as the edition spells it, in lower case (`edition_latin`). No
 | of which level `matthes_folded` | 36 |
 | of which level `modern` | 38 |
 | of which level `modern_loose` | 5 |
-| Found only through a stem | 39 |
-| Nothing found | 78 |
+| Found only through a stem | 40 |
+| Nothing found | 77 |
 | Total | 218 |
 
-Of the 218 words, 101 are found as a whole word, 39 only through a stem, and 78 are not found. Before the rule that a stem of one vowel is never offered, the numbers were 42 and 75: `mua` (twice, as mu- + a) and `riuq` (as ri- + u) lost their cut.
+Of the 218 words, 101 are found as a whole word, 40 only through a stem, and 77 are not found. Before the rule that a stem of one vowel is never offered, the numbers were 42 and 75: `mua` (twice, as mu- + a) and `riuq` (as ri- + u) lost their cut (39 and 78). The page of volume 1 (2026-12-02) cuts the lines of page 1 again: the same 218 words, but a few words are split across lines at other places, which gives 40 and 77.
 
-The q: 51 words of the page have a q in the edition spelling (35 different words). 31 of them find an entry (20 as a whole word, 11 through a stem). All 31 match only because the q is ignored, because no dictionary spelling has a q. 20 words with a q find nothing.
+The q: 50 words of the page have a q in the edition spelling (35 different words; 51 before the new cut of the lines). 31 of them find an entry (20 as a whole word, 11 through a stem). All 31 match only because the q is ignored, because no dictionary spelling has a q. 19 words with a q find nothing.
 
 Words that are found at one level and contradicted at another: for 9 different typed words (`ri`, `to`, `la`, `i`, `o`, `ileq`, `sawé`, `bakké`, `letté`), 29 places on the page, a later level has more entries than the level that won. The first level wins, as the owner asked, so a later level can add entries that are not shown. This is a limit of the order, not a rule.
 

@@ -39,6 +39,16 @@ pub struct Page {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub text_source: Option<TextSource>,
     pub lines: Vec<Line>,
+    /// Whether a person compared the lines of this page with the scan, and what that means. Never a reading by a Lontara reader.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub review: Option<Review>,
+}
+
+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Review {
+    pub checked: bool,
+    pub meaning: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
@@ -389,7 +399,7 @@ pub fn validate(value: &Value, image_dir: Option<&Path>) -> Vec<Problem> {
         "",
         &["format_version", "page_id", "source", "image", "transcription", "lines"],
         &[],
-        &["text_source"],
+        &["text_source", "review"],
     );
     match root.get("page_id") {
         Some(Value::String(id)) if valid_id(id, 40) => {}
@@ -407,10 +417,23 @@ pub fn validate(value: &Value, image_dir: Option<&Path>) -> Vec<Problem> {
         check_transcription(&mut c, transcription);
     }
     check_text_source(&mut c, root);
+    if let Some(review) = root.get("review") {
+        check_review(&mut c, review);
+    }
     if let Some(lines) = root.get("lines") {
         check_lines(&mut c, lines);
     }
     c.problems
+}
+
+/// The review of a page: a flag and the sentence that says what it means.
+fn check_review(c: &mut Checker, review: &Value) {
+    let Some(map) = c.object(review, "review") else { return };
+    c.keys(map, "review", &["checked", "meaning"], &[], &[]);
+    if map.get("checked").is_some_and(|v| !v.is_boolean()) {
+        c.error("review.checked", "wrong_type", "expected true or false");
+    }
+    c.text(map, "meaning", "review", 300);
 }
 
 fn check_source(c: &mut Checker, source: &Map<String, Value>) {
@@ -470,8 +493,8 @@ fn check_image(c: &mut Checker, image: &Map<String, Value>, dir: Option<&Path>) 
         }
     };
     match imagesize::image_type(&bytes) {
-        Ok(imagesize::ImageType::Jpeg | imagesize::ImageType::Png) => {}
-        Ok(_) => c.error("image.file", "image_type_not_supported", "the image must be a JPEG or a PNG file"),
+        Ok(imagesize::ImageType::Jpeg | imagesize::ImageType::Png | imagesize::ImageType::Webp) => {}
+        Ok(_) => c.error("image.file", "image_type_not_supported", "the image must be a JPEG, a PNG or a WebP file"),
         Err(error) => c.error("image.file", "image_unreadable", format!("the image type could not be read: {error}")),
     }
     match imagesize::blob_size(&bytes) {
@@ -848,21 +871,40 @@ fn check_split_pairs(c: &mut Checker, lines: &mut [(u64, String, Vec<WordFacts>)
 pub struct LoadedPage {
     pub page: Page,
     pub image_path: PathBuf,
-    /// The bytes that were validated. The image endpoint serves exactly these bytes.
-    pub image_bytes: Vec<u8>,
+    /// The SHA-256 of the bytes that were validated. The image is read from disk when it is asked for, and the endpoint serves
+    /// it only when its hash is still this one, so that a page of a volume does not keep every scan in memory.
     pub image_sha256: String,
+    /// `image/jpeg`, `image/png` or `image/webp`, from the bytes.
+    pub image_type: &'static str,
     pub warnings: Vec<Problem>,
     /// The verses of the edition next to the page. Their problems never stop the page.
     pub verses: crate::verses::VersesState,
 }
 
 impl LoadedPage {
-    /// `image/jpeg` or `image/png`, from the bytes (the validator accepts only these two).
     pub fn image_content_type(&self) -> &'static str {
-        match imagesize::image_type(&self.image_bytes) {
-            Ok(imagesize::ImageType::Png) => "image/png",
-            _ => "image/jpeg",
-        }
+        self.image_type
+    }
+}
+
+/// `image/jpeg`, `image/png` or `image/webp`, from the bytes (the validator accepts only these three).
+pub fn image_type_of(bytes: &[u8]) -> &'static str {
+    match imagesize::image_type(bytes) {
+        Ok(imagesize::ImageType::Png) => "image/png",
+        Ok(imagesize::ImageType::Webp) => "image/webp",
+        _ => "image/jpeg",
+    }
+}
+
+/// The SHA-256 of some bytes, in lower case hex.
+pub fn sha256_hex(bytes: &[u8]) -> String {
+    Sha256::digest(bytes).iter().map(|byte| format!("{byte:02x}")).collect()
+}
+
+impl LoadedPage {
+    /// Whether this page has been compared with the scan by a person. A page without the field has not.
+    pub fn checked(&self) -> bool {
+        self.page.review.as_ref().is_some_and(|r| r.checked)
     }
 }
 
@@ -944,7 +986,12 @@ pub fn load(dir: &Path) -> LoadResult {
             )]);
         }
     };
-    let bytes = match std::fs::read(&file) {
+    load_file(dir, &file)
+}
+
+/// Loads one Page file of a folder, its image and its verses.
+pub fn load_file(dir: &Path, file: &Path) -> LoadResult {
+    let bytes = match std::fs::read(file) {
         Ok(bytes) => bytes,
         Err(error) => return LoadResult::Invalid(vec![fatal("", "unreadable_file", format!("{}: {error}", file.display()))]),
     };
@@ -955,7 +1002,8 @@ pub fn load(dir: &Path) -> LoadResult {
         Ok(bytes) => bytes,
         Err(error) => return LoadResult::Invalid(vec![fatal("image.file", "unreadable_file", format!("{}: {error}", image_path.display()))]),
     };
-    let image_sha256 = Sha256::digest(&image_bytes).iter().map(|byte| format!("{byte:02x}")).collect();
-    let verses = crate::verses::load(dir, &file, &page);
-    LoadResult::Valid(Box::new(LoadedPage { page, image_path, image_bytes, image_sha256, warnings: problems, verses }))
+    let image_sha256 = sha256_hex(&image_bytes);
+    let image_type = image_type_of(&image_bytes);
+    let verses = crate::verses::load(dir, file, &page);
+    LoadResult::Valid(Box::new(LoadedPage { page, image_path, image_sha256, image_type, warnings: problems, verses }))
 }

@@ -18,45 +18,87 @@ use serde_json::{Value, json};
 
 use crate::AppState;
 use crate::api::{DEFAULT_MAX_CANDIDATES, DecodedWord, decode_one, error_with_status, reason_json};
-use crate::manuscript::{LoadResult, LoadedPage, Page, Split, WordKind};
+use crate::manuscript::{LoadedPage, Page, Split, WordKind};
+use crate::volume::{PageContent, Volume, VolumePage};
 use crate::marker::cap_tier;
 use lagaligo_engine::Tier;
 
-/// The page that is loaded, or the error answer for the reason that it is not.
-fn loaded(state: &AppState) -> Result<&LoadedPage, Response> {
+/// The volume, or the error answer for the reason that it cannot be used.
+fn volume(state: &AppState) -> Result<&Volume, Response> {
     match state.manuscript.as_ref() {
-        LoadResult::Valid(page) => Ok(page),
-        LoadResult::Absent { .. } => Err(error_with_status(StatusCode::SERVICE_UNAVAILABLE, "manuscript_absent")),
-        LoadResult::Invalid(_) => Err(error_with_status(StatusCode::SERVICE_UNAVAILABLE, "manuscript_invalid")),
+        v @ Volume::Valid { .. } => Ok(v),
+        Volume::Absent { .. } => Err(error_with_status(StatusCode::SERVICE_UNAVAILABLE, "manuscript_absent")),
+        Volume::Invalid(_) => Err(error_with_status(StatusCode::SERVICE_UNAVAILABLE, "manuscript_invalid")),
     }
 }
 
-fn find<'a>(state: &'a AppState, page_id: &str) -> Result<&'a LoadedPage, Response> {
-    let page = loaded(state)?;
-    if page.page.page_id == page_id { Ok(page) } else { Err(error_with_status(StatusCode::NOT_FOUND, "page_not_found")) }
+/// A page of the volume by its id, whatever its content.
+fn entry<'a>(state: &'a AppState, page_id: &str) -> Result<&'a VolumePage, Response> {
+    volume(state)?.page(page_id).ok_or_else(|| error_with_status(StatusCode::NOT_FOUND, "page_not_found"))
 }
 
+/// A page with text by its id. A page without text answers 404 `page_has_no_text`, an invalid page 503 `page_invalid`.
+fn find<'a>(state: &'a AppState, page_id: &str) -> Result<&'a LoadedPage, Response> {
+    match &entry(state, page_id)?.content {
+        PageContent::Text(loaded) => Ok(loaded),
+        PageContent::NoText { .. } => Err(error_with_status(StatusCode::NOT_FOUND, "page_has_no_text")),
+        PageContent::Invalid(_) => Err(error_with_status(StatusCode::SERVICE_UNAVAILABLE, "page_invalid")),
+    }
+}
+
+/// The address of the scan of a page, with a part of its hash, so that a new scan is a new address.
+fn image_url(page_id: &str, sha256: &str) -> String {
+    let prefix: String = sha256.chars().take(12).collect();
+    format!("/api/manuscript/pages/{page_id}/image?v={prefix}")
+}
+
+/// Every page of the volume in order: its number, id, status, whether it was checked, and the scan. A page with text also
+/// gives its counts, where it comes from and its citation. Nothing is decoded here.
 pub async fn index_handler(State(state): State<AppState>) -> Response {
-    let loaded = match loaded(&state) {
-        Ok(page) => page,
+    let volume = match volume(&state) {
+        Ok(volume) => volume,
         Err(response) => return response,
     };
-    let page = &loaded.page;
-    Json(json!({ "pages": [{
-        "page_id": page.page_id,
-        "line_count": page.lines.len(),
-        "word_count": page.word_count(),
-        "mark_count": page.mark_count(),
-        // Where the page comes from, as the Page file states it. Read by the Disclaimer page.
-        "source": page.source,
-        "transcription": page.transcription,
-        // The citation of the verses file when the verses are served, because the translation runs further than the text.
-        "text_source": match &loaded.verses {
-            crate::verses::VersesState::Valid(verses) => Some(verses.text_source.clone()),
-            _ => page.text_source.clone(),
-        },
-    }] }))
-    .into_response()
+    let pages: Vec<Value> = volume
+        .pages()
+        .iter()
+        .map(|entry| match &entry.content {
+            PageContent::Text(loaded) => {
+                let page = &loaded.page;
+                json!({
+                    "n": entry.n,
+                    "page_id": page.page_id,
+                    "status": "ok",
+                    "checked": entry.checked,
+                    "image_url": image_url(&page.page_id, &loaded.image_sha256),
+                    "image": { "width": page.image.width, "height": page.image.height },
+                    "line_count": page.lines.len(),
+                    "word_count": page.word_count(),
+                    "mark_count": page.mark_count(),
+                    // Where the page comes from, as the Page file states it. Read by the Disclaimer page.
+                    "source": page.source,
+                    "transcription": page.transcription,
+                    // The citation of the verses file when the verses are served, because the translation runs further.
+                    "text_source": match &loaded.verses {
+                        crate::verses::VersesState::Valid(verses) => Some(verses.text_source.clone()),
+                        _ => page.text_source.clone(),
+                    },
+                })
+            }
+            PageContent::NoText { reason, scan } => json!({
+                "n": entry.n,
+                "page_id": entry.page_id,
+                "status": "no_text",
+                "checked": entry.checked,
+                "reason": reason,
+                "image_url": image_url(&entry.page_id, &scan.sha256),
+                "image": { "width": scan.width, "height": scan.height },
+            }),
+            // An invalid page is listed and says so. Its problems are in the log.
+            PageContent::Invalid(_) => json!({ "n": entry.n, "page_id": entry.page_id, "status": "invalid", "checked": entry.checked }),
+        })
+        .collect();
+    Json(json!({ "pages": pages })).into_response()
 }
 
 pub async fn page_handler(State(state): State<AppState>, Path(page_id): Path<String>) -> Response {
@@ -91,11 +133,16 @@ pub async fn verses_handler(State(state): State<AppState>, Path(page_id): Path<S
     }
 }
 pub async fn image_handler(State(state): State<AppState>, Path(page_id): Path<String>, request_headers: HeaderMap) -> Response {
-    let loaded = match find(&state, &page_id) {
-        Ok(page) => page,
+    let entry = match entry(&state, &page_id) {
+        Ok(entry) => entry,
         Err(response) => return response,
     };
-    let etag = format!("\"{}\"", loaded.image_sha256);
+    let (path, sha256, content_type) = match &entry.content {
+        PageContent::Text(loaded) => (loaded.image_path.clone(), loaded.image_sha256.clone(), loaded.image_content_type()),
+        PageContent::NoText { scan, .. } => (scan.path.clone(), scan.sha256.clone(), scan.content_type),
+        PageContent::Invalid(_) => return error_with_status(StatusCode::SERVICE_UNAVAILABLE, "page_invalid"),
+    };
+    let etag = format!("\"{sha256}\"");
     let mut headers = HeaderMap::new();
     headers.insert(header::ETAG, HeaderValue::from_str(&etag).expect("hex digest is a valid header value"));
     headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("public, max-age=86400"));
@@ -106,8 +153,25 @@ pub async fn image_handler(State(state): State<AppState>, Path(page_id): Path<St
     if matches {
         return (StatusCode::NOT_MODIFIED, headers).into_response();
     }
-    headers.insert(header::CONTENT_TYPE, HeaderValue::from_static(loaded.image_content_type()));
-    (StatusCode::OK, headers, loaded.image_bytes.clone()).into_response()
+    // The scan is read when it is asked for. It is served only when it is still the file that was checked at start.
+    let read = tokio::task::spawn_blocking(move || std::fs::read(&path)).await;
+    let bytes = match read {
+        Ok(Ok(bytes)) if crate::manuscript::sha256_hex(&bytes) == sha256 => bytes,
+        Ok(Ok(_)) => {
+            tracing::error!(page = %page_id, "the scan changed on disk after the start, it is not served");
+            return error_with_status(StatusCode::SERVICE_UNAVAILABLE, "page_invalid");
+        }
+        Ok(Err(error)) => {
+            tracing::error!(page = %page_id, error = %error, "the scan could not be read");
+            return error_with_status(StatusCode::SERVICE_UNAVAILABLE, "page_invalid");
+        }
+        Err(error) => {
+            tracing::error!(page = %page_id, error = %error, "reading the scan failed");
+            return error_with_status(StatusCode::SERVICE_UNAVAILABLE, "page_invalid");
+        }
+    };
+    headers.insert(header::CONTENT_TYPE, HeaderValue::from_static(content_type));
+    (StatusCode::OK, headers, bytes).into_response()
 }
 
 /// Where the decoded text of a word comes from: the word itself, or the joined word of a split pair.
@@ -233,10 +297,12 @@ async fn build_page(state: &AppState, loaded: &LoadedPage) -> Value {
             value["lines"][line_index]["words"][word_index]["reading"] = reading;
         }
     }
-    let prefix: String = loaded.image_sha256.chars().take(12).collect();
+    let number = state.manuscript.page(&page.page_id).map(|entry| entry.n);
     json!({
         "page": value,
-        "image_url": format!("/api/manuscript/pages/{}/image?v={prefix}", page.page_id),
+        "n": number,
+        "checked": loaded.checked(),
+        "image_url": image_url(&page.page_id, &loaded.image_sha256),
         "image_sha256": loaded.image_sha256,
         // Counts of the words that carry a marker. Marks have no marker and are counted apart.
         "marker_counts": {
