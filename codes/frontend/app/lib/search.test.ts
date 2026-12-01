@@ -129,6 +129,15 @@ describe("the results of the search", () => {
     expect(html).toContain('<p class="reading-ref t-detail">Matthes 1874: <span><span lang="nl">Spijzigen</span>, p. 1061</span></p>');
   });
 
+  it("shows the meaning of each result on one small italic line in the language of the page, and the reference under it", () => {
+    const idHtml = plain(render("id", createElement(SearchResults, { words: [word("mau", "whole", [lo])] })));
+    expect(idHtml).toContain('<p class="t-gloss reading-meanings">mau, ingin ');
+    expect(idHtml.indexOf("reading-meanings")).toBeLessThan(idHtml.indexOf("reading-ref"));
+    const enHtml = plain(render("en", createElement(SearchResults, { words: [word("want", "whole", [lo])] })));
+    expect(enHtml).toContain('<p class="t-gloss reading-meanings">want, wish ');
+    expect(enHtml).not.toContain("mau, ingin");
+  });
+
   it("shows five Bugis words and puts the others behind see all, with the count", () => {
     const html = plain(render("en", createElement(SearchResults, { words: [word("x", "whole", many)] })));
     expect(html.match(/class="reading search-row"/g)?.length).toBe(SHOWN_BUGIS_WORDS);

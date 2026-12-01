@@ -5,7 +5,7 @@ import { ReferenceLine } from "~/components/ReferenceLine";
 import { TierIcon } from "~/components/TierIcon";
 import { useLang, useT } from "~/i18n/context";
 import type { EntryInfo, SearchCandidate, SearchWord } from "~/lib/api";
-import { MAX_MEANINGS, readingSentences, references } from "~/lib/reading";
+import { MAX_MEANINGS, glossTexts, readingSentences, references } from "~/lib/reading";
 
 /** The Bugis words of one searched word that are shown at once. The others are behind "see all". */
 export const SHOWN_BUGIS_WORDS = 5;
@@ -13,8 +13,9 @@ export const SHOWN_BUGIS_WORDS = 5;
 /**
  * One Bugis word of the lexicon, on one line like a dictionary: the modern spelling in bold and the Matthes spelling small
  * and muted, the Lontara of the spelling (written by the engine), and the tier icon. Under it, one small muted line with the
- * Dutch headwords and printed pages of the entries that gave the word. The strength of the evidence is in the tooltip of the
- * tier icon. The meaning of the entry is not repeated here: the word was found because its entry has the searched word.
+ * Dutch headwords and printed pages of the entries that gave the word. Between them, the meanings of those entries in the language of
+ * the page, in italics on one line, so that "tidak mau" (téya) is seen as what it means. The strength of the evidence is in the
+ * tooltip of the tier icon.
  */
 export function SearchRow({ candidate, entries }: { candidate: SearchCandidate; entries: Record<string, EntryInfo> }) {
   const t = useT();
@@ -22,10 +23,11 @@ export function SearchRow({ candidate, entries }: { candidate: SearchCandidate; 
   const [open, setOpen] = useState(false);
   const controls = useId();
   const refs = references(candidate, entries);
-  const expandable = refs.length > MAX_MEANINGS;
+  const glosses = glossTexts(lang, candidate, entries);
+  const expandable = glosses.length > MAX_MEANINGS || refs.length > MAX_MEANINGS;
   const toggle = expandable ? (
     <button type="button" className="link-button" aria-expanded={open} aria-controls={controls} onClick={() => setOpen((o) => !o)}>
-      {open ? t("decode.meaning.less") : t("decode.meaning.all", { n: refs.length })}
+      {open ? t("decode.meaning.less") : t("decode.meaning.all", { n: Math.max(glosses.length, refs.length) })}
     </button>
   ) : null;
   return (
@@ -42,7 +44,12 @@ export function SearchRow({ candidate, entries }: { candidate: SearchCandidate; 
         )}
         <TierIcon tier={candidate.tier} note={readingSentences(lang, candidate).join(" ")} />
       </p>
-      <ReferenceLine refs={open ? refs : refs.slice(0, MAX_MEANINGS)}>{toggle}</ReferenceLine>
+      {glosses.length > 0 ? (
+        <p className="t-gloss reading-meanings">
+          {(open ? glosses : glosses.slice(0, MAX_MEANINGS)).join("; ")} {toggle}
+        </p>
+      ) : null}
+      <ReferenceLine refs={open ? refs : refs.slice(0, MAX_MEANINGS)}>{glosses.length === 0 ? toggle : null}</ReferenceLine>
     </li>
   );
 }

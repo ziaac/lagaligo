@@ -4,11 +4,11 @@
 //! memory (8,598 entries and 18,760 readings). The engine decides what matches and how a word is cut into a stem and
 //! affixes. This module only answers "which readings have this key at this level" and writes the answer as JSON.
 //! Everything it returns is flagged: the lexicon was read by models and has not been audited by a person.
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 use lagaligo_engine::{
     AffixTable, EvidenceReading, GlossIndex, LatinConfidence, LontaraStatus, MatchLevel, Piece, Split, SplitsStatus, Tier, WordLookup, encode,
-    group_by_spelling, lookup_word, reading_keys,
+    group_by_spelling, lookup_word, prefer_exact, reading_keys,
 };
 use serde_json::{Value, json};
 use sqlx::{PgPool, Row};
@@ -143,6 +143,7 @@ fn candidates_of(
     readings: &[EvidenceReading],
     rows: &mut HashMap<(String, i32), ReadingRow>,
     entries: &mut BTreeMap<String, Value>,
+    exact: Option<&HashSet<String>>,
 ) -> Vec<Value> {
     let mut keyed: Vec<(&EvidenceReading, String)> = Vec::new();
     for reading in readings {
@@ -159,7 +160,12 @@ fn candidates_of(
         keyed.push((reading, key));
     }
     // The engine groups the readings by spelling and orders them by the strength of the evidence.
-    group_by_spelling(&keyed).iter().map(|c| candidate_json(c, rows)).collect()
+    // In a search by meaning, the words of entries with an exact item come first (see `prefer_exact`).
+    let mut grouped = group_by_spelling(&keyed);
+    if let Some(exact) = exact {
+        grouped = prefer_exact(grouped, |id| exact.contains(id));
+    }
+    grouped.iter().map(|c| candidate_json(c, rows)).collect()
 }
 
 fn piece_json(piece: &Piece, position: &str) -> Value {
@@ -191,7 +197,7 @@ fn split_json(index: &LatinIndex, split: &Split, rows: &mut HashMap<(String, i32
         "stem": split.proposal.stem,
         "carrier": split.proposal.carrier,
         "level": split.found.level.code(),
-        "candidates": candidates_of(index, &split.found.readings, rows, entries),
+        "candidates": candidates_of(index, &split.found.readings, rows, entries, None),
         // A split rests on a rule table that no reader of Lontara has reviewed, and on lexicon evidence. Never higher.
         "tier": Tier::Flagged.code(),
     })
@@ -206,7 +212,7 @@ pub fn lookup_json(index: &LatinIndex, word: &str) -> Value {
     let whole = result.whole.as_ref().map(|found| {
         let keys = lagaligo_engine::word_keys(word);
         let truncated = keys.at(found.level).is_some_and(|k| index.truncated(found.level, k));
-        (candidates_of(index, &found.readings, &mut rows, &mut entries), found.level.code(), truncated)
+        (candidates_of(index, &found.readings, &mut rows, &mut entries, None), found.level.code(), truncated)
     });
     let splits: Vec<Value> = result.splits.iter().take(MAX_SPLITS).map(|s| split_json(index, s, &mut rows, &mut entries)).collect();
     json!({
@@ -242,7 +248,9 @@ impl LatinIndex {
 
 /// The Bugis words for one word of the person, by the meaning in `lang` ("id" or "en"). A word matches the glosses of the
 /// lexicon as a whole word. When no gloss has it as a whole word, the glosses with the word inside a longer word are used and
-/// the answer says `partial`. The words are ordered by the strength of the evidence, nothing else. Everything is flagged:
+/// the answer says `partial`. The words of entries that have the searched word as a whole item of their gloss ("mau" in "mau, ingin")
+/// come first, then the words that have it only inside a phrase ("tidak mau"). Inside each group the order is the strength of the
+/// evidence, nothing else. Everything is flagged:
 /// the glosses are machine translations of the Dutch headword, and no person has audited the lexicon.
 pub fn search_json(index: &LatinIndex, lang: &str, word: &str) -> Value {
     let hits = if lang == "id" { index.gloss_id.find(word) } else { index.gloss_en.find(word) };
@@ -250,7 +258,8 @@ pub fn search_json(index: &LatinIndex, lang: &str, word: &str) -> Value {
         hits.entries.iter().flat_map(|&e| index.entry_readings[e].iter().map(|&at| index.evidence_of(at))).collect();
     let mut rows: HashMap<(String, i32), ReadingRow> = HashMap::new();
     let mut entries: BTreeMap<String, Value> = BTreeMap::new();
-    let all = candidates_of(index, &readings, &mut rows, &mut entries);
+    let exact: HashSet<String> = hits.exact.iter().map(|&e| index.rows[index.entry_readings[e][0]].row.entry_id.clone()).collect();
+    let all = candidates_of(index, &readings, &mut rows, &mut entries, Some(&exact));
     let total = all.len();
     let mut shown: Vec<Value> = all.into_iter().take(SEARCH_LIMIT).collect();
     let mut used: BTreeMap<String, Value> = BTreeMap::new();

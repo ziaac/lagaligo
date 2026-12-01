@@ -1,11 +1,14 @@
 //! Searching the lexicon by the meaning of a word in Indonesian or English (the third mode of the Lontara reader). The
 //! lexicon is read from `lexicon.jsonl`. The words that must be found are asserted. The position of each is printed (run
 //! with --nocapture), and nothing orders the results by a special rule: the order is the strength of the evidence.
+use std::collections::HashSet;
+
 use lagaligo_engine::{
-    Candidate, EvidenceReading, GlossIndex, GlossMatch, LatinConfidence, LontaraStatus, canonical_latin, group_by_spelling, words_of,
+    Candidate, EvidenceReading, GlossIndex, GlossMatch, LatinConfidence, LontaraStatus, canonical_latin, group_by_spelling, prefer_exact, words_of,
 };
 
 struct Entry {
+    id: String,
     headword: String,
     page: i64,
     gloss_en: Option<String>,
@@ -54,6 +57,7 @@ impl Lexicon {
                 ));
             }
             entries.push(Entry {
+                id,
                 headword: value["headword_nl"].as_str().unwrap_or("").to_string(),
                 page: value["printed_page"].as_i64().unwrap_or(0),
                 gloss_en: text(&value["gloss_en"]),
@@ -70,7 +74,9 @@ impl Lexicon {
         let hits = if lang == "id" { self.id.find(word) } else { self.en.find(word) };
         let pairs: Vec<(&EvidenceReading, String)> =
             hits.entries.iter().flat_map(|&i| self.entries[i].readings.iter().map(|(r, k)| (r, k.clone()))).collect();
-        Found { kind: hits.kind, entries: hits.entries.len(), candidates: group_by_spelling(&pairs) }
+        let exact: HashSet<&str> = hits.exact.iter().map(|&i| self.entries[i].id.as_str()).collect();
+        let candidates = prefer_exact(group_by_spelling(&pairs), |id| exact.contains(id));
+        Found { kind: hits.kind, entries: hits.entries.len(), candidates }
     }
 
     fn entry_of(&self, entry_id: &str) -> &Entry {
@@ -177,5 +183,47 @@ fn a_whole_word_never_matches_inside_a_longer_word_in_the_real_lexicon() {
     for entry in hits.entries {
         let gloss = lex.entries[entry].gloss_en.as_deref().unwrap();
         assert!(words_of(gloss).iter().any(|w| w == "eat"), "{gloss}");
+    }
+}
+
+/// The Bugis word at a position, by its normalized spelling.
+fn at(found: &Found, latin: &str) -> Option<usize> {
+    let key = canonical_latin(latin).unwrap_or_else(|_| latin.to_string());
+    found.candidates.iter().position(|c| c.latin == key).map(|p| p + 1)
+}
+
+#[test]
+fn a_meaning_that_is_the_whole_item_comes_before_one_inside_a_phrase() {
+    let lex = Lexicon::load();
+    let mau = lex.search("id", "mau");
+    let lo = at(&mau, "l\u{f3}");
+    let teya = at(&mau, "t\u{ea}ya");
+    println!("id mau: ló at {lo:?}, têya at {teya:?}");
+    assert_eq!(lo, Some(1), "mau finds ló first");
+    assert!(teya.is_some_and(|t| t > 1), "têya (tidak mau) is not above ló: {teya:?}");
+
+    let want = lex.search("en", "want");
+    assert_eq!(at(&want, "l\u{f3}"), Some(1), "want finds ló first");
+
+    let makan = lex.search("id", "makan");
+    assert_eq!(at(&makan, "\u{e2}nre"), Some(1), "makan finds ânre first");
+
+    let eat = lex.search("en", "eat");
+    println!("en eat: ânre at {:?} of {}", at(&eat, "\u{e2}nre"), eat.candidates.len());
+    let food = lex.search("en", "food");
+    println!("en food: ânre at {:?} of {}", at(&food, "\u{e2}nre"), food.candidates.len());
+}
+
+#[test]
+fn every_exact_word_is_above_every_phrase_word_in_the_real_lexicon() {
+    let lex = Lexicon::load();
+    for (lang, word) in [("id", "mau"), ("id", "makan"), ("en", "want"), ("en", "eat"), ("en", "food")] {
+        let hits = if lang == "id" { lex.id.find(word) } else { lex.en.find(word) };
+        let exact: HashSet<&str> = hits.exact.iter().map(|&i| lex.entries[i].id.as_str()).collect();
+        let found = lex.search(lang, word);
+        let flags: Vec<bool> = found.candidates.iter().map(|c| c.evidence.iter().any(|e| exact.contains(e.entry_id.as_str()))).collect();
+        let first_phrase = flags.iter().position(|f| !f).unwrap_or(flags.len());
+        assert!(flags[first_phrase..].iter().all(|f| !f), "{lang} {word}: an exact word below a phrase word");
+        println!("{lang} {word}: {} exact words, then {} phrase words", first_phrase, flags.len() - first_phrase);
     }
 }

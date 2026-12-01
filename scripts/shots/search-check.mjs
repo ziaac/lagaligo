@@ -75,14 +75,26 @@ for (const width of [1100, 390]) {
     await page.close();
 
     // 3. The words that must be found.
-    const musts = lang === "id"
-      ? [["makan", /anr[eê]|\u00e2nre/i, "Spijzigen"], ["mau", /Willen/, "Willen"]]
-      : [["food", /Spijs/, "Spijs"], ["want", /Willen/, "Willen"]];
-    for (const [w, , headword] of musts) {
+    // ló (Willen) and ânre must be the first row. téya ("tidak mau") must not be above ló.
+    const musts = lang === "id" ? [["makan", "Eten"], ["mau", "Willen"]] : [["eat", "Eten"], ["food", "Spijs"], ["want", "Willen"]];
+    for (const [w, headword] of musts) {
       page = await open(browser, width, `/${lang}/read?mode=search&text=${encodeURIComponent(w)}`, ".search-row");
       const rows = await page.evaluate(() => [...document.querySelectorAll(".search-row")].map((r) => r.innerText));
-      const at = rows.findIndex((r) => r.includes(headword));
-      check(at >= 0 && at < 5, `${tag}: "${w}" shows ${headword} in row ${at + 1}`);
+      check(rows[0].includes(headword), `${tag}: "${w}" has ${headword} in the first row`);
+      if (w === "mau") {
+        const teya = rows.findIndex((r) => /t[eé]ya/.test(r));
+        check(teya === -1 || teya > 0, `${tag}: téya is not the first row for "mau" (row ${teya + 1})`);
+        check(rows[0].includes("mau, ingin"), `${tag}: the first row shows the meaning "mau, ingin"`);
+        const first = await page.evaluate(() => { const g = document.querySelector(".search-row .reading-meanings"); return g ? getComputedStyle(g).fontStyle : ""; });
+        check(first === "italic", `${tag}: the meaning is in italics`);
+      }
+      await page.close();
+    }
+    // A word cut into pieces that mean nothing is not cut: ai and ua.
+    for (const w of ["ai", "ua"]) {
+      page = await open(browser, width, `/${lang}/read?mode=latin&text=${w}`, ".result-card");
+      const split = await page.evaluate(() => document.querySelectorAll(".split").length);
+      check(split === 0, `${tag}: "${w}" is not cut into a vowel and an affix`);
       await page.close();
     }
 

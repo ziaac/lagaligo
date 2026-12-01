@@ -28,7 +28,7 @@ pub use encode::{MAX_WORD_CHARS, encode, encode_all, encode_with};
 pub use evidence::{
     EvidenceReading, EvidenceRef, LatinConfidence, LontaraStatus, SkipReason, SkippedEvidence, evidence_weight,
 };
-pub use gloss_search::{GlossHits, GlossIndex, GlossMatch, MIN_PARTIAL_CHARS, group_by_spelling, words_of};
+pub use gloss_search::{GlossHits, GlossIndex, GlossMatch, MIN_PARTIAL_CHARS, group_by_spelling, prefer_exact, words_of};
 pub use lexicon::{DerivedReading, MAX_OUTCOMES, derive_reading};
 pub use lontara::{LontaraSyllable, MAX_SYLLABLES, parse_word, split_words};
 pub use mapping::{MappingTable, Position, RuleStatus};

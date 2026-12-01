@@ -2,7 +2,9 @@
 //! engine gets the glosses as plain data and answers which entries match.
 //!
 //! A word matches a gloss as a whole word, never as a piece of a word: "makan" matches "memberi makan" and does not match
-//! "makanan". Only when no entry matches as a whole word, the entries whose gloss has the word inside a longer word are
+//! "makanan". Among the entries that match as a whole word, some have the word as a whole item of the gloss (an item is
+//! what stands between commas or semicolons: "mau" in "mau, ingin"), and others only inside a phrase ("tidak mau"). The
+//! first kind is marked `exact`, and `prefer_exact` puts the words of those entries above the others. Only when no entry matches as a whole word, the entries whose gloss has the word inside a longer word are
 //! returned, and the answer says it is a partial match. The glosses are machine translations of the Dutch headword, so a
 //! match is a match of words, not a translation. Everything found here is flagged.
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -51,43 +53,56 @@ pub struct GlossHits {
     pub kind: GlossMatch,
     /// The ids of the matching entries, in ascending order, each once.
     pub entries: Vec<usize>,
+    /// The entries, among `entries`, with a gloss item that is the word and nothing else. Empty unless the match is whole.
+    pub exact: Vec<usize>,
 }
 
 /// The words of the glosses of one language, each with the entries that have it.
 #[derive(Debug, Default)]
 pub struct GlossIndex {
     words: BTreeMap<String, BTreeSet<usize>>,
+    /// The items of the glosses (cut at commas and semicolons), folded, with the entries that have them.
+    items: BTreeMap<String, BTreeSet<usize>>,
 }
 
 impl GlossIndex {
     /// `glosses` pairs an entry id with its gloss in one language. An entry without a gloss is simply not given.
     pub fn build<'a>(glosses: impl IntoIterator<Item = (usize, &'a str)>) -> GlossIndex {
         let mut words: BTreeMap<String, BTreeSet<usize>> = BTreeMap::new();
+        let mut items: BTreeMap<String, BTreeSet<usize>> = BTreeMap::new();
         for (entry, gloss) in glosses {
             for word in words_of(gloss) {
                 words.entry(word).or_default().insert(entry);
             }
+            for item in gloss.split([',', ';']) {
+                let key = words_of(item).join(" ");
+                if !key.is_empty() {
+                    items.entry(key).or_default().insert(entry);
+                }
+            }
         }
-        GlossIndex { words }
+        GlossIndex { words, items }
     }
 
     /// The entries for one word of the person. The whole word first, a piece of a longer word only when there is none.
     pub fn find(&self, word: &str) -> GlossHits {
         let word = fold(word.trim());
         if word.is_empty() {
-            return GlossHits { kind: GlossMatch::None, entries: Vec::new() };
+            return GlossHits { kind: GlossMatch::None, entries: Vec::new(), exact: Vec::new() };
         }
         if let Some(entries) = self.words.get(&word) {
-            return GlossHits { kind: GlossMatch::Whole, entries: entries.iter().copied().collect() };
+            let key = words_of(&word).join(" ");
+            let exact = self.items.get(&key).map(|e| e.iter().copied().collect()).unwrap_or_default();
+            return GlossHits { kind: GlossMatch::Whole, entries: entries.iter().copied().collect(), exact };
         }
         if word.chars().count() >= MIN_PARTIAL_CHARS {
             let partial: BTreeSet<usize> =
                 self.words.iter().filter(|(token, _)| token.contains(word.as_str())).flat_map(|(_, entries)| entries.iter().copied()).collect();
             if !partial.is_empty() {
-                return GlossHits { kind: GlossMatch::Partial, entries: partial.into_iter().collect() };
+                return GlossHits { kind: GlossMatch::Partial, entries: partial.into_iter().collect(), exact: Vec::new() };
             }
         }
-        GlossHits { kind: GlossMatch::None, entries: Vec::new() }
+        GlossHits { kind: GlossMatch::None, entries: Vec::new(), exact: Vec::new() }
     }
 }
 
@@ -128,6 +143,13 @@ pub fn group_by_spelling(readings: &[(&EvidenceReading, String)]) -> Vec<Candida
     candidates
 }
 
+/// The words of entries with an exact item first, each group keeping its order (strongest first). The order inside a group
+/// is not changed by anything else. `is_exact` says whether an entry has the searched word as a whole item of its gloss.
+pub fn prefer_exact(mut candidates: Vec<Candidate>, is_exact: impl Fn(&str) -> bool) -> Vec<Candidate> {
+    candidates.sort_by_key(|c| !c.evidence.iter().any(|e| is_exact(&e.entry_id)));
+    candidates
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -140,16 +162,16 @@ mod tests {
     #[test]
     fn a_word_matches_as_a_whole_word_and_not_as_a_piece() {
         let i = index(&["makanan", "memberi makan", "mau, ingin"]);
-        assert_eq!(i.find("makan"), GlossHits { kind: GlossMatch::Whole, entries: vec![1] });
-        assert_eq!(i.find("mau"), GlossHits { kind: GlossMatch::Whole, entries: vec![2] });
+        assert_eq!(i.find("makan"), GlossHits { kind: GlossMatch::Whole, entries: vec![1], exact: vec![] });
+        assert_eq!(i.find("mau"), GlossHits { kind: GlossMatch::Whole, entries: vec![2], exact: vec![2] });
     }
 
     #[test]
     fn a_piece_of_a_longer_word_matches_only_when_no_whole_word_does() {
         let i = index(&["makanan", "minuman"]);
-        assert_eq!(i.find("makan"), GlossHits { kind: GlossMatch::Partial, entries: vec![0] });
+        assert_eq!(i.find("makan"), GlossHits { kind: GlossMatch::Partial, entries: vec![0], exact: vec![] });
         let both = index(&["makanan", "makan"]);
-        assert_eq!(both.find("makan"), GlossHits { kind: GlossMatch::Whole, entries: vec![1] });
+        assert_eq!(both.find("makan"), GlossHits { kind: GlossMatch::Whole, entries: vec![1], exact: vec![1] });
     }
 
     #[test]
@@ -181,6 +203,28 @@ mod tests {
     fn an_entry_is_listed_once_and_in_order() {
         let i = index(&["makan makan", "makan"]);
         assert_eq!(i.find("makan").entries, vec![0, 1]);
+    }
+
+    #[test]
+    fn a_whole_item_of_a_gloss_is_exact_and_a_word_inside_a_phrase_is_not() {
+        let i = index(&["tidak mau", "mau, ingin", "ingin; mau", "mau"]);
+        let hits = i.find("mau");
+        assert_eq!(hits.entries, vec![0, 1, 2, 3]);
+        assert_eq!(hits.exact, vec![1, 2, 3]);
+        // a partial match has no exact entry
+        assert_eq!(index(&["makanan"]).find("makan").exact, Vec::<usize>::new());
+    }
+
+    #[test]
+    fn exact_words_come_first_and_each_group_keeps_its_order() {
+        let strong_phrase = reading("e1", 0, LontaraStatus::Agree);
+        let strong_phrase2 = reading("e2", 0, LontaraStatus::Agree);
+        let weak_exact = reading("e3", 0, LontaraStatus::Unresolved);
+        let mid_exact = reading("e4", 0, LontaraStatus::Resolved);
+        let groups = group_by_spelling(&[(&strong_phrase, "a".into()), (&strong_phrase2, "a".into()), (&weak_exact, "b".into()), (&mid_exact, "c".into())]);
+        assert_eq!(groups.iter().map(|c| c.latin.as_str()).collect::<Vec<_>>(), vec!["a", "c", "b"]);
+        let ordered = prefer_exact(groups, |entry| entry == "e3" || entry == "e4");
+        assert_eq!(ordered.iter().map(|c| c.latin.as_str()).collect::<Vec<_>>(), vec!["c", "b", "a"]);
     }
 
     fn reading(entry: &str, ordinal: u32, status: LontaraStatus) -> EvidenceReading {

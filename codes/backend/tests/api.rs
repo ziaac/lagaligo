@@ -527,3 +527,19 @@ async fn a_plain_u_is_written_in_lontara_through_the_api() {
     assert!(word(&body)["reason"].is_null());
     db.cleanup().await;
 }
+
+#[tokio::test]
+async fn a_meaning_that_is_the_whole_gloss_item_comes_before_one_that_is_only_inside_a_phrase() {
+    let db = TestDb::with_fixture().await;
+    let addr = db.serve().await;
+    // "alms" is the whole gloss of kb_0002_L_003 and only a word of the phrase "end-of-Ramadan alms" of kb_0002_L_004.
+    let body = search_of(&addr, "en", "alms").await;
+    let candidates = word(&body)["candidates"].as_array().unwrap();
+    let entry_of = |c: &Value| c["evidence"][0]["entry_id"].as_str().unwrap().to_string();
+    let order: Vec<String> = candidates.iter().map(entry_of).collect();
+    assert_eq!(order.last().unwrap(), "kb_0002_L_004", "the phrase comes last: {order:?}");
+    assert!(order[..order.len() - 1].iter().all(|e| e == "kb_0002_L_003"), "{order:?}");
+    // the gloss of the entry is sent, so that the page can show the meaning
+    assert_eq!(word(&body)["entries"]["kb_0002_L_004"]["gloss_en"], "end-of-Ramadan alms");
+    db.cleanup().await;
+}
