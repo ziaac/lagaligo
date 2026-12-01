@@ -22,7 +22,7 @@ Order of the owner: the verses first, then the Reader (rename, edition translati
   - [x] 2.3 The visible note of what the Reader does and does not do, in both languages. Main result order: reading with the modern spelling first. _1.4, 1.5_
   - [x] 2.4 The line match box shows the verses of the line with `VerseBox` and the link. Tests: a whole line matches and shows the verses, a part of a line does not, Latin mode, a verse on two lines. _7_
   - [x] 2.6 Meaning of a typed Latin word (Requirement 9): the four levels, the Latin cut with the carried vowel, the lookup in the API, the display, the modern examples, `docs/affix-rules.md`, the Disclaimer claim. The Latin side of 3.1 to 3.3 is done by this task; the Lontara side stays in task 3. _9, 5_
-  - [ ] 2.5 All tests, browser checks, screenshots, push, deploy proof. _8_
+  - [x] 2.5 All tests, browser checks, screenshots, push, deploy proof. _8_
 
 - [ ] 3. Prefix, suffix and clitic finder (Requirement 5)
   - [ ] 3.1 `affix_map.csv` draft with the rules and settings of design 6.1, each form checked to parse as whole syllables, the unstated meanings left empty. Tests of the table (every rule flagged, has a source, a form that parses). _5.1_

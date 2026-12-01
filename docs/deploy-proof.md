@@ -79,3 +79,8 @@ Feedback on production (release check 10.4):
 - Backend: `/api/health` gives `build_id` `f975c68`. `GET /api/manuscript/pages/nbg188-part1-p001/verses` gives 43 verses with the title on line 1. `GET /api/manuscript` cites the edition with "pp. 62-65".
 - Frontend: the served bundle `i18n-B5AKf3sp.js` contains "Indonesian translation (2017 edition)" and "Terjemahan Indonesia (edisi 2017)".
 - Real-browser checks against production, all with 0 problems: `ui-check`, `viewer-check`, `check-menus` (218 menus, 212 with readings, 6 out of scope), `privacy-check`, `shoot` (the feedback submit part is off unless `SUBMIT_FEEDBACK=1`), and `verse-shots` (whole line 1 and 3, one word, EN and ID, 1100 and 390 px).
+
+## Reader and Latin finder on production (learning-path task 2.5), build `9c5adc6`
+- Backend: `/api/health` gives `build_id` `9c5adc6`. `/en/translate?mode=lontara&text=x` answers 301 with `Location: /en/read?mode=lontara&text=x`.
+- Frontend: the served bundle `i18n-Dk6Wvmmc.js` contains "Meaning in the lexicon" and "Lontara reader".
+- Real-browser checks against production, all with 0 problems: `ui-check`, `viewer-check`, `check-menus` (218 menus, 212 with readings, 6 out of scope), `privacy-check`, `shoot`, `verse-shots`, `lookup-check`. Screenshots: `lp-prod-*` in `scripts/shots/out` (ignored by git).
