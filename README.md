@@ -58,7 +58,7 @@ Browser checks (Playwright in Docker, stack running, `BASE=https://lagaligo.zia.
 
 - Engine against 13,994 dictionary readings (Lontara agreed by two models, Latin confidence high): Latin to Lontara equals the stored Lontara for 94.8 percent. Lontara to Latin gives the stored Latin at rank 1 for 54.1 percent without evidence and 68.5 percent with evidence from other entries. These readings are the data the table was derived from, so this is consistency, not accuracy (`docs/engine-measurements.md`).
 - Page 1: 218 words, 212 flagged, 6 out of scope, 0 proven (`docs/viewer-measurements.md`). Modern spelling matches the 2017 edition for 54 of the 111 words with evidence (`docs/modern-spelling.md`).
-- Tests: engine 134 (14 of them property-based, with proptest), backend 157, frontend 291.
+- Tests: engine 134 (14 of them property-based, with proptest), backend 157, frontend 297.
 
 ## Layout
 
