@@ -171,7 +171,7 @@
   "disclaimer.app.purpose": "Aplikasi ini mengajarkan cara membaca Lontara, aksara Bugis, dengan 184 halaman naskah jilid 1 naskah Leiden NBG-Boeg 188. 180 halaman memuat teks edisi; halaman lainnya hanya menampilkan pindaian.",
   "disclaimer.app.engine": "Bacaan berasal dari mesin ortografi deterministik dan tes-tesnya. Hanya kode yang memutuskan bacaan. Aplikasi ini tidak memanggil model apa pun.",
   "disclaimer.data.title": "Asal data",
-  "disclaimer.data.image": "Gambar naskah: {manuscript}, {folio}, dari {holder}. Hak: {rights}. Diunduh pada {retrieved}.",
+  "disclaimer.data.image": "Gambar naskah: {manuscript}, jilid 1, {n} pindaian, dari {holder}. Hak: {rights}. Diunduh pada {retrieved}.",
   "disclaimer.data.citation_pages": "Setiap halaman jilid merujuk halaman edisinya sendiri. Rentang di atas mencakup seluruh jilid.",
   "disclaimer.pages.checked": "Halaman {pages} ({n} halaman): dibandingkan dengan pindaian oleh seseorang.",
   "disclaimer.pages.unchecked": "Halaman {pages} ({n} halaman): dibuat otomatis.",

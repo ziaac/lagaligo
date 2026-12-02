@@ -72,6 +72,7 @@ for (const width of [1100, 390]) {
     await page.waitForSelector("cite", { timeout: 20000 });
     const d = await page.evaluate(() => ({ text: document.querySelector("main").innerText, cite: document.querySelector("cite")?.textContent ?? "" }));
     check(d.text.includes(STATUS[lang].checked) && d.text.includes(STATUS[lang].unchecked), `${tag}: the Disclaimer has both status sentences`);
+    check(d.text.includes(lang === "en" ? "volume 1, 184 scans, from Leiden University Libraries" : "jilid 1, 184 pindaian, dari Leiden University Libraries"), `${tag}: the Disclaimer describes the scans of the whole volume`);
     check(/1-10 \(10 /.test(d.text) && /47, 155, 180, 184 \(4 /.test(d.text), `${tag}: the Disclaimer names the checked pages and the pages without text`);
     check(/pp\. 62-\d{3}$/.test(d.cite) && /CC BY-NC 4\.0/.test(d.text) && /oxis\.org/.test(d.text), `${tag}: the Disclaimer cites the edition over the volume ("${d.cite.slice(-14)}") with the licence of oxis.org`);
     await page.screenshot({ path: `/out/${TAG}-disclaimer-${lang}-${width}.png`, fullPage: true });

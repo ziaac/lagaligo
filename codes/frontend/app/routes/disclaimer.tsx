@@ -90,7 +90,7 @@ function PageProvenance({ page, pages }: { page: PageSummary; pages: VolumeEntry
       <li>
         {t("disclaimer.data.image", {
           manuscript: source.manuscript,
-          folio: source.folio,
+          n: facts.total,
           holder: source.holder,
           rights: source.rights,
           retrieved: source.retrieved_on,

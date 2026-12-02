@@ -171,7 +171,7 @@
   "disclaimer.app.purpose": "The app teaches reading Lontara, the Bugis script, with the 184 manuscript pages of volume 1 of the Leiden manuscript NBG-Boeg 188. 180 pages have the edition text; the others show the scan alone.",
   "disclaimer.app.engine": "Readings come from a deterministic orthography engine and its tests. Only code decides a reading. The app calls no model.",
   "disclaimer.data.title": "Where the data comes from",
-  "disclaimer.data.image": "Manuscript image: {manuscript}, {folio}, from {holder}. Rights: {rights}. Retrieved on {retrieved}.",
+  "disclaimer.data.image": "Manuscript images: {manuscript}, volume 1, {n} scans, from {holder}. Rights: {rights}. Retrieved on {retrieved}.",
   "disclaimer.data.text": "Text of the pages: the edition text, its transcription and its Indonesian translation, and the Lontara derived from them, all taken from oxis.org. Licence: {licence}.",
   "disclaimer.data.citation_pages": "Each page of the volume cites its own pages of the edition. The range above covers the whole volume.",
   "disclaimer.pages.checked": "Pages {pages} ({n} pages): a person compared them with the scan.",
