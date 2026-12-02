@@ -369,6 +369,8 @@ html, body, * { scrollbar-width: none; }
 .word-button.is-sounding { outline: 2px solid var(--accent); outline-offset: 1px; background: rgba(224, 136, 59, 0.22); z-index: 3; }
 .menu-sound { display: grid; gap: 0.4rem; }
 .menu-sound .sound-note { margin: 0; }
+/* In the menu the notes and the actions are smaller than the Lontara, the Latin and the readings, so the reader finds those first. */
+.reading-menu .sound-note, .reading-menu .menu-marker .muted, .reading-menu .word-result > .notice, .reading-menu .menu-actions { font-size: 0.8rem; }
 .menu-line-words { display: inline-flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; }
 .letter-head .sound-control { margin-top: 0.2rem; justify-content: center; }
 .letter-head .sound-status { font-size: 0.7rem; }
