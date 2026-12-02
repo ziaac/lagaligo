@@ -1,5 +1,5 @@
 /** The pages of the volume on the manuscript page: the number in the address, the neighbours, and the reason of a page without text. */
-import { type Lang, type MessageKey, t as translate } from "~/i18n";
+import { type Lang, t as translate } from "~/i18n";
 import type { VolumeEntry } from "./manuscript";
 
 /** The page number of the address, or null when it is not a page of the volume. No number is page 1. */
@@ -39,8 +39,51 @@ export function noTextReason(lang: Lang, reason: string | undefined): string {
   return translate(lang, "viewer.notext.other");
 }
 
-/** The line under the title: whether a person compared the lines with the scan. */
-export function statusKey(entry: Pick<VolumeEntry, "checked" | "status">): MessageKey {
-  if (entry.status === "no_text") return "viewer.status.no_text";
-  return entry.checked ? "viewer.status.checked" : "viewer.status.unchecked";
+
+/** Page numbers as short runs: [1, 2, 3, 5, 7, 8] gives "1-3, 5, 7-8". */
+export function pageRuns(numbers: number[]): string {
+  const sorted = [...new Set(numbers)].sort((a, b) => a - b);
+  const runs: string[] = [];
+  for (let i = 0; i < sorted.length; i += 1) {
+    let j = i;
+    while (j + 1 < sorted.length && sorted[j + 1] === sorted[j] + 1) j += 1;
+    runs.push(i === j ? String(sorted[i]) : `${sorted[i]}-${sorted[j]}`);
+    i = j;
+  }
+  return runs.join(", ");
+}
+
+export interface VolumeFacts {
+  total: number;
+  checked: number[];
+  unchecked: number[];
+  noText: number[];
+  /** The citation of the edition without its pages, and the pages of the edition that the volume covers. Null without a citation. */
+  citation: { stem: string; from: number; to: number; url: string; licence: string } | null;
+}
+
+/**
+ * What the Disclaimer says about the pages of the volume: which were compared with the scan by a person, which were made by script
+ * only, which have no text, and the citation of the edition with the range of its pages. Read from the index, nothing is made up.
+ */
+export function volumeFacts(pages: VolumeEntry[]): VolumeFacts {
+  const withText = pages.filter((p) => p.status === "ok");
+  const found: NonNullable<VolumeFacts["citation"]>[] = [];
+  for (const page of withText) {
+    const source = page.text_source;
+    const match = source ? /^(.*), pp\. (\d+)-(\d+)$/.exec(source.citation) : null;
+    if (!source || !match) continue;
+    found.push({ stem: match[1], from: Number(match[2]), to: Number(match[3]), url: source.url, licence: source.licence });
+  }
+  const citation: VolumeFacts["citation"] =
+    found.length === 0
+      ? null
+      : { ...found[0], from: Math.min(...found.map((c) => c.from)), to: Math.max(...found.map((c) => c.to)) };
+  return {
+    total: pages.length,
+    checked: withText.filter((p) => p.checked).map((p) => p.n),
+    unchecked: withText.filter((p) => !p.checked).map((p) => p.n),
+    noText: pages.filter((p) => p.status === "no_text").map((p) => p.n),
+    citation,
+  };
 }

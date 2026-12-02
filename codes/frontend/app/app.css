@@ -376,7 +376,6 @@ html, body, * { scrollbar-width: none; }
 .sound-control .info-tip:hover .info-tip-body, .sound-control .info-tip:has(:focus-visible) .info-tip-body { display: block; }
 
 /* Pages of the volume */
-.page-status, .page-citation { margin: 0.1rem 0 0; }
 .page-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0.9rem 0; }
 .page-nav-step { display: inline-block; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; }
 .page-nav-step.is-disabled { opacity: 0.45; cursor: default; }

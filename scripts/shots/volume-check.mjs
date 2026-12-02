@@ -1,5 +1,5 @@
 // Checks and screenshots of the pages of volume 1 on the manuscript page, in both languages at 1100 and 390 px: pages 1, 2, 3, 47,
-// 100 and 184, the status line, the citation, the way through the pages (buttons, the number field, the arrow keys), a page
+// 100 and 184, the way through the pages (buttons, the number field, the arrow keys), a page
 // without text, the scan loaded only for the page that is open, and the verses when a line or a word is chosen.
 import { chromium } from "playwright";
 const BASE = process.env.BASE ?? "http://host.docker.internal:3000";
@@ -41,14 +41,14 @@ for (const width of [1100, 390]) {
     };
     // /manuscript is page 1
     let s = await open("/manuscript", ".word-button");
-    check(s.input === "1" && s.status === STATUS[lang].checked && /pp\. 62-65/.test(s.citation), `${tag}: /manuscript opens page 1, checked, with its citation`);
+    check(s.input === "1" && s.status === "" && s.citation === "", `${tag}: /manuscript opens page 1, without the status and citation lines (they are on the Disclaimer)`);
     check(!s.overflow && s.spaced === 0, `${tag}: no sideways scroll, no uppercase or letter spacing`);
     for (const [n, expect] of [[1, "checked"], [2, "checked"], [3, "checked"], [100, "unchecked"]]) {
       scans.length = 0;
       s = await open(`/manuscript/${n}`, ".word-button");
       check(s.title.includes(String(n)) && s.input === String(n), `${tag}: page ${n} opens ("${s.title}")`);
-      check(s.status === STATUS[lang][expect], `${tag}: page ${n} says ${expect}`);
-      check(s.citation.length > 30 && s.words > 50, `${tag}: page ${n} has its citation and ${s.words} words`);
+      void expect;
+      check(s.words > 50, `${tag}: page ${n} has ${s.words} words`);
       if (n > 1) check(s.crumbs.length === 3 && s.crumbs[2].includes(String(n)), `${tag}: page ${n} has a breadcrumb to it (${s.crumbs.join(" / ")})`);
       const own = `nbg188-part1-p${String(n).padStart(3, "0")}`;
       // On a phone the page is a list of words, and no scan is loaded at all.
@@ -67,6 +67,14 @@ for (const width of [1100, 390]) {
       check(scans.length === 1, `${tag}: page ${n} loads one scan (${scans.length})`);
       await page.screenshot({ path: `/out/${TAG}-page${n}-${lang}-${width}.png`, fullPage: false });
     }
+    // the Disclaimer names the checked pages, the pages made by script, the pages without text, and the edition over the volume
+    await page.goto(`${BASE}/${lang}/disclaimer`, { waitUntil: "networkidle" });
+    await page.waitForSelector("cite", { timeout: 20000 });
+    const d = await page.evaluate(() => ({ text: document.querySelector("main").innerText, cite: document.querySelector("cite")?.textContent ?? "" }));
+    check(d.text.includes(STATUS[lang].checked) && d.text.includes(STATUS[lang].unchecked), `${tag}: the Disclaimer has both status sentences`);
+    check(/1-10 \(10 /.test(d.text) && /47, 155, 180, 184 \(4 /.test(d.text), `${tag}: the Disclaimer names the checked pages and the pages without text`);
+    check(/pp\. 62-\d{3}$/.test(d.cite) && /CC BY-NC 4\.0/.test(d.text) && /oxis\.org/.test(d.text), `${tag}: the Disclaimer cites the edition over the volume ("${d.cite.slice(-14)}") with the licence of oxis.org`);
+    await page.screenshot({ path: `/out/${TAG}-disclaimer-${lang}-${width}.png`, fullPage: true });
     // a page that does not exist
     s = await open("/manuscript/185", '[role="alert"]');
     check(/185/.test(s.alert) && /184/.test(s.alert), `${tag}: page 185 does not exist and the volume is named ("${s.alert}")`);

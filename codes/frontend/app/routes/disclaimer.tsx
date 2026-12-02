@@ -4,7 +4,8 @@ import { SkeletonRows } from "~/components/Skeleton";
 import { useLang, useT } from "~/i18n/context";
 import { t as translate, type MessageKey } from "~/i18n";
 import { THRESHOLDS } from "~/lib/limits";
-import { useManuscriptIndex, type PageSummary } from "~/lib/manuscript";
+import { useManuscriptIndex, type PageSummary, type VolumeEntry } from "~/lib/manuscript";
+import { pageRuns, volumeFacts } from "~/lib/volume";
 import type { Route } from "./+types/disclaimer";
 
 export function meta({ params }: Route.MetaArgs) {
@@ -70,10 +71,20 @@ export const SECTIONS: { title: MessageKey; items: MessageKey[] }[] = [
   },
 ];
 
-/** The provenance of the demo page, as stored in the Page file. Values are shown as the file states them. */
-function PageProvenance({ page }: { page: PageSummary }) {
+/**
+ * Where the pages of the volume come from, as the Page files and the index state them: the scans, the edition text with its licence
+ * and its citation over all the pages, which pages a person compared with the scan, and which have no text.
+ */
+/** The citation of the edition over the pages of the volume, in the form of the edition: "..., 2017, pp. 62-640". */
+function citationOf(text: { stem: string; from: number; to: number }): string {
+  return `${text.stem}, pp. ${text.from}-${text.to}`;
+}
+
+function PageProvenance({ page, pages }: { page: PageSummary; pages: VolumeEntry[] }) {
   const t = useT();
-  const { source, transcription, text_source: text } = page;
+  const { source, transcription } = page;
+  const facts = volumeFacts(pages);
+  const text = facts.citation;
   return (
     <ul className="plain-list doc-list">
       <li>
@@ -93,14 +104,26 @@ function PageProvenance({ page }: { page: PageSummary }) {
           {t("disclaimer.data.text", { licence: text.licence })}
           <span className="doc-citation">
             <span className="doc-label">{t("disclaimer.data.citation_label")}</span>
-            <cite>{text.citation}</cite>
+            <cite>{citationOf(text)}</cite>
             <a href={text.url} rel="noreferrer">
               {text.url}
             </a>
           </span>
+          <span className="doc-citation t-detail">{t("disclaimer.data.citation_pages")}</span>
         </li>
       ) : null}
       <li>{t("disclaimer.data.produced", { date: transcription.produced_on, producer: transcription.produced_by })}</li>
+      {facts.checked.length > 0 ? (
+        <li>
+          {t("disclaimer.pages.checked", { pages: pageRuns(facts.checked), n: facts.checked.length })} {t("viewer.status.checked")}
+        </li>
+      ) : null}
+      {facts.unchecked.length > 0 ? (
+        <li>
+          {t("disclaimer.pages.unchecked", { pages: pageRuns(facts.unchecked), n: facts.unchecked.length })} {t("viewer.status.unchecked")}
+        </li>
+      ) : null}
+      {facts.noText.length > 0 ? <li>{t("disclaimer.pages.no_text", { pages: pageRuns(facts.noText), n: facts.noText.length })}</li> : null}
     </ul>
   );
 }
@@ -130,7 +153,7 @@ export default function Disclaimer() {
             index.kind === "loading" ? (
               <SkeletonRows rows={3} />
             ) : index.kind === "ok" ? (
-              <PageProvenance page={index.page} />
+              <PageProvenance page={index.page} pages={index.pages} />
             ) : (
               <p className="notice notice-warn">{t("disclaimer.data.page_unavailable")}</p>
             )

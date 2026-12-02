@@ -104,6 +104,11 @@ describe("Disclaimer page", () => {
       "disclaimer.data.citation_label",
       "disclaimer.data.produced",
       "disclaimer.data.page_unavailable",
+      // Keys rendered from the index of the volume in the same page.
+      "disclaimer.data.citation_pages",
+      "disclaimer.pages.checked",
+      "disclaimer.pages.unchecked",
+      "disclaimer.pages.no_text",
     ]);
     expect(disclaimerKeys(en).filter((k) => !used.has(k) && !k.startsWith("home."))).toEqual([]);
   });

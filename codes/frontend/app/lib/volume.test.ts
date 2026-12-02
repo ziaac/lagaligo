@@ -12,7 +12,10 @@ import en from "~/i18n/en.json";
 import id from "~/i18n/id.json";
 import routes from "~/routes";
 import { readIndex } from "./manuscript";
-import { neighbours, noTextReason, pageHref, pageNumber, statusKey, typedPage } from "./volume";
+import { createElement as h } from "react";
+import Disclaimer from "~/routes/disclaimer";
+import type { VolumeEntry } from "./manuscript";
+import { neighbours, noTextReason, pageHref, pageNumber, pageRuns, typedPage, volumeFacts } from "./volume";
 
 const SOURCES = process.env.SOURCES_DIR ?? "/sources";
 const INDEX = join(SOURCES, "resources/manuscript/vol1/index.json");
@@ -82,11 +85,50 @@ describe("the way through the pages", () => {
   });
 });
 
-describe("the line under the title", () => {
+describe("what the Disclaimer says about the pages", () => {
+  const source = { citation: "", url: "https://oxis.org/", licence: "CC BY-NC 4.0 as stated by oxis.org" };
+  const stem = "La Galigo menurut naskah NBG 188, jilid 1, ed. 2. Jakarta, 2017";
+  const entry = (n: number, status: VolumeEntry["status"], checked: boolean, pp?: string): VolumeEntry => ({
+    n,
+    page_id: `p${n}`,
+    status,
+    checked,
+    ...(pp ? { text_source: { ...source, citation: `${stem}, pp. ${pp}` } } : {}),
+  });
+
+  it("writes page numbers as short runs", () => {
+    expect(pageRuns([1, 2, 3, 5, 7, 8])).toBe("1-3, 5, 7-8");
+    expect(pageRuns([47, 155, 180, 184])).toBe("47, 155, 180, 184");
+    expect(pageRuns([])).toBe("");
+  });
+
+  it("names the checked pages, the pages made by script, the pages without text, and the range of the edition over the volume", () => {
+    const facts = volumeFacts([entry(1, "ok", true, "62-65"), entry(2, "ok", true, "65-69"), entry(3, "ok", false, "69-72"), entry(4, "no_text", false)]);
+    expect(facts.checked).toEqual([1, 2]);
+    expect(facts.unchecked).toEqual([3]);
+    expect(facts.noText).toEqual([4]);
+    expect(facts.citation).toEqual({ stem, from: 62, to: 72, url: source.url, licence: source.licence });
+  });
+
+  it("has no citation when no page cites the edition", () => {
+    expect(volumeFacts([entry(1, "no_text", false)]).citation).toBeNull();
+  });
+
+  it.skipIf(!existsSync(INDEX))("gives the real numbers of volume 1: 10 checked, 170 made by script, 4 without text", () => {
+    const index = JSON.parse(readFileSync(INDEX, "utf8")) as { pages: VolumeEntry[] };
+    const facts = volumeFacts(index.pages);
+    expect([facts.checked.length, facts.unchecked.length, facts.noText.length]).toEqual([10, 170, 4]);
+    expect(facts.noText).toEqual([47, 155, 180, 184]);
+  });
+
+  it("is shown on the Disclaimer page and not on the manuscript page", () => {
+    const manuscript = readFileSync(new URL("../routes/manuscript.tsx", import.meta.url), "utf8");
+    expect(manuscript).not.toMatch(/viewer\.status\.|text_source\.citation/);
+    const html = render("id", h(Disclaimer));
+    expect(html).toContain(t("id", "nav.disclaimer"));
+  });
+
   it("says checked or made by script, as the owner wrote it, in both languages", () => {
-    expect(statusKey({ checked: true, status: "ok" })).toBe("viewer.status.checked");
-    expect(statusKey({ checked: false, status: "ok" })).toBe("viewer.status.unchecked");
-    expect(statusKey({ checked: false, status: "no_text" })).toBe("viewer.status.no_text");
     expect(t("id", "viewer.status.checked")).toBe("Diperiksa: posisi baris dan huruf awal/akhir dibandingkan dengan pindaian. Bukan pembacaan oleh pembaca Lontara.");
     expect(t("en", "viewer.status.checked")).toBe("Checked: line positions and first and last letters compared with the scan. Not a reading by a Lontara reader.");
     expect(t("id", "viewer.status.unchecked")).toBe("Dibuat otomatis, belum diperiksa. Baris dan teks bisa meleset.");

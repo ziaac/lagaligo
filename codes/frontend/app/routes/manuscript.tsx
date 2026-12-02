@@ -10,7 +10,7 @@ import { wordDomId } from "~/components/WordButton";
 import { useLang, useT } from "~/i18n/context";
 import { t as translate } from "~/i18n";
 import { useManuscriptIndex, type VolumeEntry } from "~/lib/manuscript";
-import { neighbours, noTextReason, pageHref, pageNumber, statusKey } from "~/lib/volume";
+import { neighbours, noTextReason, pageHref, pageNumber } from "~/lib/volume";
 import {
   ZOOM_LEVELS,
   countMarkers,
@@ -69,8 +69,8 @@ function PageSkeleton() {
 
 /**
  * The manuscript page: one page of volume 1 at a time, chosen by the number in the address (`/manuscript/:n`, `/manuscript` is
- * page 1). Above the page: its number, whether a person compared it with the scan, the citation of the edition, and the way to
- * the page before and after. A page without text shows its scan alone and says why.
+ * page 1). Above the page: its number and the way to the page before and after. A page without text shows its scan alone and says
+ * why. Which pages a person compared with the scan, the citation of the edition and the licence are on the Disclaimer page.
  */
 export default function Manuscript() {
   const t = useT();
@@ -127,8 +127,6 @@ export default function Manuscript() {
       ) : null}
       {index.kind === "ok" && entry && n !== null ? (
         <>
-          <p className="page-status t-detail">{t(statusKey(entry))}</p>
-          {entry.text_source ? <p className="page-citation t-detail">{t("viewer.citation", { citation: entry.text_source.citation })}</p> : null}
           <PageNav n={n} total={total} onGo={go} />
           {entry.status === "ok" ? <PageWithText key={entry.page_id} pageId={entry.page_id} /> : null}
           {entry.status === "no_text" ? <PageWithoutText key={entry.page_id} entry={entry} /> : null}
