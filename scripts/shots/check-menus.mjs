@@ -48,7 +48,8 @@ for (const id of ids) {
   await menu.waitFor();
   // Wait until the Engine answer is shown (no skeleton left).
   await page.waitForFunction(() => !document.querySelector(".reading-menu .skeleton-bar"), null, { timeout: 15000 });
-  const labels = await menu.locator("dt").allInnerTexts();
+  // The label text without the icons beside it (the tier icon of the Lontara, the (i) of the readings).
+  const labels = await menu.locator("dt").evaluateAll((els) => els.map((e) => (e.firstChild?.textContent ?? "").trim()));
   const text = await menu.innerText();
   tally.words += 1;
   if (word.kind !== "mark") {
@@ -57,7 +58,6 @@ for (const id of ids) {
     if (!labels.includes(en["viewer.menu.edition"])) problems.push(`${id}: no edition label`);
     const latin = await menu.locator(".ed-latin .latin-chip").first().innerText().catch(() => "");
     if (latin !== word.edition_latin) problems.push(`${id}: edition Latin "${latin}" is not the stored "${word.edition_latin}"`);
-    if (!text.includes(en["viewer.edition.label"])) problems.push(`${id}: no edition source label`);
     if (!labels.includes(en["viewer.menu.engine"])) problems.push(`${id}: no engine label`);
     const candidates = await menu.locator(".reading").count();
     const oos = await menu.locator(".notice-oos").count();

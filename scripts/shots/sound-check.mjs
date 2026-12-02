@@ -66,15 +66,15 @@ for (const width of [1100, 390]) {
     await page.goto(`${BASE}/${lang}/read?mode=lontara&text=${encodeURIComponent(MA_NRE)}`, { waitUntil: "networkidle" });
     await page.waitForSelector(".sound-button");
     const a = await page.evaluate(() => ({
-      notes: document.querySelectorAll(".sound-note").length,
-      noteText: document.querySelector(".sound-note")?.innerText,
+      notes: document.querySelectorAll(".notice.sound-note, .sound-note").length,
+      noteText: document.querySelector(".sound-control .sound-tip-note")?.textContent,
       buttons: document.querySelectorAll(".sound-button").length,
       label: document.querySelector(".sound-button")?.getAttribute("aria-label"),
-      tip: document.querySelector(".sound-control .info-tip-body")?.textContent,
+      tip: document.querySelector(".sound-control .info-tip-body")?.firstChild?.textContent,
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
       spaced: [...document.querySelectorAll("body *")].filter((e) => getComputedStyle(e).textTransform === "uppercase" || getComputedStyle(e).letterSpacing !== "normal").length,
     }));
-    check(a.notes === 1 && a.noteText === NOTE[lang], `${tag}: the sentence about the sound is shown once, as written`);
+    check(a.notes === 0 && a.noteText === NOTE[lang], `${tag}: the sentence about the sound is in the tooltip of the button, as written, and not as a note on the page`);
     check(a.buttons === 1 && a.label === TIP[lang] && a.tip === TIP[lang], `${tag}: one play button with the tooltip "${a.tip}"`);
     check(!a.overflow && a.spaced === 0, `${tag}: no sideways scroll, no uppercase or letter spacing`);
     check(requests.length === 0 && (await spy(page)).started.length === 0, `${tag}: no clip is loaded or played before the press`);
@@ -102,7 +102,7 @@ for (const width of [1100, 390]) {
   await page.goto(`${BASE}/en/read?mode=latin&text=${encodeURIComponent("manre meloka")}`, { waitUntil: "networkidle" });
   await page.waitForSelector(".sound-button");
   check((await page.locator(".sound-button").count()) === 2, `${tag}: every Lontara word has its own play button (2)`);
-  check((await page.locator(".sound-note").count()) === 1, `${tag}: and the sentence is shown once`);
+  check((await page.locator(".sound-tip-note").count()) === 2, `${tag}: and each tooltip says what the sound is`);
   await page.locator(".sound-button").nth(0).click();
   await sleep(500);
   const label = await page.locator(".sound-button").nth(0).getAttribute("aria-label");
@@ -136,7 +136,7 @@ for (const width of [1100, 390]) {
   const { browser, page, requests } = await browserOf(chromium, 390);
   await page.goto(`${BASE}/en/letters`, { waitUntil: "networkidle" });
   await page.waitForSelector(".sound-button");
-  check((await page.locator(".sound-note").count()) === 1, `${tag}: the sentence about the sound is shown once on the table page`);
+  check((await page.locator(".letters-source p", { hasText: NOTE.en }).count()) === 1, `${tag}: the sentence about the sound is in the section on where the sound comes from`);
   const rows = await page.locator(".letter-grid tbody tr").count();
   const buttons = await page.locator(".letter-head .sound-button").count();
   check(rows === 23 && buttons === 23, `${tag}: every one of the ${rows} rows has its play button (${buttons})`);
@@ -178,7 +178,7 @@ for (const width of [1100, 390]) {
   await page.locator(".line-button", { hasText: /^2$/ }).first().click();
   await page.waitForSelector(".reading-menu");
   await sleep(400);
-  check((await page.locator(".menu-sound .sound-note").count()) === 1, `${tag}: the menu shows the sentence about the sound once`);
+  check((await page.locator(".menu-sound .sound-tip-note").count()) === 1 && (await page.locator(".reading-menu .notice:not(.notice-oos)").count()) === 0, `${tag}: the menu has the sentence about the sound in the tooltip and no note box`);
   check((await page.locator(".menu-sound .sound-button").count()) === 1, `${tag}: and one play button for the line`);
   check(requests.length === 0, `${tag}: nothing is loaded before the press`);
   await page.screenshot({ path: `/out/${TAG}-manuscript-menu.png` });
@@ -260,7 +260,7 @@ for (const width of [1100, 390]) {
   const { browser, page, requests } = await browserOf(firefox, 1100);
   await page.goto(`${BASE}/en/read?mode=lontara&text=${encodeURIComponent(MA_NRE)}`, { waitUntil: "networkidle" });
   await page.waitForSelector(".sound-button");
-  check((await page.locator(".sound-note").count()) === 1, `${tag}: the sentence is shown once`);
+  check((await page.locator(".sound-tip-note").count()) === 1, `${tag}: the sentence is in the tooltip`);
   check(requests.length === 0, `${tag}: no clip is loaded before the press`);
   await page.locator(".sound-button").first().click();
   await sleep(2500);

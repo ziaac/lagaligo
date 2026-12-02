@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { InfoTip } from "~/components/InfoTip";
 import { SoundControl } from "~/components/SoundControl";
 import { SoundingText } from "~/components/SoundingText";
 import { ReadingSpelling } from "~/components/ReadingSpelling";
@@ -109,16 +110,16 @@ export function SearchWordCard({ word, index }: { word: SearchWord; index: numbe
 }
 
 /**
- * All searched words of a text: the one sentence about the glosses and about word search (once, above the results), then
+ * All searched words of a text: one heading whose (i) holds the sentence about the glosses and about word search, then
  * one card per word, in the order typed.
  */
 export function SearchResults({ words }: { words: SearchWord[] }) {
   const t = useT();
   return (
     <>
-      <p className="notice notice-fixed" role="note">
-        {t("search.note")}
-      </p>
+      <h3 className="readings-heading">
+        {t("search.results.title")} <InfoTip text={t("search.note")} />
+      </h3>
       {words.map((word, i) => (
         <SearchWordCard key={`${i}-${word.input}`} word={word} index={i} />
       ))}

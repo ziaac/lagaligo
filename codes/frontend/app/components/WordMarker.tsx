@@ -10,7 +10,7 @@ export function useMarkerTip() {
 }
 
 /**
- * The small mark of a word's honesty tier on the page: the same shapes and colors as TierBadge, without the name.
+ * The small mark of a word's honesty tier on the page: the same shapes and colors as TierIcon.
  * It shows the tier it receives and never computes one. The name is in the accessible name of the word and in the menu.
  */
 export function WordMarker({ tier }: { tier: Tier }) {

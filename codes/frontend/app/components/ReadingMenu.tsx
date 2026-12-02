@@ -1,10 +1,11 @@
 import { useEffect, useId, useRef, type KeyboardEvent } from "react";
 import { Link } from "react-router";
 import { EdLatin } from "~/components/EdLatin";
-import { SoundControl, SoundNote } from "~/components/SoundControl";
+import { InfoTip } from "~/components/InfoTip";
+import { SoundControl } from "~/components/SoundControl";
 import { SoundingText } from "~/components/SoundingText";
 import { SelectionSkeleton, WordResult, useSelectionDecode } from "~/components/SelectionResult";
-import { TierBadge } from "~/components/TierBadge";
+import { TierIcon } from "~/components/TierIcon";
 import { VerseBox, VerseLine } from "~/components/VerseBox";
 import { useLang, useT } from "~/i18n/context";
 import {
@@ -24,13 +25,18 @@ type Props = {
   onClose: () => void;
 };
 
+/** A short reason ("derived from the edition, not checked") as a sentence for a tooltip. */
+function sentence(text: string): string {
+  return text ? `${text.charAt(0).toUpperCase()}${text.slice(1)}.` : text;
+}
 const FOCUSABLE = "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])";
 /** What answers its own click. A click on one of these never closes the menu, a click on empty space does. */
 const OWN_CLICK = "button, a[href], input, select, textarea, label, summary, [role='button'], [role='radio']";
 
 /**
- * The menu of a word, a phrase, or a line: the derived Lontara, the Latin of the edition, and the Engine readings,
- * each with its own label, and the actions. A side panel on wide screens, a sheet at the bottom on narrow ones.
+ * The menu of a word, a phrase, or a line: the derived Lontara, the Latin of the edition, and the possible readings,
+ * each with its own label, and the actions. Explanations sit in the tooltips: the marker of a word on the tier icon of its
+ * Lontara, the order of the readings in the (i) of their label, the note about the sound on the speaker button. A side panel on wide screens, a sheet at the bottom on narrow ones.
  * Focus stays inside while it is open, and Escape closes it. The menu does not block the page behind it: the wheel, the touch
  * and a drag move the manuscript while the menu is open, and a click on empty space closes the menu.
  */
@@ -125,7 +131,6 @@ export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
         {playable.length > 0 ? (
           <div className="menu-sound">
             <SoundControl id={`selection:${words.map((w) => w.id).join("+")}`} parts={playable} />
-            <SoundNote />
           </div>
         ) : null}
         {words.length > 1 ? (
@@ -142,17 +147,16 @@ export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
         ) : null}
 
         {isWholeLine ? <VerseBox pageId={page.page_id} lineNumber={line.number} /> : null}
-        {words.map((word) => (
+        {words.map((word) => {
+          const decoded = state.kind === "ok" ? state.words.find((d) => d.input === word.reading?.decoded_text) : undefined;
+          return (
           <section key={word.id} className="menu-word">
             {words.length > 1 ? <h3 className="menu-word-title">{t("viewer.menu.word", { n: line.words.indexOf(word) + 1 })}</h3> : null}
-            {word.reading ? (
-              <p className="menu-marker">
-                <TierBadge tier={word.reading.marker_tier} />
-                <span className="muted">{t(`viewer.reason.${word.reading.marker_reason}`)}</span>
-              </p>
-            ) : null}
             <dl className="menu-facts">
-              <dt className="field-label">{isMark(word) ? t("viewer.menu.mark") : t(`viewer.menu.lontara.${page.transcription.status}`)}</dt>
+              <dt className="field-label">
+                {isMark(word) ? t("viewer.menu.mark") : t(`viewer.menu.lontara.${page.transcription.status}`)}
+                {word.reading ? <TierIcon tier={word.reading.marker_tier} note={sentence(t(`viewer.reason.${word.reading.marker_reason}`))} /> : null}
+              </dt>
               <dd>{word.lontara ? <SoundingText group={word.id} text={word.lontara} large /> : <span className="muted">{t("viewer.reason.not_transcribed")}</span>}</dd>
               {word.edition_latin ? (
                 <>
@@ -168,7 +172,10 @@ export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
                   <dd lang="en">{word.note}</dd>
                 </>
               ) : null}
-              <dt className="field-label">{t("viewer.menu.engine")}</dt>
+              <dt className="field-label">
+                {t("viewer.menu.engine")}
+                {decoded && !decoded.reason ? <InfoTip text={t(decoded.order_is_fixed_rule_only ? "decode.order.fixed" : "decode.order.evidence")} /> : null}
+              </dt>
               <dd>
                 {state.kind === "loading" ? <SelectionSkeleton /> : null}
                 {state.kind === "error" ? (
@@ -179,11 +186,12 @@ export function ReadingMenu({ page, selection, onChange, onClose }: Props) {
                     </button>
                   </div>
                 ) : null}
-                {state.kind === "ok" ? <WordResult word={word} decoded={state.words.find((d) => d.input === word.reading?.decoded_text)} /> : null}
+                {state.kind === "ok" ? <WordResult word={word} decoded={decoded} /> : null}
               </dd>
             </dl>
           </section>
-        ))}
+          );
+        })}
 
         {!isWholeLine ? <VerseLine pageId={page.page_id} lineNumber={line.number} /> : null}
         <nav className="menu-actions" aria-label={t("viewer.menu.actions")}>

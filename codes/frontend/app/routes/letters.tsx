@@ -2,7 +2,6 @@ import { Link } from "react-router";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { InfoTip } from "~/components/InfoTip";
 import { SkeletonLetters } from "~/components/Skeleton";
-import { SoundNote } from "~/components/SoundControl";
 import { SoundSource } from "~/components/SoundSource";
 import { SyllableTable } from "~/components/SyllableTable";
 import { TierIcon } from "~/components/TierIcon";
@@ -47,7 +46,6 @@ export default function Letters() {
       ) : null}
       {state.kind === "ready" ? (
         <>
-          <SoundNote />
           <SyllableTable data={state.data} playing={audio.playing} onPlay={audio.play} />
           {audio.failed ? (
             <p className="notice notice-warn" role="status">

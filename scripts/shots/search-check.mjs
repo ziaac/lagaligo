@@ -59,7 +59,8 @@ for (const width of [1100, 390]) {
     }));
     const s = await page.evaluate(STATS);
     check(a.cards === 2, `${tag}: "${own}" gives two groups (${a.cards})`);
-    check(a.text.split(NOTE[lang]).length - 1 === 1, `${tag}: the sentence about the meanings is shown once`);
+    const tips = await page.locator(".readings-heading .info-tip-body").allTextContents();
+    check(tips.length === 1 && tips[0] === NOTE[lang] && !a.text.includes(NOTE[lang]), `${tag}: the sentence about the meanings is in the (i) of the results heading, once`);
     check(a.rows.every((n) => n <= 5), `${tag}: at most five rows per group at first (${a.rows.join(", ")})`);
     check(a.text.includes(SEE_ALL[lang]), `${tag}: "${SEE_ALL[lang]}" is offered`);
     check(a.bold && a.lontara > 0 && a.refs === a.rows.reduce((s, n) => s + n, 0), `${tag}: bold spelling, Lontara and a reference line on every row (${a.lontara} Lontara, ${a.refs} references)`);

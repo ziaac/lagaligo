@@ -10,6 +10,7 @@ export function SoundSource({ data }: { data: LettersData }) {
   return (
     <section className="letters-source" aria-labelledby="letters-source-title">
       <h2 id="letters-source-title">{t("letters.source.title")}</h2>
+      <p>{t("sound.note")}</p>
       {speaker ? (
         <>
           <p>{t("letters.source.speaker", { code: speaker.speaker_code, source: speaker.audio_source === "human" ? t("letters.source.human") : speaker.audio_source, clips: speaker.clips })}</p>

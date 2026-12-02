@@ -36,7 +36,7 @@ export function useSelectionDecode(words: ViewerWord[]): { state: State; retry: 
   return { state, retry: () => setAttempt((n) => n + 1) };
 }
 
-/** The Engine readings of one word of the selection, shown with the components of the Words and sentences page. */
+/** The possible readings of one word of the selection, shown with the components of the Words and sentences page. How they are ordered is in the (i) of the label in the menu. */
 export function WordResult({ word, decoded }: { word: ViewerWord; decoded: DecodeWord | undefined }) {
   const t = useT();
   const lang = useLang();
@@ -57,9 +57,6 @@ export function WordResult({ word, decoded }: { word: ViewerWord; decoded: Decod
         <OutOfScopeNotice reason={decoded.reason} />
       ) : (
         <>
-          <p className={decoded.order_is_fixed_rule_only ? "notice notice-fixed" : "notice notice-evidence"} role="note">
-            {decoded.order_is_fixed_rule_only ? t("viewer.order.fixed") : t("viewer.order.evidence")}
-          </p>
           <ReadingList word={decoded} />
           {href ? (
             <p className="muted">

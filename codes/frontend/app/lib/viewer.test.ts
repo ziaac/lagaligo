@@ -252,10 +252,10 @@ describe("the text on the image", () => {
 });
 
 describe("the real page", () => {
-  it("names its edition 2017, as the short label of the Edition Latin does", () => {
+  it("names its edition 2017, as the label of the Edition Latin does", () => {
     const real = JSON.parse(source("resources/manuscript/vol1/page-001.json")) as { text_source: { citation: string } };
     expect(real.text_source.citation).toContain("2017");
-    for (const lang of LANGS) expect(t(lang, "viewer.edition.label")).toContain("2017");
+    for (const lang of LANGS) expect(t(lang, "viewer.menu.edition")).toContain("2017");
   });
 
   it("can select every split pair and every whole line", () => {

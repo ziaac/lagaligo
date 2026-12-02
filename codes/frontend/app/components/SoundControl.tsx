@@ -7,7 +7,8 @@ import { type LettersIndex, type Part, buildSequence, syllableName } from "~/lib
 /**
  * The small speaker button of Lontara text: it sounds the syllables of the parts one after the other, from the clips of the
  * syllables, and is a stop button while it plays. The tooltip says what it does. Under it, one small line when a syllable has
- * no clip (it is skipped and named), when a clip could not be played, or when the recordings could not be loaded.
+ * no clip (it is skipped and named), when a clip could not be played, or when the recordings could not be loaded. The tooltip
+ * also says what the sound is (letters as written, not native pronunciation), so no separate note is needed beside it.
  * `id` names the sequence, so that only the button that started it shows the stop.
  */
 export function SoundControl({ id, parts, label, pause }: { id: string; parts: Part[]; label?: string; pause?: number }) {
@@ -52,6 +53,7 @@ export function SoundControl({ id, parts, label, pause }: { id: string; parts: P
         </button>
         <span role="tooltip" id={tipId} className="info-tip-body">
           {name}
+          {active ? null : <span className="sound-tip-note">{t("sound.note")}</span>}
         </span>
       </span>
       {missing.length > 0 ? (
@@ -73,12 +75,3 @@ export function SoundControl({ id, parts, label, pause }: { id: string; parts: P
   );
 }
 
-/** The one sentence about what the sound is. It is shown once on a page, near the first play button. */
-export function SoundNote() {
-  const t = useT();
-  return (
-    <p className="notice notice-fixed sound-note" role="note">
-      {t("sound.note")}
-    </p>
-  );
-}

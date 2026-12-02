@@ -54,7 +54,7 @@ Spec 2 of 2 (the first is the orthography engine). The viewer shows one real pag
 **User story:** As a learner, I want to see the Lontara, the Latin of the edition, and the engine's candidates side by side, so that I can see what each one is and where it comes from.
 
 1. FOR EVERY Word and every Line, THE menu SHALL show three things, each with its own label: the Page text (Lontara), the Edition Latin, and the Engine candidates.
-2. THE Edition Latin SHALL be shown exactly as stored (no case change, no normalization) with a short source label in the selected language (for example "Edition 2017"). THE label SHALL name the source, and the full citation and licence SHALL be on the Disclaimer page.
+2. THE Edition Latin SHALL be shown exactly as stored (no case change, no normalization) with a short source label in the selected language (for example "Edition 2017"). THE label SHALL name the source, and the full citation and licence SHALL be on the Disclaimer page. (Amended 2026-12-02: the source is named in the label of the block, "Latin of the 2017 edition", instead of a separate chip.)
 3. THE Edition Latin SHALL NOT be compared with the Matthes spelling or with the candidates, by code or by display, in this spec. No match mark, no score, and no "agrees" text SHALL appear.
 4. THE Engine SHALL remain the only producer of candidates and tiers. THE Edition Latin SHALL NOT enter the Engine, the ranking, or the evidence.
 5. FOR a Line, THE menu SHALL show the Edition Latin of its Words in order and the Page text of the Line, and the result of each Word separately. A Split word SHALL show a short indicator "continues on the next line" or "continued from the previous line".

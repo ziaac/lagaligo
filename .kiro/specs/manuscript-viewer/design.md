@@ -296,10 +296,10 @@ The line control is a numbered button at the left of each Line, 44 px target, an
 1. Header: the Word or Line, and `WordMarker` with the tier name and one short phrase from `marker_reason` ("derived from the edition, not checked", "word marked uncertain", and so on).
 2. Three labeled blocks: **Lontara** (the Page text, derived), **Edition Latin** (`EdLatin`, with "Edition 2017" and the split indicator), **Engine candidates**. For a split fragment the Lontara block shows the fragment, and the candidates block says "whole word" with the joined Lontara and the note that the word is split across two lines.
 3. For each Word of the Selection: candidates with `CandidateRow`, each with its own tier and reason, capped at the Engine default. A line "N readings, M shown" when cut, with the translator link for the full list. Out-of-scope or failed words appear with `OutOfScopeNotice`.
-4. One short phrase when the order is only the fixed rule.
+4. One short phrase when the order is only the fixed rule. (Amended 2026-12-02: the order sentence is in the (i) of the label "Possible readings", the marker of the word is the tier icon beside the Lontara label with its reason in the tooltip, and the sentence about the sound is in the tooltip of the speaker button. The menu shows no note box besides out-of-scope and error notices.)
 5. Controls: "Add previous word", "Add next word", "Open in translator", "Send feedback", "Report a wrong boundary or reading".
 
-The Edition Latin and the candidates are shown next to each other and are never compared. The label "Edition 2017" is a translation key. A frontend test reads `text_source.citation` of the real Page file and fails if it does not contain "2017".
+The Edition Latin and the candidates are shown next to each other and are never compared. The label "Latin of the 2017 edition" is a translation key. A frontend test reads `text_source.citation` of the real Page file and fails if it or the label does not contain "2017".
 
 The Selection is kept in the URL as ids (`?sel=l01w01,l01w02`), so a link reopens it. It carries no personal data.
 

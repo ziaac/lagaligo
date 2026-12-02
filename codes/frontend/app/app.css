@@ -246,7 +246,6 @@ a { color: var(--accent); }
 .menu-line { display: grid; gap: 0.3rem; }
 .menu-word { display: grid; gap: 0.5rem; border-top: 1px solid var(--line); padding-top: 0.6rem; }
 .menu-word-title { margin: 0; font-size: 0.95rem; }
-.menu-marker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; }
 .menu-facts { display: grid; gap: 0.3rem; margin: 0; }
 .menu-facts dd { margin: 0 0 0.4rem; }
 .ed-latin { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
@@ -366,14 +365,16 @@ html, body, * { scrollbar-width: none; }
 .sound-button.is-playing { background: var(--accent); color: #1b1208; }
 .sound-icon-stop { width: 0.55rem; height: 0.55rem; border-radius: 1px; background: currentColor; }
 .sound-status { flex-basis: 100%; }
-.sound-note { margin-top: 0.5rem; }
 .syllable-lit { background: var(--accent); color: #1b1208; text-shadow: none; border-radius: 0.2rem; }
 .syllable-missing { text-decoration: underline dashed var(--warn); text-underline-offset: 0.2em; }
 .word-button.is-sounding { outline: 2px solid var(--accent); outline-offset: 1px; background: rgba(224, 136, 59, 0.22); z-index: 3; }
 .menu-sound { display: grid; gap: 0.4rem; }
-.menu-sound .sound-note { margin: 0; }
-/* In the menu the reason of the marker and the actions are smaller than the Lontara, the Latin and the readings, so the reader finds those first. */
-.menu-marker .muted, .menu-actions { font-size: 0.8rem; }
+.sound-tip-note { display: block; margin-top: 0.3rem; color: var(--muted); font-size: 0.8rem; }
+/* In the menu the actions are smaller than the Lontara, the Latin and the readings, so the reader finds those first. */
+.menu-actions { font-size: 0.8rem; }
+/* A tooltip in the menu takes the width of the menu, under its label, so it never runs past the right edge of the menu. */
+.reading-menu .info-tip, .reading-menu .tier-icon { position: static; }
+.reading-menu .info-tip-body { top: auto; left: 1.1rem; right: 1.1rem; width: auto; max-width: none; margin-top: 1.6rem; }
 .menu-line-words { display: inline-flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; }
 .letter-head .sound-control { margin-top: 0.2rem; justify-content: center; }
 .letter-head .sound-status { font-size: 0.7rem; }
