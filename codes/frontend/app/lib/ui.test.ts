@@ -153,6 +153,7 @@ describe("home page", () => {
       expect(html).toContain(`src="${LOGO_PATH}"`);
       expect(html).toContain(`alt="${t(lang, "home.logo.alt")}"`);
       expect(html).toContain(t(lang, "home.claim_source"));
+    expect(html).toContain('href="https://www.unesco.org/en/memory-world/la-galigo"');
       expect(html).toContain(`href="/${lang}/read"`);
       expect(html).toContain(`href="/${lang}/manuscript"`);
       expect(html).toContain(`>${t(lang, "home.reader")}<`);
