@@ -39,7 +39,7 @@ Lontara does not write final or doubled consonants, so one Lontara word has many
 - A learner can go from a syllable table to reading and hearing a line of a real 19th-century manuscript in one app.
 - Every reading is checked by the code, and every limit is written on the page where it applies or on the Disclaimer, in two languages.
 - 184 pages of volume 1 are online, 180 with the edition text and translation.
-- 582 automated tests and real-browser checks in Chromium and Firefox, desktop and phone width, run against production after each deploy.
+- 588 automated tests and real-browser checks in Chromium and Firefox, desktop and phone width, run against production after each deploy.
 
 ## What we learned
 
