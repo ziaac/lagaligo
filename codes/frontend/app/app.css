@@ -358,9 +358,10 @@ html, body, * { scrollbar-width: none; }
 .sound-row { display: inline-flex; align-items: center; gap: 0.6rem; }
 .sound-button { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel-2); color: var(--accent); cursor: pointer; }
 .sound-button:hover { border-color: var(--accent); }
-.sound-icon { display: block; width: 0.6rem; height: 0.7rem; margin-left: 2px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+/* The icon is swapped when the sound starts, so a click must land on the button: a detached target would read as a click outside the drawer. */
+.sound-icon { display: block; width: 1rem; height: 1rem; pointer-events: none; }
 .sound-button.is-playing { background: var(--accent); color: #1b1208; }
-.sound-button.is-playing .sound-icon { width: 0.55rem; height: 0.55rem; margin-left: 0; border-radius: 1px; clip-path: none; }
+.sound-icon-stop { width: 0.55rem; height: 0.55rem; border-radius: 1px; background: currentColor; }
 .sound-status { flex-basis: 100%; }
 .sound-note { margin-top: 0.5rem; }
 .syllable-lit { background: var(--accent); color: #1b1208; text-shadow: none; border-radius: 0.2rem; }

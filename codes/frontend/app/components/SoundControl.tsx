@@ -5,7 +5,7 @@ import { cachedIndex, loadIndex, usePreloadIndex } from "~/lib/letters-index";
 import { type LettersIndex, type Part, buildSequence, syllableName } from "~/lib/syllables";
 
 /**
- * The small play button of Lontara text: it sounds the syllables of the parts one after the other, from the clips of the
+ * The small speaker button of Lontara text: it sounds the syllables of the parts one after the other, from the clips of the
  * syllables, and is a stop button while it plays. The tooltip says what it does. Under it, one small line when a syllable has
  * no clip (it is skipped and named), when a clip could not be played, or when the recordings could not be loaded.
  * `id` names the sequence, so that only the button that started it shows the stop.
@@ -41,7 +41,14 @@ export function SoundControl({ id, parts, label, pause }: { id: string; parts: P
     <span className="sound-control">
       <span className="info-tip">
         <button type="button" className={active ? "sound-button is-playing" : "sound-button"} aria-label={name} aria-describedby={tipId} aria-pressed={active} onClick={press}>
-          <span className="sound-icon" aria-hidden="true" />
+          {active ? (
+            <span className="sound-icon sound-icon-stop" aria-hidden="true" />
+          ) : (
+            <svg className="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+              <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          )}
         </button>
         <span role="tooltip" id={tipId} className="info-tip-body">
           {name}
