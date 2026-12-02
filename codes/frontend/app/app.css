@@ -108,6 +108,7 @@ a { color: var(--accent); }
 .verse-bugis { overflow-wrap: anywhere; }
 .verse-id { overflow-wrap: anywhere; }
 .verse-line { margin: 0; overflow-wrap: anywhere; }
+.verse-line [lang="id"] { color: var(--ink); }
 .lookup { gap: 0.5rem; }
 .lookup-note { margin: 0; }
 .split-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
@@ -140,7 +141,9 @@ a { color: var(--accent); }
 
 /* Notices use a ribbon on top, never a border on the left. */
 /* A notice is a quiet box. Its kind shows as a small dot before the text, the text itself says it. */
-.notice { background: var(--panel-2); border-radius: 0.4rem; padding: 0.6rem 0.9rem 0.6rem 1.6rem; margin: 0; position: relative; }
+/* A note is smaller and muted, so the meanings and the readings stand out. An error or a status (role alert or status) keeps the size and the colour of the text. */
+.notice { background: var(--panel-2); border-radius: 0.4rem; padding: 0.6rem 0.9rem 0.6rem 1.6rem; margin: 0; position: relative; font-size: 0.8rem; color: var(--muted); }
+.notice[role="alert"], .notice[role="status"] { font-size: 1rem; color: var(--ink); }
 .notice::before { content: ""; position: absolute; left: 0.75rem; top: 1.05em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--line); }
 .notice-text { margin: 0; }
 .sign-part { color: var(--muted); }
@@ -369,8 +372,8 @@ html, body, * { scrollbar-width: none; }
 .word-button.is-sounding { outline: 2px solid var(--accent); outline-offset: 1px; background: rgba(224, 136, 59, 0.22); z-index: 3; }
 .menu-sound { display: grid; gap: 0.4rem; }
 .menu-sound .sound-note { margin: 0; }
-/* In the menu the notes and the actions are smaller than the Lontara, the Latin and the readings, so the reader finds those first. */
-.reading-menu .sound-note, .reading-menu .menu-marker .muted, .reading-menu .word-result > .notice, .reading-menu .menu-actions { font-size: 0.8rem; }
+/* In the menu the reason of the marker and the actions are smaller than the Lontara, the Latin and the readings, so the reader finds those first. */
+.menu-marker .muted, .menu-actions { font-size: 0.8rem; }
 .menu-line-words { display: inline-flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; }
 .letter-head .sound-control { margin-top: 0.2rem; justify-content: center; }
 .letter-head .sound-status { font-size: 0.7rem; }
