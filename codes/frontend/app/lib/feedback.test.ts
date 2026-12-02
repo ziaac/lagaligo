@@ -12,6 +12,7 @@ import {
   buildFeedbackRequest,
   checkForm,
   describeContext,
+  pageNumberOf,
   feedbackHref,
   parseFeedbackQuery,
   sendFeedback,
@@ -165,6 +166,12 @@ describe("describeContext", () => {
       words: [{ id: "w1", lontara: "\u1a00", edition_latin: "ka" }],
     });
     expect(describeContext(page, { page_id: "p1", word_ids: [] })).toEqual({ words: [] });
+    // a page of the volume carries its number in its id, and the chip names the page and the line
+    const volumePage = { ...page, page_id: "nbg188-part1-p047" };
+    expect(describeContext(volumePage, { page_id: "nbg188-part1-p047", line_id: "l1", word_ids: ["w1"] })).toMatchObject({ pageNumber: 47, lineNumber: 4 });
+    expect(describeContext(volumePage, { page_id: "nbg188-part1-p047", word_ids: [] })).toEqual({ pageNumber: 47, words: [] });
+    expect(pageNumberOf("p1")).toBeUndefined();
+    expect(pageNumberOf("nbg188-part1-p184")).toBe(184);
   });
   it("gives nothing for an id that is not on the page", () => {
     expect(describeContext(page, { page_id: "p2", word_ids: [] })).toBeUndefined();

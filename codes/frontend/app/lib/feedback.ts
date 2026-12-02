@@ -152,17 +152,26 @@ export type PageText = {
   lines: { id: string; number: number; words: { id: string; lontara: string | null; edition_latin?: string; split?: "start" | "end" }[] }[];
 };
 
-export type ContextSummary = { lineNumber?: number; words: { id: string; lontara: string | null; edition_latin?: string }[] };
+/** `pageNumber` is the number of the page in the volume, read from its id (`...-p047` is page 47), when the id has one. */
+export type ContextSummary = { pageNumber?: number; lineNumber?: number; words: { id: string; lontara: string | null; edition_latin?: string }[] };
+
+/** The number of a page of the volume from its id, or undefined when the id has none. */
+export function pageNumberOf(pageId: string): number | undefined {
+  const match = /-p(\d{1,4})$/.exec(pageId);
+  return match ? Number(match[1]) : undefined;
+}
 
 /** A readable summary of a context, or undefined when an id is not on the page. */
 export function describeContext(page: PageText, context: FeedbackContext): ContextSummary | undefined {
   if (context.page_id !== page.page_id) return undefined;
-  if (!context.line_id) return context.word_ids.length ? undefined : { words: [] };
+  const pageNumber = pageNumberOf(page.page_id);
+  if (!context.line_id) return context.word_ids.length ? undefined : { ...(pageNumber !== undefined ? { pageNumber } : {}), words: [] };
   const line = page.lines.find((l) => l.id === context.line_id);
   if (!line) return undefined;
   const words = context.word_ids.map((id) => line.words.find((w) => w.id === id));
   if (words.some((w) => !w)) return undefined;
   return {
+    ...(pageNumber !== undefined ? { pageNumber } : {}),
     lineNumber: line.number,
     words: words.map((w) => ({ id: w!.id, lontara: w!.lontara, edition_latin: w!.edition_latin })),
   };

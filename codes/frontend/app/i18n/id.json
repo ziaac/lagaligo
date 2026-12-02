@@ -231,6 +231,8 @@
   "feedback.contact.tip": "Hanya jika Anda ingin dijawab. Paling banyak {max} karakter. Kontak disimpan bersama masukan Anda sampai pemilik proyek menghapusnya. Nama atau email tidak diwajibkan.",
   "feedback.context.label": "Merujuk ke",
   "feedback.context.line": "Baris {line}",
+  "feedback.context.page_line": "Halaman {page}, baris {line}",
+  "feedback.context.page_n": "Halaman {page}",
   "feedback.context.page": "Halaman naskah",
   "feedback.context.remove": "Hapus",
   "feedback.context.removed": "Tidak ada tempat yang dikirim bersama masukan ini.",

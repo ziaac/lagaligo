@@ -231,6 +231,8 @@
   "feedback.contact.tip": "Only if you want an answer. At most {max} characters. It is stored with your entry until the project owner deletes it. A name or an email is not required.",
   "feedback.context.label": "Refers to",
   "feedback.context.line": "Line {line}",
+  "feedback.context.page_line": "Page {page}, line {line}",
+  "feedback.context.page_n": "Page {page}",
   "feedback.context.page": "The manuscript page",
   "feedback.context.remove": "Remove",
   "feedback.context.removed": "No place is sent with this entry.",
