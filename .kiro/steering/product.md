@@ -4,7 +4,7 @@ Hackathon: Kiroween 2026, category Resurrection. Deadline: 4 December 2026, 14:0
 
 ## What it is
 
-A web app for learning to read Lontara (the Bugis script) using one real page of the Leiden manuscript NBG-Boeg 188.
+A web app for learning to read Lontara (the Bugis script) with the 184 pages of volume 1 of the Leiden manuscript NBG-Boeg 188 (180 with the edition text, 10 compared with the scan by a person). Three parts: Letters and sounds, Words and sentences, and the manuscript.
 
 The core is a deterministic, two-way orthography engine:
 
@@ -31,8 +31,8 @@ Never show "flagged" content as proven. Never hide what is out of scope. State t
 - Glosses (`gloss_en`, `gloss_id`) are machine translations of the Dutch headword. They are not definitions of the Bugis word. Say so in both languages.
 - The final consonant set for candidates is `ng` only, because that is all Matthes's spelling shows. That spelling may not mark the glottal stop, so a candidate with a glottal stop is out of scope, not wrong.
 - The letter VA stays flagged: its Unicode name is VA, while `letters.csv` and the lexicon read it as "w". Large data support does not change this, because support shows consistency of the model readings, not correctness.
-- Third-party books and dictionaries are not app data. The one exception is the edition text and Indonesian translation of the demo page, used under CC BY-NC 4.0 as stated by oxis.org, with the citation and the licence shown.
-- The app does not claim to read arbitrary manuscripts. It teaches reading with one verified-for-demo page.
+- Third-party books and dictionaries are not app data. The one exception is the edition text and Indonesian translation of the pages of volume 1, used under CC BY-NC 4.0 as stated by oxis.org, with the citation and the licence shown.
+- The app does not claim to read arbitrary manuscripts. It teaches reading with the pages of volume 1. Each page says whether a person compared it with the scan (`checked`), and a page without text shows its scan alone with the reason. No page was read by a Lontara reader.
 
 ## Scope (time is short)
 
