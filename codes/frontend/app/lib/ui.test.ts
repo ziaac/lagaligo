@@ -199,3 +199,12 @@ describe("status dialog", () => {
     }
   });
 });
+
+describe("the footer", () => {
+  it("is centred, on every width", async () => {
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync(new URL("../app.css", import.meta.url), "utf8");
+    expect(css).toMatch(/\.footer-links \{[^}]*justify-content: center;[^}]*text-align: center;/);
+    expect(css).not.toMatch(/\.footer-links \{[^}]*justify-content: (flex-start|start|space-between)/);
+  });
+});

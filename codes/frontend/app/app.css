@@ -265,7 +265,7 @@ a { color: var(--accent); }
 /* The one footer of the site. */
 .site-footer { border-top: 1px solid var(--line); margin-top: 2.5rem; padding: 1rem 0 1.5rem; }
 /* Same width and inner padding as .page, so the links line up with the content. */
-.footer-links { list-style: none; margin: 0 auto; padding: 0 1.5rem; max-width: 62rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.footer-links { list-style: none; margin: 0 auto; padding: 0 1.5rem; max-width: 62rem; display: flex; flex-wrap: wrap; justify-content: center; text-align: center; gap: 0.5rem 1.5rem; }
 .footer-links a { color: var(--muted); }
 .footer-links a:hover, .footer-links a:focus-visible { color: var(--ink); }
 
