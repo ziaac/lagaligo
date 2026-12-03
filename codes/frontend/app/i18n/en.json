@@ -379,7 +379,7 @@
   "verse.continues_from": "This verse begins on line {n}.",
   "verse.unavailable": "The verses of the edition could not be loaded.",
   "disclaimer.claims.verses": "The Bugis text and the Indonesian translation of the verses come from the edition La Galigo menurut naskah NBG 188, jilid 1, ed. 2 (Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017), used under CC BY-NC 4.0 as stated by oxis.org. They are shown as printed. The translation is by verse, not by word, and is not compared with the Matthes spelling or with the readings of this app. The MIT licence of this project covers code only.",
-  "verse.line": "Line {n}:",
+  "verse.line": "Line {n}, Indonesian translation of the 2017 edition (the app has no English translation of this text):",
   "read.note": "This page shows how a Lontara text can be read. It does not translate sentences.",
   "read.note.tip": "Lontara does not write every sound, so one text has several readings. Each reading comes with its evidence. The meaning of a word appears only when a lexicon entry supports that reading. The lexicon is the Dutch dictionary of Matthes (1874), read by models and not audited by a person, so a meaning is the meaning of a word, never of a sentence.",
   "lookup.title": "Meaning in the lexicon",

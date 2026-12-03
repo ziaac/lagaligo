@@ -126,7 +126,7 @@ describe("the small line under the meaning of a word or phrase", () => {
   });
   it("is one small muted line 'Line n: translation', in both languages, and nothing else", () => {
     const en = render("en", createElement(VerseLineView, { file: small, lineNumber: 3 }));
-    expect(en).toBe('<p class="t-detail verse-line">Line 3: <span lang="id">dua indonesia tiga indonesia</span></p>');
+    expect(en).toBe('<p class="t-detail verse-line">Line 3, Indonesian translation of the 2017 edition (the app has no English translation of this text): <span lang="id">dua indonesia tiga indonesia</span></p>');
     const id = render("id", createElement(VerseLineView, { file: small, lineNumber: 3 }));
     expect(id).toBe('<p class="t-detail verse-line">Baris 3: <span lang="id">dua indonesia tiga indonesia</span></p>');
     expect(render("en", createElement(VerseLineView, { file: small, lineNumber: 9 }))).toBe("");
