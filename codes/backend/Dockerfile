@@ -59,6 +59,7 @@ COPY resources/lexicon/lexicon.jsonl /app/data/lexicon.jsonl
 # The 184 pages of volume 1 with their scans (supplied by the owner, 84 MB). The backend validates them at start and reads a
 # scan from disk when it is asked for. Dokploy Watch Paths of backrust must also have resources/manuscript/**.
 COPY resources/manuscript/vol1/ /app/data/manuscript/
+COPY codes/backend/data/verses-en/ /app/data/verses-en/
 # Optional override. Normally empty: the backend then reads /app/build_id (written above).
 # The syllable clips (138 files, 10.7 MB) and their manifest, for the letters and sounds page. The backend checks every clip
 # against the SHA-256 of the manifest at start. Dokploy Watch Paths of backrust must also have resources/lontara-letters/**.

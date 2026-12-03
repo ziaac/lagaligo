@@ -126,7 +126,8 @@ pub async fn text_handler(State(state): State<AppState>, Path(page_id): Path<Str
 pub async fn verses_handler(State(state): State<AppState>, Path(page_id): Path<String>) -> Response {
     match find(&state, &page_id) {
         Ok(loaded) => match &loaded.verses {
-            crate::verses::VersesState::Valid(verses) => Json(json!({ "verses": verses.as_ref() })).into_response(),
+            // The English (a machine translation of the Indonesian) comes beside the verses, or null when the page has none.
+            crate::verses::VersesState::Valid(verses) => Json(json!({ "verses": verses.as_ref(), "english": state.english.get(&page_id) })).into_response(),
             _ => error_with_status(StatusCode::SERVICE_UNAVAILABLE, "verses_unavailable"),
         },
         Err(response) => response,

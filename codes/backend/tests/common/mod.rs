@@ -123,6 +123,16 @@ impl TestDb {
         addr
     }
 
+    /// Serves with the manuscript of a folder and the English files of another folder.
+    pub async fn serve_with_english(&self, dir: &std::path::Path, english_dir: &std::path::Path) -> String {
+        let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
+        let addr = listener.local_addr().expect("addr").to_string();
+        let volume = lagaligo_backend::volume::load(dir);
+        let english = lagaligo_backend::verses_en::load(english_dir, &volume);
+        let state = AppState::new(self.pool.clone(), "test-build".into()).with_manuscript(volume).with_english(english);
+        serve_state(listener, state);
+        addr
+    }
     /// Serves with the letters and clips of a folder.
     pub async fn serve_with_letters(&self, dir: &std::path::Path) -> String {
         let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");

@@ -72,6 +72,12 @@ async fn main() -> ExitCode {
     let manuscript_dir = env::var("MANUSCRIPT_DIR").unwrap_or_else(|_| "/app/data/manuscript".to_string());
     let manuscript = volume::load(std::path::Path::new(&manuscript_dir));
     log_manuscript(&manuscript);
+    let english_dir = env::var("VERSES_EN_DIR").unwrap_or_else(|_| "/app/data/verses-en".to_string());
+    let english = lagaligo_backend::verses_en::load(std::path::Path::new(&english_dir), &manuscript);
+    for problem in &english.problems {
+        tracing::warn!(problem = %problem, "English of the verses not used");
+    }
+    tracing::info!(pages = english.pages.len(), problems = english.problems.len(), "English of the verses loaded");
     let letters_dir = env::var("LETTERS_DIR").unwrap_or_else(|_| "/app/data/letters".to_string());
     let letters = letters::load(std::path::Path::new(&letters_dir));
     log_letters(&letters);
@@ -101,7 +107,7 @@ async fn main() -> ExitCode {
     let trust_client_addr = env::var("TRUST_CLIENT_ADDR").map(|v| v == "true").unwrap_or(false);
     tracing::info!(trust_client_addr, "feedback client address source");
 
-    let app = router(AppState::new(pool, build_id).with_manuscript(manuscript).with_letters(letters).with_feedback(feedback_key, trust_client_addr));
+    let app = router(AppState::new(pool, build_id).with_manuscript(manuscript).with_english(english).with_letters(letters).with_feedback(feedback_key, trust_client_addr));
     if let Err(err) = axum::serve(listener, app.into_make_service_with_connect_info::<std::net::SocketAddr>())
         .with_graceful_shutdown(shutdown_signal())
         .await

@@ -9,6 +9,7 @@ pub mod lexicon;
 pub mod manuscript;
 pub mod marker;
 pub mod verses;
+pub mod verses_en;
 pub mod viewer;
 pub mod volume;
 
@@ -38,6 +39,8 @@ pub struct AppState {
     pub latin_index: Arc<tokio::sync::OnceCell<latin_lookup::LatinIndex>>,
     /// The syllables with their clips, loaded and checked at start. They never change while the service runs.
     pub letters: Arc<letters::LettersState>,
+    /// The English of the verses (a machine translation of the Indonesian), checked at start against the verses served.
+    pub english: Arc<verses_en::EnglishState>,
 }
 
 impl AppState {
@@ -51,7 +54,12 @@ impl AppState {
             trust_client_addr: false,
             latin_index: Arc::new(tokio::sync::OnceCell::new()),
             letters: Arc::new(letters::LettersState::Absent { reason: "not loaded".to_string() }),
+            english: Arc::new(verses_en::EnglishState::default()),
         }
+    }
+    pub fn with_english(mut self, english: verses_en::EnglishState) -> AppState {
+        self.english = Arc::new(english);
+        self
     }
 
     pub fn with_letters(mut self, letters: letters::LettersState) -> AppState {
