@@ -1,24 +1,44 @@
 import { InfoTip } from "~/components/InfoTip";
 import { SkeletonRows } from "~/components/Skeleton";
-import { useT } from "~/i18n/context";
+import { TierIcon } from "~/components/TierIcon";
+import { useLang, useT } from "~/i18n/context";
 import { useVerses } from "~/lib/manuscript";
-import { type VersesFile, lineTranslation, versesForLine } from "~/lib/verses";
+import { type VersesFile, englishOf, lineEnglish, lineTranslation, versesForLine } from "~/lib/verses";
 
 /**
  * The verses of the edition that fall on a line: the Bugis text, and under it the Indonesian translation in italics.
- * The translation is shown as printed. It stays Indonesian in the English UI and is never translated by a machine.
+ * The Indonesian is shown as printed. On the English pages, when the page has an English file, the English (a machine
+ * translation of that Indonesian, flagged) is shown in its place and the Indonesian stays under it, small.
  * It is per verse, not per word, and it is not compared with the Matthes spelling or with the readings of the app.
  * A verse on two lines appears on both, with a small note. Used by the menu of the manuscript page and by the box of the
  * Words and sentences page, so that both show the same thing.
  */
 export function VerseView({ file, lineNumber }: { file: VersesFile; lineNumber: number }) {
   const t = useT();
+  const lang = useLang();
   const { title, verses } = versesForLine(file, lineNumber);
   if (!title && verses.length === 0) return null;
+  const english = lang === "en" && file.english ? file.english : null;
+  const translated = (id: string, en: string | null) =>
+    english && en ? (
+      <>
+        <p className="verse-en t-gloss" lang="en">
+          {en}
+        </p>
+        <p className="verse-id t-detail" lang="id">
+          {id}
+        </p>
+      </>
+    ) : (
+      <p className="verse-id t-gloss" lang="id">
+        {id}
+      </p>
+    );
   return (
     <section className="verse-box">
       <h3 className="t-label">
-        {t("verse.label")} <InfoTip text={t("verse.tip")} />
+        {english ? t("verse.label.en") : t("verse.label")}
+        {english ? <TierIcon tier="flagged" note={t("verse.en.tip")} /> : null} <InfoTip text={t("verse.tip")} />
       </h3>
       {title ? (
         <div className="verse">
@@ -26,9 +46,7 @@ export function VerseView({ file, lineNumber }: { file: VersesFile; lineNumber: 
           <p className="verse-bugis" lang="und">
             {title.bugis}
           </p>
-          <p className="verse-id t-gloss" lang="id">
-            {title.id}
-          </p>
+          {translated(title.id, english?.title ?? null)}
         </div>
       ) : null}
       {verses.map(({ verse, notes }) => (
@@ -37,9 +55,7 @@ export function VerseView({ file, lineNumber }: { file: VersesFile; lineNumber: 
           <p className="verse-bugis" lang="und">
             {verse.bugis}
           </p>
-          <p className="verse-id t-gloss" lang="id">
-            {verse.id}
-          </p>
+          {translated(verse.id, englishOf(file, verse.n))}
           {notes.map((note) => (
             <p key={`${note.kind}-${note.line}`} className="t-detail verse-note">
               {t(note.kind === "continues_on" ? "verse.continues_on" : "verse.continues_from", { n: note.line })}
@@ -61,9 +77,21 @@ export function VerseBox({ pageId, lineNumber }: { pageId: string; lineNumber: n
   return <VerseView file={state.page} lineNumber={lineNumber} />;
 }
 
-/** The small muted line under the meaning of a word or a phrase: "Line 3: <translation of the verses of the line>". */
+/**
+ * The small muted line under the meaning of a word or a phrase: "Line 3: <translation of the verses of the line>". On the
+ * English pages it is the English of the line, flagged, when the page has it; otherwise the Indonesian, labelled as such.
+ */
 export function VerseLineView({ file, lineNumber }: { file: VersesFile; lineNumber: number }) {
   const t = useT();
+  const lang = useLang();
+  const english = lang === "en" ? lineEnglish(file, lineNumber) : null;
+  if (english) {
+    return (
+      <p className="t-detail verse-line">
+        {t("verse.line.en", { n: lineNumber })} <TierIcon tier="flagged" note={t("verse.en.tip")} /> <span lang="en">{english}</span>
+      </p>
+    );
+  }
   const text = lineTranslation(file, lineNumber);
   if (!text) return null;
   return (

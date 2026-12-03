@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { VerseLineView, VerseView } from "~/components/VerseBox";
 import { LANGS, t, type Lang } from "~/i18n";
 import { LangProvider } from "~/i18n/context";
-import { lineTranslation, versesForLine, type VersesFile } from "./verses";
+import { lineEnglish, lineTranslation, versesForLine, type VersesFile } from "./verses";
 
 const SOURCES = process.env.SOURCES_DIR ?? "/sources";
 const render = (lang: Lang, node: ReturnType<typeof createElement>) =>
@@ -141,5 +141,44 @@ describe("the small line under the meaning of a word or phrase", () => {
     expect(menu).toMatch(/isWholeLine \? <VerseBox /);
     expect(menu).toMatch(/!isWholeLine \? <VerseLine /);
     expect(menu.match(/<VerseLine /g)).toHaveLength(1);
+  });
+});
+const withEnglish: VersesFile = {
+  ...small,
+  english: { method: "Machine translation", title: "THIS IS THE TITLE", verses: [{ n: 1, en: "one english" }, { n: 2, en: "two english" }, { n: 3, en: "three english" }] },
+};
+describe("the English of the verses (a machine translation of the Indonesian)", () => {
+  it("joins the English of the verses of a line, and gives null without English or when a verse has none", () => {
+    expect(lineEnglish(withEnglish, 3)).toBe("two english three english");
+    expect(lineEnglish(withEnglish, 1)).toBe("THIS IS THE TITLE");
+    expect(lineEnglish(small, 3)).toBeNull();
+    const half: VersesFile = { ...withEnglish, english: { ...withEnglish.english!, verses: [{ n: 2, en: "two english" }] } };
+    expect(lineEnglish(half, 3)).toBeNull();
+  });
+  it("shows the English line on the English pages, flagged and labelled, and the Indonesian on the Indonesian pages", () => {
+    const en = render("en", createElement(VerseLineView, { file: withEnglish, lineNumber: 3 }));
+    expect(en).toContain(t("en", "verse.line.en", { n: 3 }));
+    expect(en).toContain('data-tier="flagged"');
+    expect(en).toContain('<span lang="en">two english three english</span>');
+    expect(en).not.toContain("dua indonesia");
+    const id = render("id", createElement(VerseLineView, { file: withEnglish, lineNumber: 3 }));
+    expect(id).toBe('<p class="t-detail verse-line">Baris 3: <span lang="id">dua indonesia tiga indonesia</span></p>');
+  });
+  it("shows each verse in English with its Indonesian under it on the English pages, and only the Indonesian on the Indonesian pages", () => {
+    const en = render("en", createElement(VerseView, { file: withEnglish, lineNumber: 3 }));
+    expect(en).toContain(t("en", "verse.label.en"));
+    expect(en).toContain('<p class="verse-en t-gloss" lang="en">two english</p><p class="verse-id t-detail" lang="id">dua indonesia</p>');
+    expect(en).toContain('data-tier="flagged"');
+    const id = render("id", createElement(VerseView, { file: withEnglish, lineNumber: 3 }));
+    expect(id).not.toContain("english");
+    expect(id).toContain('<p class="verse-id t-gloss" lang="id">dua indonesia</p>');
+  });
+  it("says in both languages that the English is a machine translation that no person has checked", () => {
+    for (const lang of LANGS) {
+      expect(t(lang, "verse.en.tip").length).toBeGreaterThan(0);
+    }
+    expect(t("en", "verse.en.tip")).toMatch(/No person has checked it/);
+    expect(t("en", "verse.label.en")).toMatch(/machine translation/);
+    expect(t("en", "disclaimer.claims.verses_en")).toMatch(/machine translation.*No person has checked it/s);
   });
 });

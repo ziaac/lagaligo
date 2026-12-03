@@ -52,6 +52,8 @@ Each statement of `/:lang/disclaimer` (keys `disclaimer.*` in `codes/frontend/ap
 | `disclaimer.claims.verses` | `resources/manuscript/vol1/page-001.json` | "citation": "La Galigo menurut naskah NBG 188, jilid 1, ed. 2. Transcription draft and translation Muhammad Salim, editor Fachruddin Ambo Enre. Jakarta: Yayasan Pustaka Obor Indonesia, KITLV-Jakarta, 2017, pp. 62-65" |
 | `disclaimer.claims.verses` | `resources/manuscript/vol1/page-001.json` | "licence": "CC BY-NC 4.0 as stated by oxis.org" |
 | `disclaimer.claims.verses` | `resources/README.md` | Text and translation: the 2017 edition (see below), pp. 62 to 65; verse k of the translation pairs with verse k of the Bugis text. |
+| `disclaimer.claims.verses_en` | `codes/backend/data/verses-en/nbg188-part1-p001.verses.en.json` | "method": "Machine translation into English of the Indonesian translation of the 2017 edition, made with a coding assistant on 2026-12-03. Not checked by a person." |
+| `disclaimer.claims.verses_en` | `codes/backend/src/verses_en.rs` | A file is used only when that Indonesian equals the verses that the |
 | `disclaimer.claims.lookup` | `docs/affix-rules.md` | Of the 218 words, 101 are found as a whole word, 40 only through a stem, and 77 are not found. |
 | `disclaimer.claims.lookup` | `docs/affix-rules.md` | 50 words of the page have a q in the edition spelling (35 different words; |
 | `disclaimer.claims.lookup` | `docs/affix-rules.md` | 31 of them find an entry (20 as a whole word, 11 through a stem). |

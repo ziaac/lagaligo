@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { VersesFile } from "./verses";
+import type { English, VersesFile } from "./verses";
 
 /** Provenance of the demo page, as the Page file states it (GET /api/manuscript). */
 export type PageSource = {
@@ -134,9 +134,9 @@ export function useVerses(pageId: string | undefined): VersesState {
     const controller = new AbortController();
     fetch(`/api/manuscript/pages/${encodeURIComponent(pageId)}/verses`, { signal: controller.signal, headers: { accept: "application/json" } })
       .then(async (response) => {
-        const body = (await response.json()) as { verses?: VersesFile; error?: { code?: string } };
-        if (response.ok && Array.isArray(body.verses?.verses)) {
-          setState({ kind: "ok", page: body.verses });
+        const body = (await response.json()) as { verses?: VersesFile; english?: English | null; error?: { code?: string } };
+        if (response.ok && body.verses && Array.isArray(body.verses.verses)) {
+          setState({ kind: "ok", page: { ...body.verses, english: body.english ?? null } });
         } else {
           console.error("the verses are not available", body.error?.code ?? `http_${response.status}`);
           setState({ kind: "unavailable", code: body.error?.code ?? `http_${response.status}` });

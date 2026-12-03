@@ -1,7 +1,11 @@
 /**
  * The verses of the edition for a manuscript line (learning-path, Requirement 6). Pure, so that each rule is tested
- * without a browser. The text is shown as stored: nothing here changes, shortens or translates it.
+ * without a browser. The text is shown as stored: nothing here changes, shortens or translates it. The English, when a page
+ * has it, is a machine translation of the Indonesian made before (one file per page, checked by the backend against the
+ * verses it serves), shown as flagged.
  */
+/** The English of a page: a machine translation of the Indonesian, with its method. */
+export type English = { method: string; title: string | null; verses: { n: number; en: string }[] };
 export type Verse = { n: number; bugis: string; id: string; lines: number[] };
 export type VerseTitle = { line: number; bugis: string; id: string };
 export type VersesFile = {
@@ -11,7 +15,25 @@ export type VersesFile = {
   verses: Verse[];
   method?: string;
   text_source: { citation: string; url: string; licence: string };
+  /** The English of the page, served beside the verses, or null when the page has none. */
+  english?: English | null;
 };
+/** The English of one verse, or null when the page has no English or not for this verse. */
+export function englishOf(file: VersesFile, n: number): string | null {
+  return file.english?.verses.find((v) => v.n === n)?.en ?? null;
+}
+/**
+ * The English of a line as one text, like `lineTranslation`: the title and every verse of the line, each once, in order.
+ * Null when the page has no English, or when one of the verses of the line has none (never half a line).
+ */
+export function lineEnglish(file: VersesFile, lineNumber: number): string | null {
+  if (!file.english) return null;
+  const { title, verses } = versesForLine(file, lineNumber);
+  if (title && !file.english.title) return null;
+  const parts = [...(title && file.english.title ? [file.english.title] : []), ...verses.map((v) => englishOf(file, v.verse.n))];
+  if (parts.length === 0 || parts.some((p) => p === null)) return null;
+  return parts.join(" ");
+}
 
 /**
  * The translation of a line as one text, for the small line under the meaning of a selected word or phrase: the
